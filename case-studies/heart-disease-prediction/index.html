@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Disease Prediction Using Machine Learning | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #ec4899; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>Heart Disease ML</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>HEALTHCARE AI · 80.33% SVC · JOBLIB</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-heartbeat"></i> CASE STUDY 09 · CLINICAL RISK SCREENING &amp; HEALTHCARE ML</div>
+      <h1 class="hero-title"><span>Heart Disease Prediction</span> Using Supervised Machine Learning</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · Healthcare ML Developer</div>
+        <span class="inst-tag"><i class="fab fa-python"></i> Scikit-Learn · 1,025 Patient Records · Saved Joblib Inference Artifact</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Heart-Disease-Prediction-" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/Heart-Disease-Prediction- ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Developed a supervised clinical risk classification pipeline on <strong>1,025 patient records</strong> (<code>heart.csv</code>) across 14 standard cardiovascular attributes (<code>age</code>, <code>sex</code>, <code>cp</code>, <code>trestbps</code>, <code>chol</code>, <code>fbs</code>, <code>restecg</code>, <code>thalach</code>, <code>exang</code>, <code>oldpeak</code>, <code>slope</code>, <code>ca</code>, <code>thal</code>, and diagnostic target). Preprocessed clinical measurements, evaluated Support Vector Classification (SVC) to <strong>80.33% test accuracy</strong>, and persisted the production model to <code>svm_Model</code> via Joblib."
+         data-plain="Early screening saves lives by flagging high-risk heart patients before emergencies happen. I built a medical risk-screening model that examines 14 standard patient measurements, including age, resting blood pressure, cholesterol, chest pain type, ECG results, and maximum heart rate, reaching 80.33% test accuracy with an exportable inference model.">
+        Developed a supervised clinical risk classification pipeline on <strong>1,025 patient records</strong> (<code>heart.csv</code>) across 14 standard cardiovascular attributes (<code>age</code>, <code>sex</code>, <code>cp</code>, <code>trestbps</code>, <code>chol</code>, <code>fbs</code>, <code>restecg</code>, <code>thalach</code>, <code>exang</code>, <code>oldpeak</code>, <code>slope</code>, <code>ca</code>, <code>thal</code>, and diagnostic target). Preprocessed clinical measurements, evaluated Support Vector Classification (SVC) to <strong>80.33% test accuracy</strong>, and persisted the production model to <code>svm_Model</code> via Joblib.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#f472b6;">80.33%</div><div class="stat-label">SVC Test Accuracy</div><div class="stat-sub">Holdout Clinical Evaluation Split</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">1,025</div><div class="stat-label">Patient Records</div><div class="stat-sub">Sanitized Cardiovascular Cohort</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">14 Cols</div><div class="stat-label">Medical Attributes</div><div class="stat-sub">Demographics, Vitals &amp; ECG Markers</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">Joblib</div><div class="stat-label">Saved Inference Artifact</div><div class="stat-sub">Ready-to-Serve Model (svm_Model)</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-heartbeat"></i> 3D Isometric Architecture: Clinical Signals -> Feature Matrix -> SVM Hyperplane -> Risk Output</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: Clinical Heart Disease Prediction')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Heart Disease Prediction" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Translating routine patient checkup attributes into <span>rapid, reproducible risk estimates</span> supports early clinical awareness alongside my broader interest in <span>medical imaging AI</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · CLINICAL FEATURES &amp; SVM SCREENING PIPELINE</span>
+          <h2 class="showcase-title">14-Feature Medical Screening &amp; Reusable Joblib Serialization</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Each patient record captures common diagnostic signals already measured during routine cardiac visits: resting blood pressure, serum cholesterol, chest pain category, fasting glucose, ECG readings, and exercise-induced ST depression. A Support Vector Machine separates higher-risk profiles from lower-risk baselines cleanly without requiring invasive testing upfront.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Methodology</h5>
+            <ul>
+              <li><strong>Clinical Dataset Audit:</strong> Verified data integrity, distributions, and target balance across all 1,025 rows in <code>heart.csv</code>.</li>
+              <li><strong>Support Vector Classification (SVC):</strong> Kernel margin decision boundary achieving 80.33% unseen test accuracy across 13 standardized clinical predictors.</li>
+              <li><strong>Serialized Production Export:</strong> Saved the trained classifier directly to <code>svm_Model</code> using Joblib so downstream web or clinical forms can invoke inference instantaneously.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-stethoscope"></i> Clinical Variable Groups</h5>
+            <ul>
+              <li><strong>Demographics &amp; Vitals:</strong> Age, Sex, Resting Blood Pressure (trestbps), Serum Cholesterol (chol), Fasting Blood Sugar (fbs).</li>
+              <li><strong>Stress &amp; Electrocardiography:</strong> Chest Pain Type (cp), Resting ECG (restecg), Max Heart Rate (thalach), Exercise Angina (exang), Oldpeak, Slope, Vessels (ca), Thal.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-eye"></i> Connection to Medical Imaging Research</h5>
+            <ul>
+              <li>Tabular cardiac biomarkers pair naturally with my growing focus on <strong>Computer Vision and Medical Imaging</strong> for multi-modal clinical diagnosis.</li>
+              <li>Fusing clinical vitals with echocardiography or chest X-ray deep visual embeddings represents a compelling M.S. research direction.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig1-clinical-pipeline.svg', 'Clinical Screening Pipeline Architecture')">
+            <img src="images/fig1-clinical-pipeline.svg" alt="Heart Disease Pipeline" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · End-to-End Clinical ML Screening &amp; Joblib Flow</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-clinical-pipeline.svg', '14 Cardiovascular Attributes &amp; SVC Inference Specs')">
+            <img src="images/fig2-clinical-pipeline.svg" alt="Clinical Biomarker Specifications" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · 14 Clinical Biomarkers &amp; SVC Output Breakdown (80.33% Acc)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#ec4899;"></i> Conclusion &amp; Medical AI Roadmap</h3>
+      <p>
+        This healthcare screening pipeline demonstrates that clean tabular preprocessing paired with margin-based Support Vector Classification reliably stratifies cardiovascular risk from standard non-invasive vitals (80.33% test accuracy across 1,025 patients). Exporting the trained model via Joblib turns exploratory medical notebooks into an immediately reusable screening utility.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Decision-Support Focus</strong>
+          <span>Designed as an assistive screening aid that highlights risk indicators cleanly from 14 routine patient vitals.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Portable Joblib Model</strong>
+          <span>Saved artifact (svm_Model) drops straight into clinical Streamlit or Django web forms without retraining.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Multi-Modal Medical Imaging Goal</strong>
+          <span>Provides the tabular healthcare foundation for future M.S. work fusing clinical biomarkers with CNN/ResNet medical image scans.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Final Study</h2>
+      <p class="cta-desc">Browse the Heart Disease Prediction repository on GitHub or continue to the 5-Year U.S. Regional Sales BI Analysis case study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Heart-Disease-Prediction-" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../regional-sales-analysis/index.html" class="btn btn-secondary">Next: Regional Sales BI Analysis <i class="fas fa-arrow-right"></i></a>
+        <a href="../whatsapp-chat-analyzer/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: WhatsApp Chat Analyzer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 09: Heart Disease Prediction</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

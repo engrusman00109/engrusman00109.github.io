@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+  <rect width="900" height="480" fill="#080c16"/>
+  <text x="40" y="46" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Heart Disease Clinical Feature Set &amp; SVM Pipeline (1,025 × 14)</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">8 categorical &amp; 5 continuous clinical attributes modeled via SVC (80.33% test accuracy) and exported via Joblib</text>
+  <rect x="40" y="108" width="400" height="330" rx="14" fill="#0e1526" stroke="#f472b6"/>
+  <text x="64" y="144" fill="#f472b6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">13 Clinical Predictors + Target</text>
+  <g font-family="Consolas, monospace" font-size="12.5" fill="#cbd5e1">
+    <text x="64" y="180">Continuous (5):</text>
+    <text x="64" y="204" fill="#38bdf8">  age, trestbps, chol, thalach, oldpeak</text>
+    <text x="64" y="244">Categorical (8):</text>
+    <text x="64" y="268" fill="#fbbf24">  sex, cp, fbs, restecg,</text>
+    <text x="64" y="290" fill="#fbbf24">  exang, slope, ca, thal</text>
+    <text x="64" y="330">Target (Binary):</text>
+    <text x="64" y="354" fill="#34d399">  0 = No Disease · 1 = Heart Disease</text>
+  </g>
+  <rect x="464" y="108" width="396" height="330" rx="14" fill="#0e1526" stroke="#38bdf8"/>
+  <text x="488" y="144" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Training &amp; Serialization Summary</text>
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#cbd5e1">
+    <text x="488" y="190">Records: <tspan fill="#ffffff" font-weight="700">1,025 patients (heart.csv)</tspan></text>
+    <text x="488" y="226">Classifier: <tspan fill="#ffffff" font-weight="700">Scikit-Learn SVC()</tspan></text>
+    <text x="488" y="262">Test Accuracy: <tspan fill="#f472b6" font-weight="800">80.33% (0.8033)</tspan></text>
+    <text x="488" y="298">Persistence: <tspan fill="#34d399" font-weight="700">joblib.dump(..., 'svm_Model')</tspan></text>
+    <text x="488" y="346" fill="#94a3b8" font-size="12.5">Verified offline reload &amp; batch prediction on X_test</text>
+  </g>
+</svg>

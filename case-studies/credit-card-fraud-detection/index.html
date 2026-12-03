@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Fraud Detection Using Machine Learning | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #10b981; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>Credit Card Fraud ML</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>BIG DATA · 284,808 TRANSACTIONS</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-credit-card"></i> CASE STUDY 07 · FINANCIAL SECURITY · IMBALANCED BIG DATA CLASSIFICATION</div>
+      <h1 class="hero-title"><span>Credit Card Fraud Detection</span> Across 284,808 Transactions</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · ML &amp; FinTech Researcher</div>
+        <span class="inst-tag"><i class="fab fa-python"></i> Scikit-Learn · SVM · Decision Trees · KNN · Logistic Regression</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Credit-Card-Fraud-Detection-Using-Machine-Learning" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/Credit-Card-Fraud-Detection-Using-Machine-Learning ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Conducted a systematic comparative study on <strong>284,808 European credit card transactions</strong> with 31 attributes (anonymized PCA components <code>V1</code>–<code>V28</code>, <code>Time</code>, <code>Amount</code>, and binary fraud label). Handled extreme class skewness (~0.17% fraud prevalence) using balanced evaluation strategies, comparing Support Vector Machines (<strong>0.9759 ROC-AUC</strong>), Decision Trees (<strong>0.82 fraud F1</strong> on 85,443 holdout rows), Logistic Regression (<strong>91.88% balanced test accuracy</strong>), and K-Nearest Neighbors."
+         data-plain="Stolen-card transactions make up less than 0.2% of real banking activity, meaning a lazy detector that labels every transaction as genuine would look 99.8% accurate while missing every single fraud. Across nearly 285,000 real European card purchases, this project benchmarks four ML detectors using fraud-specific precision, recall, F1, and ROC-AUC metrics to catch theft reliably.">
+        Conducted a systematic comparative study on <strong>284,808 European credit card transactions</strong> with 31 attributes (anonymized PCA components <code>V1</code>–<code>V28</code>, <code>Time</code>, <code>Amount</code>, and binary fraud label). Handled extreme class skewness (~0.17% fraud prevalence) using balanced evaluation strategies, comparing Support Vector Machines (<strong>0.9759 ROC-AUC</strong>), Decision Trees (<strong>0.82 fraud F1</strong> on 85,443 holdout rows), Logistic Regression (<strong>91.88% balanced test accuracy</strong>), and K-Nearest Neighbors.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">0.9759</div><div class="stat-label">SVM ROC-AUC</div><div class="stat-sub">Margin Kernel Separation Across PCA Manifold</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">0.82 F1</div><div class="stat-label">Decision Tree (Fraud)</div><div class="stat-sub">0.83 Precision · 0.81 Recall on 85,443 Test Rows</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">284,808</div><div class="stat-label">Card Transactions</div><div class="stat-sub">31 Features (PCA V1-V28, Time, Amount)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#c084fc;">91.88%</div><div class="stat-label">Balanced Test Acc</div><div class="stat-sub">Logistic Regression &amp; 4-Model Benchmark</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-credit-card"></i> 3D Isometric Architecture: Card Streams -> PCA Manifold Cube -> SVM / DT Hyperplane</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: Credit Card Fraud Detection Manifold')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Credit Card Fraud Detection" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;When genuine payments outnumber fraud by 578 to 1, raw accuracy misleads. True FinTech security is measured by <span>ROC-AUC ranking power and minority-class F1 balance</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · CLASS IMBALANCE &amp; COMPARATIVE MODEL BENCHMARKING</span>
+          <h2 class="showcase-title">Handling Extreme Skew Across Four Machine Learning Paradigms</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>With rising digital transactions worldwide, card fraud causes billions in annual losses through both hijacked card credentials and fraudulent new accounts. Because legitimate charges dominate the dataset, we balance evaluation splits and measure Precision (avoiding false card declines), Recall (catching real theft), F1-score, and ROC-AUC across four algorithms.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Methodology</h5>
+            <ul>
+              <li><strong>PCA Feature Space:</strong> 28 anonymized orthogonal components (V1-V28) combined with scaled transaction Time and Amount over 284,808 records.</li>
+              <li><strong>SVM Kernel Margin:</strong> Learns high-margin separation boundaries over scaled latent coordinates, reaching 0.9759 ROC-AUC.</li>
+              <li><strong>Decision Tree Holdout Audit:</strong> Evaluated on 85,443 test rows with 0.83 fraud precision, 0.81 fraud recall, and 0.82 F1-score alongside Logistic Regression (91.88% balanced test accuracy) and KNN.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-balance-scale"></i> Precision vs. Recall Trade-Off in Banking</h5>
+            <ul>
+              <li>High false positives irritate legitimate shoppers and cause abandoned purchases at point of sale.</li>
+              <li>Missed fraud triggers direct chargeback losses; F1-score and ROC curves let analysts tune the optimal threshold.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-file-alt"></i> Complete Research Documentation</h5>
+            <ul>
+              <li>Includes full codebase notebooks (<code>Code/</code>), architectural report (<code>Model.docx</code>), and analytical presentation slides (<code>Presentation/</code>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig1-fraud-metrics.svg', 'SVM ROC-AUC 0.9759 &amp; 4-Model Fraud Comparison')">
+            <img src="images/fig1-fraud-metrics.svg" alt="Credit Card Fraud ROC &amp; Metrics" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · SVM ROC-AUC (0.9759) &amp; Multi-Model Quantitative Summary</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-imbalance-workflow.svg', 'Class Imbalance Reality &amp; Evaluation Workflow')">
+            <img src="images/fig2-imbalance-workflow.svg" alt="Imbalance Workflow" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · 99.83% vs 0.17% Imbalance Handling &amp; Holdout Metrics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> EXPERIMENTAL METRICS</div><h2 class="section-title">Comparative Fraud Model Evaluation (284,808 Records)</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Model</th><th>Evaluation Split / Setup</th><th>Key Fraud Performance</th><th>Primary Advantage</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Support Vector Machine (SVM)</td><td>Scaled PCA Holdout Manifold</td><td class="pos-result">0.9759 ROC-AUC</td><td>Strong separation in non-linear latent space</td></tr>
+          <tr><td class="highlight-col">Decision Tree Classifier</td><td>85,443 Unseen Holdout Rows</td><td class="pos-result">0.82 Fraud F1 (0.83P / 0.81R)</td><td>Fast interpretable rule paths</td></tr>
+          <tr><td>Logistic Regression</td><td>Balanced Undersampled Split</td><td class="pos-result">91.88% Test Accuracy</td><td>Low-latency probabilistic scoring</td></tr>
+          <tr><td>K-Nearest Neighbors (KNN)</td><td>Euclidean Scaled Features</td><td>Distance neighborhood ref.</td><td>Local anomaly density comparison</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#10b981;"></i> Conclusion &amp; Financial Security Takeaways</h3>
+      <p>
+        Evaluating four distinct algorithms over 284,808 card transactions reinforces that margin-based classifiers (SVM at 0.9759 ROC-AUC) and tree ensembles excel on anonymized PCA financial manifolds when evaluated properly on precision, recall, and ROC-AUC rather than misleading imbalanced accuracy. Pairing balanced training splits with strict holdout verification prepares this pipeline for downstream cost-sensitive fraud scoring.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Metric Rigor on Skewed Data</strong>
+          <span>Holding 85,443 rows out confirms genuine fraud recall (0.81) and precision (0.83) instead of memorization.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Strong Kernel Generalization</strong>
+          <span>SVM achieves 0.9759 ROC-AUC across high-dimensional anonymized V1-V28 behavioral embeddings.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Future Streaming Integration</strong>
+          <span>Extending this static classifier with sliding window merchant velocity features unlocks real-time gateway triage.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Browse the repository notebooks and documentation on GitHub or continue to the modular Streamlit WhatsApp Chat Analyzer.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Credit-Card-Fraud-Detection-Using-Machine-Learning" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../whatsapp-chat-analyzer/index.html" class="btn btn-secondary">Next: WhatsApp Chat Analyzer <i class="fas fa-arrow-right"></i></a>
+        <a href="../url-phishing-detection/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: URL Phishing Detection</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 07: Credit Card Fraud Detection</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

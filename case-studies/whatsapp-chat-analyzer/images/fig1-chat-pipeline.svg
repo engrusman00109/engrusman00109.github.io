@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+  <rect width="900" height="480" fill="#080c16"/>
+  <text x="40" y="46" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">WhatsApp Chat Analytics Pipeline (Streamlit + Pandas + WordCloud)</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">End-to-end architecture across preprocessor.py, helper.py, stop_hinglish.txt, and app.py</text>
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="40" y="110" width="250" height="320" rx="14" fill="#0e1526" stroke="#10b981"/>
+    <text x="64" y="148" fill="#34d399" font-size="16" font-weight="700">1. preprocessor.py</text>
+    <text x="64" y="182" fill="#cbd5e1" font-size="13">• Regex timestamp parsing</text>
+    <text x="64" y="212" fill="#cbd5e1" font-size="13">• User &amp; message splitting</text>
+    <text x="64" y="242" fill="#cbd5e1" font-size="13">• Year, month, day extraction</text>
+    <text x="64" y="272" fill="#cbd5e1" font-size="13">• Hourly period binning</text>
+    <text x="64" y="302" fill="#cbd5e1" font-size="13">• Media &amp; URL detection</text>
+
+    <rect x="325" y="110" width="250" height="320" rx="14" fill="#0e1526" stroke="#38bdf8"/>
+    <text x="349" y="148" fill="#38bdf8" font-size="16" font-weight="700">2. helper.py + Stopwords</text>
+    <text x="349" y="182" fill="#cbd5e1" font-size="13">• Per-user vs group stats</text>
+    <text x="349" y="212" fill="#cbd5e1" font-size="13">• Monthly &amp; daily timelines</text>
+    <text x="349" y="242" fill="#cbd5e1" font-size="13">• Weekday &amp; month activity</text>
+    <text x="349" y="272" fill="#cbd5e1" font-size="13">• Hinglish stopword filtering</text>
+    <text x="349" y="302" fill="#cbd5e1" font-size="13">• Top words frequency table</text>
+
+    <rect x="610" y="110" width="250" height="320" rx="14" fill="#0e1526" stroke="#fbbf24"/>
+    <text x="634" y="148" fill="#fbbf24" font-size="16" font-weight="700">3. app.py (Streamlit)</text>
+    <text x="634" y="182" fill="#cbd5e1" font-size="13">• .txt upload widget</text>
+    <text x="634" y="212" fill="#cbd5e1" font-size="13">• KPI summary cards</text>
+    <text x="634" y="242" fill="#cbd5e1" font-size="13">• Matplotlib &amp; Seaborn plots</text>
+    <text x="634" y="272" fill="#cbd5e1" font-size="13">• WordCloud visual render</text>
+    <text x="634" y="302" fill="#cbd5e1" font-size="13">• Hourly activity heatmap</text>
+  </g>
+</svg>

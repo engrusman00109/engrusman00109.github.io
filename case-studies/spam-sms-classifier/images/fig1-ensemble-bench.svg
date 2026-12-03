@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+  <rect width="900" height="480" fill="#080c16"/>
+  <text x="40" y="46" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">11+ Classifier Benchmark &amp; Stacking Performance</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">TF-IDF feature space evaluated across base learners, Voting Classifier, and Stacking Meta-Learner</text>
+  <g font-family="Segoe UI, sans-serif" font-size="13">
+    <text x="40" y="130" fill="#fbbf24" font-weight="700">Voting &amp; Stacking Meta-Learner</text>
+    <rect x="290" y="113" width="510" height="24" rx="6" fill="#1e293b"/>
+    <rect x="290" y="113" width="498" height="24" rx="6" fill="#fbbf24"/>
+    <text x="815" y="130" fill="#fbbf24" font-weight="700">98.07% Acc</text>
+
+    <text x="40" y="182" fill="#38bdf8" font-weight="700">Precision (Spam Class)</text>
+    <rect x="290" y="165" width="510" height="24" rx="6" fill="#1e293b"/>
+    <rect x="290" y="165" width="486" height="24" rx="6" fill="#38bdf8"/>
+    <text x="815" y="182" fill="#38bdf8" font-weight="700">95.38% Prec</text>
+  </g>
+  <rect x="40" y="232" width="820" height="205" rx="14" fill="#0e1526" stroke="#1e293b"/>
+  <text x="68" y="268" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Evaluated Base Classifier Family (11 Models)</text>
+  <g font-family="Consolas, monospace" font-size="13" fill="#94a3b8">
+    <text x="68" y="304">• MultinomialNB (TF-IDF)</text><text x="360" y="304">• ExtraTreesClassifier</text><text x="610" y="304">• SVC (Support Vector)</text>
+    <text x="68" y="336">• RandomForestClassifier</text><text x="360" y="336">• GradientBoostingClassifier</text><text x="610" y="336">• XGBClassifier (XGBoost)</text>
+    <text x="68" y="368">• AdaBoostClassifier</text><text x="360" y="368">• BaggingClassifier</text><text x="610" y="368">• LogisticRegression</text>
+    <text x="68" y="400">• KNeighborsClassifier</text><text x="360" y="400">• DecisionTreeClassifier</text><text x="610" y="400" fill="#34d399">→ Streamlit app.py</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#16141f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg4)"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="84" x2="800" y2="84"/><line x1="0" y1="168" x2="800" y2="168"/>
+    <line x1="0" y1="252" x2="800" y2="252"/><line x1="0" y1="336" x2="800" y2="336"/>
+    <line x1="160" y1="0" x2="160" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/>
+    <line x1="480" y1="0" x2="480" y2="420"/><line x1="640" y1="0" x2="640" y2="420"/>
+  </g>
+  <rect x="36" y="32" width="245" height="28" rx="14" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="158" y="51" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">WIRELESS &amp; VEHICULAR · V2X</text>
+  <text x="36" y="96" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="27" font-weight="700">VANETs Misbehavior Detection</text>
+  <text x="36" y="124" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="14">VeReMi BSM Streams · Physics-Informed Kinematics · PK-TCAN &amp; XGBoost</text>
+
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+    <rect x="36" y="156" width="160" height="66" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="116" y="184" fill="#fbbf24" font-size="13" font-weight="700">V2X BSM Streams</text>
+    <text x="116" y="205" fill="#94a3b8" font-size="11">Position, Speed, Heading</text>
+
+    <line x1="196" y1="189" x2="226" y2="189" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="226" y="156" width="160" height="66" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="306" y="184" fill="#38bdf8" font-size="13" font-weight="700">Physics Check</text>
+    <text x="306" y="205" fill="#94a3b8" font-size="11">SMOTE-Tomek + ANOVA</text>
+
+    <line x1="386" y1="189" x2="416" y2="189" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="416" y="156" width="165" height="66" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="498" y="184" fill="#c084fc" font-size="13" font-weight="700">PK-TCAN + GBDT</text>
+    <text x="498" y="205" fill="#94a3b8" font-size="11">XGBoost &amp; LightGBM</text>
+
+    <line x1="581" y1="189" x2="611" y2="189" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="611" y="156" width="153" height="66" rx="10" fill="#0f172a" stroke="#10b981"/>
+    <text x="687" y="184" fill="#34d399" font-size="13" font-weight="700">OBU Threat Gate</text>
+    <text x="687" y="205" fill="#94a3b8" font-size="11">Sybil · DoS · Spoofing</text>
+  </g>
+
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="36" y="256" width="225" height="124" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="58" y="294" fill="#94a3b8" font-size="12" font-weight="600">ROC-AUC (XGBOOST)</text>
+    <text x="58" y="340" fill="#fbbf24" font-size="38" font-weight="800">0.9056</text>
+    <text x="58" y="364" fill="#64748b" font-size="12">19 V2X Attack Classes</text>
+
+    <rect x="287" y="256" width="225" height="124" rx="12" fill="#0f172a" stroke="#10b981" stroke-opacity="0.45"/>
+    <text x="309" y="294" fill="#94a3b8" font-size="12" font-weight="600">FALSE POSITIVE RATE</text>
+    <text x="309" y="340" fill="#34d399" font-size="38" font-weight="800">&lt;= 1.0%</text>
+    <text x="309" y="364" fill="#64748b" font-size="12">Safety-Calibrated Gate</text>
+
+    <rect x="538" y="256" width="226" height="124" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="560" y="294" fill="#94a3b8" font-size="12" font-weight="600">MEAN OBU LATENCY</text>
+    <text x="560" y="340" fill="#38bdf8" font-size="36" font-weight="800">4.07 ms</text>
+    <text x="560" y="364" fill="#64748b" font-size="12">Real-Time V2X Verification</text>
+  </g>
+</svg>

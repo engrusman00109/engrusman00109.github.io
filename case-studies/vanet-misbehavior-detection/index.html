@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intrusion &amp; Misbehavior Detection in VANETs (V2X Security) | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #f59e0b; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>VANET V2X Security</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>WIRELESS V2X · VEREMI · &le;1% FPR</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-broadcast-tower"></i> CASE STUDY 04 · WIRELESS &amp; VEHICULAR AD-HOC NETWORK SECURITY</div>
+      <h1 class="hero-title">Intrusion &amp; Misbehavior Detection in <span>Vehicular Ad-Hoc Networks (VANETs)</span></h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · V2X Security &amp; Wireless ML Researcher</div>
+        <span class="inst-tag"><i class="fas fa-university"></i> The Islamia University of Bahawalpur</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Intrusion-and-Misbehavior-Detection-in-Vehicular-Ad-Hoc-Networks-VANETs-Using-Machine-Learning" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/...-VANETs-Using-Machine-Learning ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered a modular, object-oriented ML and deep sequence security framework to detect falsified Basic Safety Messages (BSMs), GridSybil attacks, and DoS channel flooding across <strong>VeReMi Raw JSON</strong> and <strong>VeReMi Extension (19 V2X attack classes)</strong>. Unifies physics-informed kinematic-temporal consistency checks, leakage-free <code>SMOTE-Tomek</code> + ANOVA/Mutual Information selection, <strong>XGBoost</strong>, <strong>LightGBM</strong>, and a custom PyTorch <strong>PK-TCAN</strong> (Physics-Informed Kinematic-Temporal Cross-Attention Network) calibrated strictly at <strong>&le;1% False Positive Rate</strong> with a real-time On-Board Unit (OBU) streaming simulator (<strong>4.067 ms</strong> mean latency)."
+         data-plain="Connected vehicles constantly broadcast wireless Basic Safety Messages sharing their location, speed, and heading. Standard cryptographic certificates can confirm a car has a valid key, yet a compromised insider car can still transmit fake GPS positions or flood the wireless channel. This framework checks incoming trajectories against physical motion equations in ~4 milliseconds, catching spoofers with under 1% false alarms.">
+        Engineered a modular, object-oriented ML and deep sequence security framework to detect falsified Basic Safety Messages (BSMs), GridSybil attacks, and DoS channel flooding across <strong>VeReMi Raw JSON</strong> and <strong>VeReMi Extension (19 V2X attack classes)</strong>. Unifies physics-informed kinematic-temporal consistency checks, leakage-free <code>SMOTE-Tomek</code> + ANOVA/Mutual Information selection, <strong>XGBoost</strong>, <strong>LightGBM</strong>, and a custom PyTorch <strong>PK-TCAN</strong> (Physics-Informed Kinematic-Temporal Cross-Attention Network) calibrated strictly at <strong>&le;1% False Positive Rate</strong> with a real-time On-Board Unit (OBU) streaming simulator (<strong>4.067 ms</strong> mean latency).
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">0.9056</div><div class="stat-label">ROC-AUC (XGBoost)</div><div class="stat-sub">81.93% Acc · 0.8392 PR-AUC on VeReMi JSON</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">&le; 1.0%</div><div class="stat-label">Calibrated False Positive Rate</div><div class="stat-sub">OBU Safety Threshold &tau; = 0.8665</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">4.07 ms</div><div class="stat-label">Mean Streaming Latency</div><div class="stat-sub">10.86 ms P99 Real-Time OBU Simulation</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#a855f7;">19 Classes</div><div class="stat-label">VeReMi Extension Taxonomy</div><div class="stat-sub">GridSybil · DoS · DataReplay · Spoofed BSM</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-shield-alt"></i> 3D Isometric Architecture: Wireless V2X BSM Streams -> Shield &amp; PK-TCAN Cross-Attention</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: VANET &amp; V2X Wireless Misbehavior Detection')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of VANET V2X Misbehavior Detection" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Cryptographic keys verify <span>who transmitted a safety packet</span>, not whether its coordinates obey physics. Kinematic cross-attention closes the <span>authenticated insider attack gap</span> in wireless V2X channels.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · THREAT LANDSCAPE &amp; KINEMATIC FEATURE ENGINEERING</span>
+          <h2 class="showcase-title">From Single-Packet Blindness to Physics-Consistent Trajectory Modeling</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Looking at a single isolated V2X beacon cannot reveal a clever lie: a spoofed coordinate looks like any normal GPS coordinate on its own. Instead, our pipeline tracks consecutive beacons from each neighboring vehicle and checks whether its jump in distance matches its previous velocity and heading, catching ghost Sybil cars and impossible speed jumps immediately.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Physics-Informed Engineering &amp; Balancing</h5>
+            <ul>
+              <li><strong>Kinematic-Temporal Features:</strong> Computes inter-arrival delta &Delta;t, beacon frequency 1/&Delta;t, acceleration inconsistency &Delta;a<sub>err</sub>, wrapped heading delta &Delta;&theta;, and Euclidean position projection residual &Delta;p<sub>err</sub>.</li>
+              <li><strong>Leakage-Free Preprocessing:</strong> <code>StandardScaler</code>, <code>SMOTE-Tomek</code> hybrid resampling, and normalized ANOVA F-Test + Mutual Information selection are fitted strictly on training folds.</li>
+              <li><strong>Modular OOP Codebase:</strong> Clean separation across <code>data/</code>, <code>preprocessing/</code>, <code>models/</code>, <code>evaluation/</code>, and <code>simulation/stream_simulator.py</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-database"></i> Dual VeReMi Benchmark Scope</h5>
+            <ul>
+              <li><strong>VeReMi Raw JSON Traces:</strong> Packet-level vehicular telemetry parsed into per-neighbor temporal trajectories.</li>
+              <li><strong>VeReMi Extension (19 Classes):</strong> Covers Constant, Random, Offset, Eventual Stop, Delayed, DataReplay, DoS, DoSRandom, Disruptive, and GridSybil attacks.</li>
+              <li><strong>High-Class Skew Handling:</strong> Addresses severe attack sparsity without test-split data leakage.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-microchip"></i> Custom Scratch PK-TCAN Architecture</h5>
+            <ul>
+              <li><strong>Dilated Causal TCN (r &isin; {1, 2, 4}):</strong> Extracts multi-scale sequence context with zero future lookahead.</li>
+              <li><strong>Kinematic-Physics Cross-Attention:</strong> Attends reported BSM state vectors against derived physics consistency descriptors.</li>
+              <li><strong>Physics-Regularized Focal Loss:</strong> Penalizes confident benign predictions whenever Euclidean projection residual &Delta;p<sub>err</sub> spikes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig1-methodology.png', 'End-to-End VANET Research Methodology Blueprint')">
+            <img src="images/fig1-methodology.png" alt="Research Methodology Blueprint" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · End-to-End VANET Research Methodology Blueprint</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig2-pk-tcan.png', 'Proposed Scratch PyTorch PK-TCAN Neural Architecture')">
+            <img src="images/fig2-pk-tcan.png" alt="PK-TCAN Neural Architecture" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Proposed PK-TCAN Cross-Attention Network Diagram</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 02 · SAFETY CALIBRATION &amp; REAL-TIME OBU STREAMING</span>
+          <h2 class="showcase-title">1% False Positive Threshold &amp; Sub-5ms Packet Simulation</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>In safety-critical driving, false alarms are dangerous: if a security filter falsely cries wolf on honest cars, drivers disable it. Therefore, we strictly calibrate decision thresholds so false positives stay at or below 1.0%, and test packet-by-packet OBU streaming speed to verify alerts finish in ~4 milliseconds.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Threshold Calibration &amp; Streaming Telemetry</h5>
+            <ul>
+              <li><strong>Calibrated Safety Operating Point:</strong> Enforces FPR &le; 1.0% via ROC threshold calibration (&tau; = 0.8665) prior to deployment benchmarking.</li>
+              <li><strong>Gradient-Boosted Baselines:</strong> XGBoost &amp; LightGBM compared directly against custom PK-TCAN under identical &le;1% FPR constraints.</li>
+              <li><strong>Real-Time V2X Simulator:</strong> Packet-by-packet OBU stream benchmark achieves 4.067 ms mean inference latency and 10.857 ms P99 latency.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery-item gallery-wide" onclick="openLightbox('images/fig3-radar-wordcloud.png', 'VeReMi Attack Taxonomy WordCloud &amp; Multi-Metric Model Radar Polygon')">
+          <img src="images/fig3-radar-wordcloud.png" alt="WordCloud and Radar Polygon" loading="lazy" />
+          <div class="gallery-caption">Fig 2.1 · VeReMi Attack Taxonomy &amp; Multi-Metric Model Radar Polygon</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> BENCHMARK TABLE</div><h2 class="section-title">Cross-Dataset Results (Strictly Calibrated at FPR &le; 1.0%)</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Dataset / Model Configuration</th><th>ROC-AUC</th><th>PR-AUC</th><th>Test Accuracy</th><th>Recall @ &le;1% FPR</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">VeReMi JSON · XGBoost</td><td class="pos-result">0.9056</td><td class="pos-result">0.8392</td><td>81.93%</td><td>0.4534 (0.99% FPR)</td></tr>
+          <tr><td class="highlight-col">VeReMi JSON · LightGBM</td><td>0.8920</td><td>0.8240</td><td>80.82%</td><td>0.3788 (0.99% FPR)</td></tr>
+          <tr><td>VeReMi Extension · LightGBM (19 Classes)</td><td>0.7089</td><td>0.6194</td><td>64.26%</td><td>0.2194 (1.00% FPR)</td></tr>
+          <tr><td>VeReMi Extension · XGBoost (19 Classes)</td><td>0.6988</td><td>0.6061</td><td>63.84%</td><td>0.1818 (1.00% FPR)</td></tr>
+          <tr><td>Scratch Sequence Model · PK-TCAN</td><td>0.4957*</td><td>0.5871</td><td>45.37%</td><td>Baseline w/ physics loss</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#f59e0b;"></i> Conclusion &amp; Future Wireless V2X Work</h3>
+      <p>
+        Across both raw JSON traces and the challenging 19-class VeReMi Extension dataset, tree ensembles fueled by physics-informed kinematic features (XGBoost at 0.9056 ROC-AUC and LightGBM) deliver the strongest precision-recall balance under strict &le;1% false-alarm constraints while sustaining 4.07 ms mean packet streaming latency. Transparently documenting where deep sequence baselines (PK-TCAN) still lag tabular gradient boosting provides a concrete roadmap for graph-enhanced V2X temporal attention.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Physics Over Raw Packets</strong>
+          <span>Kinematic discrepancy checks (&Delta;a<sub>err</sub>, &Delta;p<sub>err</sub>, &Delta;&theta;) expose spoofing and Sybil grids that evade static header filters.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Strict 1% FPR Discipline</strong>
+          <span>Safety-calibrated threshold selection prevents benign V2X warnings from spamming connected drivers.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · OBU Edge Ready</strong>
+          <span>4.067 ms mean and 10.857 ms P99 inference fit comfortably inside 100 ms BSM beacon transmission cycles.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Browse the modular V2X simulation repository on GitHub or continue to the NLP Voting &amp; Stacking Spam SMS Classifier.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Intrusion-and-Misbehavior-Detection-in-Vehicular-Ad-Hoc-Networks-VANETs-Using-Machine-Learning" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../spam-sms-classifier/index.html" class="btn btn-secondary">Next: Spam SMS Classifier <i class="fas fa-arrow-right"></i></a>
+        <a href="../secure-federated-aggregation/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: Federated Aggregation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 04: VANET V2X Intrusion &amp; Misbehavior Detection</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

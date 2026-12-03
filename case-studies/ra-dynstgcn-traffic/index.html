@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RA-DynSTGCN: Urban Traffic Forecasting &amp; ADAS Advisories | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #38bdf8; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>RA-DynSTGCN Traffic AI</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>PYTORCH · METR-LA &amp; PEMS-BAY</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-project-diagram"></i> CASE STUDY 01 · INTELLIGENT TRANSPORTATION &amp; SPATIO-TEMPORAL GNNs</div>
+      <h1 class="hero-title">RA-DynSTGCN: Multi-Horizon <span>Urban Traffic Forecasting</span> &amp; ADAS Advisory</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · Author &amp; ML Researcher</div>
+        <span class="inst-tag"><i class="fas fa-university"></i> The Islamia University of Bahawalpur</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/ra-dynstgcn-urban-traffic-forecasting" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/ra-dynstgcn-urban-traffic-forecasting ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered an end-to-end Spatio-Temporal Graph Neural Network (ST-GNN) pipeline in PyTorch for 15-, 30-, and 60-minute highway speed forecasting and downstream congestion risk detection (&lt;45 mph) across <strong>207 METR-LA</strong> and <strong>325 PEMS-BAY</strong> traffic loop sensors. Benchmarked LSTM, GRU-Attention, Transformer, custom <strong>RA-DynSTGCN</strong>, and a Horizon-Adaptive Gated Ensemble across physical and multi-modal road graphs, reaching <strong>4.35 mph 60-min MAE</strong>, <strong>0.9609 ROC-AUC</strong>, and <strong>10.11 ms</strong> inference latency."
+         data-plain="Highway slowdowns spread quickly from one exit to another like ripples in water. By representing 532 real California highway speed sensors as a connected graph neural network, this project predicts traffic speeds up to 60 minutes early with low latency, giving intelligent driving systems time to recommend smooth eco-speeds instead of harsh braking.">
+        Engineered an end-to-end Spatio-Temporal Graph Neural Network (ST-GNN) pipeline in PyTorch for 15-, 30-, and 60-minute highway speed forecasting and downstream congestion risk detection (&lt;45 mph) across <strong>207 METR-LA</strong> and <strong>325 PEMS-BAY</strong> traffic loop sensors. Benchmarked LSTM, GRU-Attention, Transformer, custom <strong>RA-DynSTGCN</strong>, and a Horizon-Adaptive Gated Ensemble across physical and multi-modal road graphs, reaching <strong>4.35 mph 60-min MAE</strong>, <strong>0.9609 ROC-AUC</strong>, and <strong>10.11 ms</strong> inference latency.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">4.35 mph</div><div class="stat-label">60-Min MAE (METR-LA)</div><div class="stat-sub">1.76 mph on PEMS-BAY (9.4% better than baseline)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">0.9609</div><div class="stat-label">Congestion ROC-AUC</div><div class="stat-sub">Binary Speed &lt;45 mph Corridor Warning</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#f59e0b;">10.11 ms</div><div class="stat-label">Mean Inference Latency</div><div class="stat-sub">Fast Enough for Edge / OBU ADAS Cues</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#a855f7;">207 / 325</div><div class="stat-label">Road Graph Sensors</div><div class="stat-sub">5-Minute Intervals · 70/10/20 Chronological Split</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-cube"></i> 3D Isometric Architecture: Road Sensor Graph -> Stacked ST-GNN Layers -> ADAS Speed Advisory</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: RA-DynSTGCN Urban Traffic Forecasting &amp; ADAS Advisory Layer')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of RA-DynSTGCN Urban Traffic Forecasting" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Highway congestion never stays isolated at one sensor: it <span>cascades across directed road graphs</span>. Coupling spatial topology with multi-horizon forecasts turns raw sensor streams into <span>proactive driving advisories</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · PROBLEM &amp; DATA</span>
+          <h2 class="showcase-title">Non-Euclidean Road Graphs &amp; Dual California Highway Benchmarks</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>A traffic jam at one highway merge affects upstream traffic minutes later, while opposite lanes or disconnected streets behave very differently even when physically close on a map. Standard spreadsheet models ignore this road structure. Here we map every loop detector onto a directed road graph and look 60 minutes back to predict the next 15, 30, and 60 minutes simultaneously.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Specification</h5>
+            <ul>
+              <li><strong>METR-LA Corpus:</strong> 207 loop detectors across Los Angeles County highways sampled every 5 minutes (12-step input window Tp = 60 min).</li>
+              <li><strong>PEMS-BAY Corpus:</strong> 325 Bay Area highway sensors across dense freeway junctions with 70% Train / 10% Validation / 20% Chronological Test split.</li>
+              <li><strong>Masked L1 Objective:</strong> Trained end-to-end via masked Mean Absolute Error over valid non-missing sensor entries with Adam scheduling and early stopping.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-exclamation-triangle"></i> Why Traditional Models Fall Short</h5>
+            <ul>
+              <li>ARIMA and VAR struggle when shockwave bottlenecks propagate non-linearly across highway merges.</li>
+              <li>Standard 2D CNNs expect regular image pixels rather than irregular highway sensor graphs.</li>
+              <li>Isolated LSTM sequences cannot anticipate downstream queue spillbacks occurring several hops away.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-network-wired"></i> Multi-Modal Graph Adjacency Formulation</h5>
+            <ul>
+              <li>Physical distance graph built with Gaussian thresholded road-network proximity weights.</li>
+              <li>Adaptive learnable node embeddings capture hidden rush-hour correlations between distant corridors.</li>
+              <li>Temporal cyclical encodings supply time-of-day and weekday periodicity directly into message passing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 02 · ARCHITECTURE &amp; ADAS LAYER</span>
+          <h2 class="showcase-title">RA-DynSTGCN, Dynamic Graph Trajectory &amp; Shockwave Decision Cues</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Our architecture combines spatial graph convolutions (tracking how neighboring sensors influence one another) with temporal sequence blocks and a dynamic adaptive adjacency matrix. It does not stop at raw mph error: a downstream ADAS module computes Shockwave Risk and recommended Eco-Glide speeds so vehicles can decelerate smoothly before hitting sudden queues.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Methodology</h5>
+            <ul>
+              <li><strong>RA-DynSTGCN Blocks:</strong> Interleaved diffusion/spatial graph convolutions, gated TCN/GRU temporal encoders, and residual skip connections.</li>
+              <li><strong>Horizon-Adaptive Gated Ensemble:</strong> Blends strengths of recurrent attention and dynamic GNN predictions across 15-, 30-, and 60-minute windows.</li>
+              <li><strong>ADAS Control Mapping:</strong> Derives Shockwave Risk Index <code>S_shock</code> and Smooth Eco-Speed Advisory <code>V_adv</code> from predicted downstream corridor segments.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig3-ra-dynstgcn-arch.png', 'End-to-End RA-DynSTGCN &amp; ADAS System Architecture')">
+            <img src="images/fig3-ra-dynstgcn-arch.png" alt="System Architecture" loading="lazy" />
+            <div class="gallery-caption">Fig 2.1 · Full ST-GNN Encoder, Multi-Horizon Head &amp; ADAS Advisory Stack</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig4-dynamic-graph-trajectory.png', 'Dynamic Graph Evolution &amp; Horizon Trajectories')">
+            <img src="images/fig4-dynamic-graph-trajectory.png" alt="Dynamic Graph Trajectory" loading="lazy" />
+            <div class="gallery-caption">Fig 2.2 · Dynamic Graph Evolution &amp; Speed Profile Trajectory</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 03 · BENCHMARKS &amp; HORIZON ERROR ANALYSIS</span>
+          <h2 class="showcase-title">Five-Architecture Evaluation Across METR-LA &amp; PEMS-BAY</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Short 15-minute predictions remain relatively close across sequence models, whereas 60-minute long-horizon predictions reveal why road-graph connectivity matters. On METR-LA and PEMS-BAY, graph-aware ensembles maintain tighter errors during rush-hour transitions while detecting congestion alerts (&lt;45 mph) with 0.9609 ROC-AUC.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Analysis</h5>
+            <ul>
+              <li><strong>Fair Baseline Comparison:</strong> Evaluated LSTM, GRU-Attention, Transformer, custom RA-DynSTGCN, and Horizon-Adaptive Ensemble under identical chronological splits.</li>
+              <li><strong>Long-Horizon Advantage:</strong> On METR-LA 60-min horizon, graph-based ensemble lowers MAE by 9.4% relative to strong sequence baselines.</li>
+              <li><strong>Real-Time Readiness:</strong> 10.11 ms average batch/corridor inference leaves ample budget inside 5-minute sensor ticks and vehicle HMI updates.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig1-multihorizon-benchmark.png', 'Multi-Horizon Speed &amp; MAE Benchmark Across Models')">
+            <img src="images/fig1-multihorizon-benchmark.png" alt="Multi-Horizon Benchmark" loading="lazy" />
+            <div class="gallery-caption">Fig 3.1 · Multi-Horizon MAE Comparison on METR-LA &amp; PEMS-BAY</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig2-congestion-roc.png', 'Congestion Alert ROC-AUC (0.9609)')">
+            <img src="images/fig2-congestion-roc.png" alt="Congestion ROC" loading="lazy" />
+            <div class="gallery-caption">Fig 3.2 · Downstream Congestion Detection ROC Curve (0.9609 AUC)</div>
+          </div>
+        </div>
+        <div class="gallery-item gallery-wide" style="margin-top:18px;" onclick="openLightbox('images/fig5-stepwise-error.png', 'Step-by-Step Forecasting Error Across 12 Five-Minute Horizons')">
+          <img src="images/fig5-stepwise-error.png" alt="Stepwise Error" loading="lazy" />
+          <div class="gallery-caption">Fig 3.3 · Stepwise Forecasting Error Growth (Steps 1 to 12 · 5 min to 60 min)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> QUANTITATIVE SUMMARY</div><h2 class="section-title">Multi-Horizon &amp; Operational Performance</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Benchmark / Dimension</th><th>Configuration</th><th>Key Observed Metric</th><th>ADAS / System Significance</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">METR-LA (60-Min Forecast)</td><td>207 Highway Sensors · Horizon-Adaptive Ensemble</td><td class="pos-result">4.35 mph MAE</td><td>9.4% gain over baseline sequence predictor</td></tr>
+          <tr><td class="highlight-col">PEMS-BAY (60-Min Forecast)</td><td>325 Highway Sensors · Multi-Modal Road Graph</td><td class="pos-result">1.76 mph MAE</td><td>Tight multi-junction speed generalization</td></tr>
+          <tr><td>Congestion Event Classification</td><td>Speed Drop &lt; 45 mph Threshold</td><td class="pos-result">0.9609 ROC-AUC</td><td>Proactive corridor &amp; lane slowdown warning</td></tr>
+          <tr><td>Inference &amp; Deployment Latency</td><td>PyTorch Graph Engine on Test Sequences</td><td class="pos-result">10.11 ms Mean</td><td>Suitable for real-time edge / connected-car alerts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#38bdf8;"></i> Conclusion &amp; Future Research Directions</h3>
+      <p>
+        This study demonstrates that bridging graph-structured highway forecasting with downstream ADAS logic creates measurable value beyond standalone regression error. By modeling spatial road connectivity alongside adaptive inter-sensor correlations, RA-DynSTGCN and its Horizon-Adaptive Ensemble anticipate cascading congestion fronts well in advance, translating raw loop-detector speeds into actionable eco-gliding and collision-avoidance guidance.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Topology Matters at 60-Min</strong>
+          <span>Pure sequence models degrade steeply over 30-to-60 minute horizons because upstream queue spillback is inherently spatial.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Actionable ADAS Bridging</strong>
+          <span>Mapping predicted speeds into Shockwave Risk (S_shock) and Eco-Speed (V_adv) links macro traffic AI directly to smoother vehicle actuation.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Future V2X Fusion</strong>
+          <span>Next steps combine highway ST-GNN advisories with federated edge perception and secure V2X BSM verification for resilient smart corridors.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Inspect Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Explore full PyTorch training notebooks on GitHub or continue to the JISR-C accepted UNSW-NB15 Intrusion Detection study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/ra-dynstgcn-urban-traffic-forecasting" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../unsw-intrusion-detection/index.html" class="btn btn-secondary">Next: UNSW-NB15 Intrusion Detection <i class="fas fa-arrow-right"></i></a>
+        <a href="../index.html" class="btn btn-secondary"><i class="fas fa-th-large"></i> All Case Studies</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 01: RA-DynSTGCN Urban Traffic AI</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

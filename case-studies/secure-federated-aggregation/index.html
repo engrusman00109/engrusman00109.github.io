@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trust as a Gate, Not a Weight: Secure Federated Aggregation | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #a855f7; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>Secure Federated Aggregation</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>PYTORCH · UNDER REVIEW (JCS-26-0497)</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-user-shield"></i> CASE STUDY 03 · FEDERATED LEARNING &amp; AUTONOMOUS VISION SECURITY</div>
+      <h1 class="hero-title">Trust as a Gate, Not a Weight: <span>Secure Federated Aggregation</span> for Edge Perception</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · Co-Author &amp; ML Researcher</div>
+        <span class="inst-tag"><i class="fas fa-clock"></i> Under Review: Journal of Computer Security (Manuscript ID: JCS-26-0497)</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/secure-federated-aggregation-edge-security" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/secure-federated-aggregation-edge-security ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered a size-invariant, reputation-gated federated aggregation framework evaluated across <strong>20 clients and 8 natural weather &amp; time-of-day domains on BDD100K</strong> (10,000 validation frames, frozen ResNet-18 512-d visual features, 65,922-param MLP). Uncovered a critical sample-size bias in distance-based defenses like Krum (Spearman &rho; = +0.68 size-to-norm correlation, dropping 9.2 accuracy points even with zero attackers) and replaced soft trust weighting with a hard multiplicative <strong>Trust Gate</strong>, retaining <strong>0.710 clean balanced accuracy</strong> and <strong>0.708 at 45% Byzantine adversaries</strong>."
+         data-plain="When autonomous cars train a shared computer-vision model together across sunny, rainy, foggy, and night driving conditions, attackers can inject poisoned updates. Standard distance defenses mistake smaller honest cars driving at night for outliers and drop them while failing against stealthy small-norm attacks. Our Trust Gate checks update direction relative to honest behavior, protecting edge perception even when 45% of clients turn malicious.">
+        Engineered a size-invariant, reputation-gated federated aggregation framework evaluated across <strong>20 clients and 8 natural weather &amp; time-of-day domains on BDD100K</strong> (10,000 validation frames, frozen ResNet-18 512-d visual features, 65,922-param MLP). Uncovered a critical sample-size bias in distance-based defenses like Krum (Spearman &rho; = +0.68 size-to-norm correlation, dropping 9.2 accuracy points even with zero attackers) and replaced soft trust weighting with a hard multiplicative <strong>Trust Gate</strong>, retaining <strong>0.710 clean balanced accuracy</strong> and <strong>0.708 at 45% Byzantine adversaries</strong>.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#c084fc;">0.710</div><div class="stat-label">Clean Balanced Accuracy</div><div class="stat-sub">Matches Clean FedAvg (Zero Clean Penalty)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">0.708</div><div class="stat-label">Accuracy @ 45% Adversaries</div><div class="stat-sub">Median Drops to 0.574 Under Same Attack</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">0.004</div><div class="stat-label">Clean-vs-Attack Gap</div><div class="stat-sub">At 30% Compromised Clients (vs 0.200 Multi-Krum)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">8 Domains</div><div class="stat-label">Natural BDD100K Shifts</div><div class="stat-sub">20 Edge Clients · 108 to 439 Frames (4.1x Skew)</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-shield-alt"></i> 3D Isometric Architecture: Heterogeneous Weather Clients -> Trust Gate Prism -> Global Model</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: Trust-Gated Federated Aggregation for Autonomous Edge Perception')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Trust-Gated Federated Learning" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Distance-based filters confuse small honest weather clients with attackers. Making trust a <span>size-invariant gate multiplying sample-count weights</span> preserves clean accuracy while neutralizing Byzantine attacks.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · HETEROGENEITY FAILURE MODES</span>
+          <h2 class="showcase-title">Exposing Sample-Size Bias in Krum &amp; Multi-Krum Under Natural Skew</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Autonomous vehicles encounter very uneven data volumes: daytime highway vehicles collect hundreds of frames, whereas vehicles driving in fog or late at night contribute smaller updates. Krum selects updates closest to peers in Euclidean distance, which systematically ignores 18 out of 20 honest clients and lets small shrink-poisoned attackers hijack training.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Discovery</h5>
+            <ul>
+              <li><strong>Empirical Bias Proof:</strong> Spearman &rho; = +0.68 (p = 0.001) between client sample count and update norm; &rho; = -0.53 (p = 0.017) with Krum selection frequency across 30 rounds.</li>
+              <li><strong>Shrink-Poisoning Exploitability:</strong> Under targeted small-norm attacks, Multi-Krum falls to 0.497 and Krum falls to 0.460 (worse than random guess).</li>
+              <li><strong>Documented Negative Findings:</strong> Temporal update consistency inverts under attack (0.91-0.97 malicious vs. 0.67-0.83 honest) and raw cosine magnitude decays 88% late in training.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig2-krum-bias.png', 'Krum Size-Bias Mechanism (18/20 Clients Unselected)')">
+            <img src="images/fig2-krum-bias.png" alt="Krum Size Bias" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · Krum Size-Bias Analysis (&rho; = +0.68 Size-to-Norm Correlation)</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig1-adversary-sweep.png', 'Adversary Fraction Sweep up to 45% Compromised Clients')">
+            <img src="images/fig1-adversary-sweep.png" alt="Adversary Sweep" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Adversary Fraction Sweep (0% to 45% Byzantine Clients)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 02 · TRUST GATE &amp; 7x7x3 EXPERIMENTAL GRID</span>
+          <h2 class="showcase-title">7-Step Size-Invariant Trust Gate &amp; Full Ablation Evaluation</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Each communication round, the central aggregator unit-normalizes every update so big and small vehicles are judged strictly by alignment direction against a clean reference signal, not vector length. Honest cars keep their proportional dataset weight, while adversarial cars are gated cleanly to zero.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Formulation</h5>
+            <ul>
+              <li><strong>Multiplicative Gate Rule:</strong> <code>w_i = normalize(sample_count_i * trust_i)</code> matches clean FedAvg exactly when all participants are honest.</li>
+              <li><strong>Relative Cosine Standing:</strong> Median + MAD thresholding with hard zeroing for negative directional cosine, EMA reputation memory, and median norm clipping.</li>
+              <li><strong>Exhaustive Grid:</strong> 7 aggregators x 7 attack families (label-flip, sign-flip, Gaussian, scale, shrink, stealth) x 3 random seeds over final 10 communication rounds.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig3-heatmap.png', 'Balanced Accuracy Heatmap Across Attacks &amp; Aggregators (30% Attackers)')">
+            <img src="images/fig3-heatmap.png" alt="Balanced Accuracy Heatmap" loading="lazy" />
+            <div class="gallery-caption">Fig 2.1 · Balanced Accuracy Heatmap Across 7 Attacks (30% Attackers)</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig4-convergence.png', '30-Round Federated Convergence Trajectory Under Attacks')">
+            <img src="images/fig4-convergence.png" alt="Convergence" loading="lazy" />
+            <div class="gallery-caption">Fig 2.2 · 30-Round Federated Convergence Trajectory Under Attacks</div>
+          </div>
+        </div>
+        <div class="gallery-item gallery-wide" style="margin-top:18px;" onclick="openLightbox('images/fig5-ablation.png', 'Component Ablation Study: Cosine Gate, Median/MAD &amp; Norm Clipping')">
+          <img src="images/fig5-ablation.png" alt="Component Ablation" loading="lazy" />
+          <div class="gallery-caption">Fig 2.3 · Component Ablation (Relative Cosine Standing, Hard Gate &amp; Norm Clipping)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> BENCHMARK TABLE</div><h2 class="section-title">30% Compromised Clients (Mean of 3 Seeds · Final 10 Rounds)</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Aggregation Rule</th><th>Clean Balanced Acc</th><th>Worst-Case Under Attack</th><th>Robustness Gap</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Trust-Gated (Proposed)</td><td class="pos-result">0.710</td><td class="pos-result">0.706</td><td class="highlight-col">0.004</td></tr>
+          <tr><td>FLTrust (Soft Cosine Weighting)</td><td>0.686</td><td>0.686</td><td>0.000 (2.4 pt clean tax)</td></tr>
+          <tr><td>Coordinate Median</td><td>0.677</td><td>0.654</td><td>0.023 (0.574 @ 45%)</td></tr>
+          <tr><td>Trimmed Mean</td><td>0.696</td><td>0.583</td><td>0.113</td></tr>
+          <tr><td>Multi-Krum</td><td>0.697</td><td>0.497</td><td>0.200 (Shrink Exploit)</td></tr>
+          <tr><td>Krum</td><td>0.618</td><td>0.460</td><td>0.158 (-9.2 pt Clean Drop)</td></tr>
+          <tr><td>Standard FedAvg</td><td>0.710</td><td>0.303</td><td>0.407 (Catastrophic Collapse)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#a855f7;"></i> Conclusion &amp; Future Research Directions</h3>
+      <p>
+        Tested on realistic BDD100K weather and illumination shifts rather than synthetic toy skew, this study proves that trust should operate as a strict multiplicative admission gate rather than a soft continuous weight. Preserving natural sample-count weighting for verified honest clients eliminates the clean accuracy tax of FLTrust while cutting off shrink and sign-flip poisoning attacks up to 45% malicious participation. Currently under active peer review at the Journal of Computer Security (Manuscript ID: JCS-26-0497).
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Zero Clean Accuracy Penalty</strong>
+          <span>Attains 0.710 clean balanced accuracy identical to unprotected FedAvg across 8 natural BDD100K weather domains.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Size-Invariant Defense</strong>
+          <span>Unit normalization + MAD thresholding closes the small-update exploit that collapses Krum and Multi-Krum.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Peer-Reviewed Rigor</strong>
+          <span>Evaluated across a 7x7x3 benchmark grid and submitted to the Journal of Computer Security (JCS-26-0497, Jul 2026).</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Inspect the complete PyTorch 7x7x3 federated experiment repository on GitHub or continue to the Connected Vehicle (VANETs) V2X Security study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/secure-federated-aggregation-edge-security" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../vanet-misbehavior-detection/index.html" class="btn btn-secondary">Next: VANETs V2X Security <i class="fas fa-arrow-right"></i></a>
+        <a href="../unsw-intrusion-detection/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: UNSW-NB15 NIDS</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 03: Trust-Gated Federated Learning (JCS-26-0497)</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

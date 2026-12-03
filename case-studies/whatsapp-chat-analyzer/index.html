@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Text Chat Analyzer (Streamlit App) | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #10b981; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>WhatsApp Chat Analyzer</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>STREAMLIT · HINGLISH NLP · PYTHON</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fab fa-whatsapp"></i> CASE STUDY 08 · MULTILINGUAL TEXT ANALYTICS &amp; STREAMLIT DEPLOYMENT</div>
+      <h1 class="hero-title"><span>WhatsApp Text Chat Analyzer</span> (Interactive Streamlit Application)</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · Python &amp; NLP Developer</div>
+        <span class="inst-tag"><i class="fab fa-python"></i> app.py · preprocessor.py · helper.py · stop_hinglish.txt</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/WhatsApp_Text_Chat_Analysis" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/WhatsApp_Text_Chat_Analysis ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered a modular Python and Streamlit analytics application (<code>app.py</code>, <code>preprocessor.py</code>, <code>helper.py</code>) that ingests raw exported WhatsApp <code>.txt</code> chat transcripts via custom regex date/timestamp parsing. Computes group-wide and per-user message, word, media, and URL counts (<code>URLExtract</code>), monthly and daily timelines, weekday-by-hour Seaborn activity heatmaps, and WordClouds cleaned with a dedicated <code>stop_hinglish.txt</code> Roman-Urdu/Hinglish filter."
+         data-plain="Upload any exported WhatsApp group or individual chat text file and immediately discover who sends the most messages, which days and hours see the heaviest activity, how many media items and web links were shared, and the top discussed words (even in Roman Urdu or Hinglish) inside a clean Streamlit web app.">
+        Engineered a modular Python and Streamlit analytics application (<code>app.py</code>, <code>preprocessor.py</code>, <code>helper.py</code>) that ingests raw exported WhatsApp <code>.txt</code> chat transcripts via custom regex date/timestamp parsing. Computes group-wide and per-user message, word, media, and URL counts (<code>URLExtract</code>), monthly and daily timelines, weekday-by-hour Seaborn activity heatmaps, and WordClouds cleaned with a dedicated <code>stop_hinglish.txt</code> Roman-Urdu/Hinglish filter.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">.txt Parse</div><div class="stat-label">Regex Chat Ingestion</div><div class="stat-sub">Supports 12h/24h WhatsApp Exports</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">Per-User</div><div class="stat-label">Interactive Drilldown</div><div class="stat-sub">Filter Overall Group or Any Participant</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">Hinglish</div><div class="stat-label">Custom Stopwords</div><div class="stat-sub">Dedicated stop_hinglish.txt Filter</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#c084fc;">Streamlit</div><div class="stat-label">Live Visual Dashboard</div><div class="stat-sub">Heatmaps · Timelines · WordClouds</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fab fa-whatsapp"></i> 3D Isometric Architecture: .txt Export -> Parser Prism -> Timelines, Heatmaps &amp; 3D WordCloud</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: WhatsApp Chat Analytics Engine')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of WhatsApp Text Chat Analyzer" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Unstructured messaging transcripts hold rich behavioral timelines: clean regex parsing and <span>custom Hinglish stopword filtering</span> turn messy <code>.txt</code> exports into clear human insights.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · MODULAR PARSING &amp; HINGLISH NLP VISUALIZATION</span>
+          <h2 class="showcase-title">Regex Log Normalization, Temporal Heatmaps &amp; Multilingual Cleaning</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Exported WhatsApp chats look like long, plain-text logs packed with timestamps, system alerts ("added", "left"), omitted media placeholders, and casual Urdu/Hindi words typed in English letters. This app splits every line into structured sender, date, and message columns, strips filler words using a custom Hinglish lexicon, and renders rich activity charts in seconds.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Architecture</h5>
+            <ul>
+              <li><strong><code>preprocessor.py</code>:</strong> Regex splits date headers from message payloads, extracts user vs. group notification tokens, and enriches year, month, day_name, hour, and period features.</li>
+              <li><strong><code>helper.py</code>:</strong> Computes <code>fetch_stats</code> (messages, words, media, URLExtract links), busiest-user share %, monthly/daily series, top-20 words, and WordClouds filtered via <code>stop_hinglish.txt</code>.</li>
+              <li><strong><code>app.py</code>:</strong> Responsive Streamlit sidebar uploader + participant selector rendering Matplotlib bars, timelines, and Seaborn hourly activity heatmaps.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-language"></i> Why Regional Hinglish Filtering Matters</h5>
+            <ul>
+              <li>Standard English stopword lists fail on South Asian chats where conversational fillers like "hai", "kya", "nahi", and "bhai" dominate raw frequency counts.</li>
+              <li>Supplying <code>stop_hinglish.txt</code> reveals genuine topic keywords and project themes inside WordClouds and Top-20 bar charts.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-cubes"></i> Companion Python Packaging Track Record</h5>
+            <ul>
+              <li>Beyond Streamlit analytics, co-authored the open-source <strong><code>isgc</code> (v1.0.2)</strong> university exam summarization package on PyPI (<a href="https://pypi.org/project/isgc/" target="_blank" rel="noopener noreferrer">pypi.org/project/isgc</a> · <a href="https://pepy.tech/projects/isgc" target="_blank" rel="noopener noreferrer"><strong>13,000+ verified downloads</strong></a>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig1-chat-pipeline.svg', 'Modular Streamlit &amp; Regex Processing Architecture')">
+            <img src="images/fig1-chat-pipeline.svg" alt="WhatsApp Chat Pipeline" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · End-to-End Streamlit &amp; Regex Processing Architecture</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-chat-visuals.svg', 'Heatmaps, Hinglish Stopword Filtering &amp; Per-User KPIs')">
+            <img src="images/fig2-chat-visuals.svg" alt="Chat Analytics Modules" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Activity Heatmaps, Hinglish Filter &amp; KPI Extraction Modules</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#10b981;"></i> Conclusion &amp; Extensibility</h3>
+      <p>
+        Splitting ingestion (<code>preprocessor.py</code>), metric computation (<code>helper.py</code>), and UI rendering (<code>app.py</code>) keeps the WhatsApp Chat Analyzer fast, maintainable, and privacy-respecting (all parsing executes locally without external cloud logging). Incorporating a custom Roman-Urdu/Hinglish stopword dictionary ensures real-world regional group chats produce meaningful lexical insights.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Clean MVC-Like Split</strong>
+          <span>Separates regex data wrangling from Pandas aggregations and Streamlit rendering widgets.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Multi-Dimensional Time Views</strong>
+          <span>Captures macro monthly trends, daily spikes, busy weekdays, and hourly user engagement heatmaps.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Future Sentiment &amp; Emoji NLP</strong>
+          <span>Ready to plug in transformer sentiment scoring and emoji clustering modules cleanly inside helper.py.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Inspect the complete Streamlit codebase on GitHub or continue to the Clinical Heart Disease Prediction ML study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/WhatsApp_Text_Chat_Analysis" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../heart-disease-prediction/index.html" class="btn btn-secondary">Next: Heart Disease Prediction <i class="fas fa-arrow-right"></i></a>
+        <a href="../credit-card-fraud-detection/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: Credit Card Fraud Detection</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 08: WhatsApp Text Chat Analyzer</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Legacy / local-only archive files excluded from GitHub Pages deployment
+Freelancing Jobs/
+Research Projects/
+Reviewer/
+case-studies-pdf.html
+portfolio-pdf.html
+generate_case_studies_pdf.py
+generate_complete_portfolio_pdf.py
+generate_executive_pdf.py
+Muhammad_Usman_Akram_Case_Studies.pdf
+Muhammad_Usman_Akram_Portfolio.pdf
+metrics.svg
+transcript.jpg

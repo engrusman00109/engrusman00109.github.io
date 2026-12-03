@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Intrusion Detection (UNSW-NB15 &amp; ANOVA) | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #10b981; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>UNSW-NB15 NIDS</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>IGNITE NGIRI · ACCEPTED JISR-C (2026)</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-shield-virus"></i> CASE STUDY 02 · NETWORK INTRUSION DETECTION · IGNITE NGIRI FUNDED FYP</div>
+      <h1 class="hero-title">ANOVA F-Test Feature Selection for <span>Network Intrusion Detection</span> on UNSW-NB15</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · First Author &amp; Lead Researcher</div>
+        <span class="inst-tag"><i class="fas fa-book"></i> Accepted: JISR-C (Vol. 24, No. 2, 2026 · ID #429) · Ignite NGIRI-2024-24800</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Intrusion-Detection-System-IDs-Through-Significant-Feature-Selection-By-ML-Techniques" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/...Significant-Feature-Selection-By-ML-Techniques ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="First-author undergraduate thesis funded by <strong>Ignite HEC NGIRI (Code: NGIRI-2024-24800)</strong> and <strong>accepted for publication in JISR-C (2026)</strong>. Engineered a two-stage Network Intrusion Detection System (binary attack vs. normal and 9-class attack categorization) on the high-dimensional <strong>UNSW-NB15</strong> benchmark. Applying <strong>ANOVA F-statistic</strong> ranking isolates the top <strong>15 most informative flow features</strong>, reaching <strong>98.67% binary accuracy</strong> with Gaussian Naive Bayes and <strong>78.13% multi-class accuracy</strong> with Gradient Boosting, deployed inside a live <strong>Django</strong> dashboard with federated privacy extensions."
+         data-plain="Modern computer networks carry dozens of noisy packet fields on every connection, which slows down security monitors and causes false alarms. Our Ignite-funded thesis and accepted journal paper uses ANOVA statistics to select just the 15 clearest clues in network traffic, spotting intrusions at 98.67% binary accuracy inside a working Django web console.">
+        First-author undergraduate thesis funded by <strong>Ignite HEC NGIRI (Code: NGIRI-2024-24800)</strong> and <strong>accepted for publication in JISR-C (2026)</strong>. Engineered a two-stage Network Intrusion Detection System (binary attack vs. normal and 9-class attack categorization) on the high-dimensional <strong>UNSW-NB15</strong> benchmark. Applying <strong>ANOVA F-statistic</strong> ranking isolates the top <strong>15 most informative flow features</strong>, reaching <strong>98.67% binary accuracy</strong> with Gaussian Naive Bayes and <strong>78.13% multi-class accuracy</strong> with Gradient Boosting, deployed inside a live <strong>Django</strong> dashboard with federated privacy extensions.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">98.67%</div><div class="stat-label">Binary Accuracy (GNB)</div><div class="stat-sub">Gaussian Naive Bayes · 0.99 ROC-AUC</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">78.13%</div><div class="stat-label">Multi-Class (GB / XGB)</div><div class="stat-sub">9 Distinct UNSW-NB15 Attack Families</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">Top 15</div><div class="stat-label">ANOVA F-Test Features</div><div class="stat-sub">Pruned from 40+ Flow Attributes (~65% Cut)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#c084fc;">JISR-C 2026</div><div class="stat-label">Accepted Journal Paper</div><div class="stat-sub">Vol. 24, No. 2 · Ignite NGIRI-2024-24800</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-shield-alt"></i> 3D Isometric Architecture: Packet Streams -> ANOVA Filter (15 Features) -> Classifiers -> Django UI</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: UNSW-NB15 Network Intrusion Detection Pipeline')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Network Intrusion Detection System" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Selecting the <span>top 15 statistically significant flow attributes</span> with ANOVA F-testing reduces model complexity by over 65% while preserving <span>98.67% binary intrusion detection accuracy</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · DATASET &amp; ANOVA FEATURE RANKING</span>
+          <h2 class="showcase-title">Two-Stage UNSW-NB15 Architecture &amp; Feature Reduction</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Legacy datasets like KDD99 fail against modern cyber threats. We worked with the realistic UNSW-NB15 traffic benchmark containing normal activity alongside nine modern attack types such as DoS, Exploits, Reconnaissance, Fuzzers, and Backdoors. By ranking features with an ANOVA F-test, we drop redundant noise and keep only the 15 strongest indicators for rapid screening.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Methodology</h5>
+            <ul>
+              <li><strong>Two-Stage Design:</strong> Stage 1 executes fast binary anomaly triage (Normal vs. Attack); Stage 2 performs fine-grained 9-class attack attribution.</li>
+              <li><strong>Statistical Feature Selection:</strong> One-way ANOVA F-statistics quantify between-class variance relative to within-class variance across all numeric and encoded categorical flow features.</li>
+              <li><strong>Preprocessing Discipline:</strong> Missing-value sanitization, label encoding for protocol/service states, and feature scaling fitted cleanly inside training partitions.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig5-network-arch.png', 'Proposed Two-Stage NIDS Pipeline Architecture (JISR-C)')">
+            <img src="images/fig5-network-arch.png" alt="NIDS Pipeline Architecture" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · End-to-End Two-Stage NIDS Pipeline Architecture</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig1-binary-multiclass.png', 'Binary vs. Multi-Class Accuracy Across Top-15 Features')">
+            <img src="images/fig1-binary-multiclass.png" alt="Binary vs Multi-Class Accuracy" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Binary (98.67%) vs. Multi-Class (78.13%) Benchmark</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 02 · ROC DIAGNOSTICS &amp; CONFUSION ANALYSIS</span>
+          <h2 class="showcase-title">Classifier Benchmarking: Gaussian NB, Logistic Regression &amp; Gradient Boosting</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Different classifiers shine at different depths: variance-smoothed Gaussian Naive Bayes excels at crisp binary "safe vs. attack" alarms at ultra-low latency, whereas Gradient Boosting builds deep decision ensembles that tell subtle categories apart (such as Fuzzers versus Generic or Exploits) with a 0.90+ area under the ROC curve.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Evaluation</h5>
+            <ul>
+              <li><strong>Binary Evaluation:</strong> Variance-smoothed GNB delivers 98.67% accuracy with steep ROC lift and rapid linear scoring speed.</li>
+              <li><strong>Multi-Class Granularity:</strong> Gradient Boosting / XGBoost achieves 78.13% across imbalanced UNSW-NB15 families, while exposing overlap on rare Worms/Shellcode classes.</li>
+              <li><strong>Confusion Matrix Diagnostics:</strong> Per-class precision, recall, and F1 matrices pinpoint minority-class overlap to guide weighted sampling improvements.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig2-roc-nb.png', 'Binary ROC Curve: Gaussian Naive Bayes (JISR-C)')">
+            <img src="images/fig2-roc-nb.png" alt="Binary ROC Curve" loading="lazy" />
+            <div class="gallery-caption">Fig 2.1 · Binary ROC Curve: Gaussian Naive Bayes (98.67% Acc)</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig3-roc-gb.png', 'Multi-Class ROC Curves: Gradient Boosting')">
+            <img src="images/fig3-roc-gb.png" alt="Multi-Class ROC Curve" loading="lazy" />
+            <div class="gallery-caption">Fig 2.2 · Multi-Class ROC Curves Across UNSW-NB15 Families</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 03 · DJANGO DEPLOYMENT &amp; FEDERATED EXTENSION</span>
+          <h2 class="showcase-title">Web SOC Console &amp; Privacy-Preserving Distributed NIDS</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Beyond static notebooks, we serialized the trained classifiers into a live Django web interface where network analysts can submit packet attributes and get immediate verdicts. Our accepted JISR-C manuscript also extends this setup into federated learning so organizations can train intrusion detectors collaboratively without exposing raw packet logs.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Engineering &amp; Privacy Extension</h5>
+            <ul>
+              <li><strong>Django Inference Console:</strong> Joblib-persisted preprocessing scalers and classification models wired into clean Django request handlers.</li>
+              <li><strong>Centralized vs. Federated Audit:</strong> Benchmarked privacy-preserving distributed training across decentralized SOC nodes against centralized UNSW-NB15 baselines.</li>
+              <li><strong>Peer-Reviewed Impact:</strong> Funded under Ignite NGIRI-2024-24800 and accepted in JISR-C Vol. 24, No. 2 (2026).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item" onclick="openLightbox('images/fig4-cm-gb.png', 'Multi-Class Confusion Matrix (Gradient Boosting)')">
+            <img src="images/fig4-cm-gb.png" alt="Confusion Matrix" loading="lazy" />
+            <div class="gallery-caption">Fig 3.1 · Multi-Class Confusion Matrix (Gradient Boosting)</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/fig6-federated-extension.png', 'Centralized ML vs. Federated Learning Privacy Extension (JISR-C)')">
+            <img src="images/fig6-federated-extension.png" alt="Centralized vs Federated NIDS" loading="lazy" />
+            <div class="gallery-caption">Fig 3.2 · Centralized ML vs. Federated Privacy-Preserving NIDS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> BENCHMARK RESULTS</div><h2 class="section-title">UNSW-NB15 Two-Stage Performance Summary</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Detection Stage</th><th>Best Performing Model</th><th>Feature Set</th><th>Observed Performance</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Stage 1 · Binary Attack Triage</td><td>Gaussian Naive Bayes (Variance Smoothed)</td><td>Top 15 ANOVA Features</td><td class="pos-result">98.67% Accuracy</td></tr>
+          <tr><td class="highlight-col">Stage 2 · 9-Class Categorization</td><td>Gradient Boosting / XGBoost</td><td>Top 15 ANOVA Features</td><td class="pos-result">78.13% Accuracy</td></tr>
+          <tr><td>Baseline Benchmark Comparison</td><td>Logistic Regression</td><td>UNSW-NB15 Standard Split</td><td>Low-latency linear reference</td></tr>
+          <tr><td>Production &amp; Publication</td><td>Django Web App + JISR-C Journal</td><td>Serialized Joblib + FL Extension</td><td class="pos-result">Accepted (Vol. 24, No. 2, 2026)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#10b981;"></i> Conclusion &amp; Academic Impact</h3>
+      <p>
+        Combining lightweight ANOVA F-test dimensionality reduction with two-stage supervised classification resolves both the latency overhead of high-dimensional packet flows and the accuracy demands of real-time intrusion monitoring. Funded by Ignite NGIRI (NGIRI-2024-24800) and accepted in JISR-C (2026), this framework bridges statistical feature selection, Django web deployment, and decentralized privacy-preserving cybersecurity.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Compact 15-Feature Footprint</strong>
+          <span>Dropping redundant packet telemetry cuts compute cost while retaining 98.67% binary attack separation.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Django SOC Readiness</strong>
+          <span>Serialized pipelines move seamlessly from research notebooks into an interactive Django analyst dashboard.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Peer-Reviewed Validation</strong>
+          <span>Officially accepted in JISR-C Vol. 24, No. 2 (2026), laying groundwork for federated multi-organization NIDS.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Inspect the UNSW-NB15 repository on GitHub or continue to the Journal of Computer Security Trust-Gated Federated Learning study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Intrusion-Detection-System-IDs-Through-Significant-Feature-Selection-By-ML-Techniques" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../secure-federated-aggregation/index.html" class="btn btn-secondary">Next: Trust-Gated Federated Learning <i class="fas fa-arrow-right"></i></a>
+        <a href="../ra-dynstgcn-traffic/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: RA-DynSTGCN Traffic</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 02: UNSW-NB15 Intrusion Detection (JISR-C 2026)</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

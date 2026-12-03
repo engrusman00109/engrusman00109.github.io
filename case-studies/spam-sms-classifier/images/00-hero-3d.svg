@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="isoTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cyanPrism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="amberPrism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#060913"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <!-- Isometric floor grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <path d="M120 560 L640 260 L1160 560 L640 860 Z" fill="none"/>
+    <line x1="250" y1="485" x2="770" y2="785"/><line x1="380" y1="410" x2="900" y2="710"/>
+    <line x1="510" y1="335" x2="1030" y2="635"/><line x1="250" y1="635" x2="770" y2="335"/>
+    <line x1="380" y1="710" x2="900" y2="410"/><line x1="510" y1="785" x2="1030" y2="485"/>
+  </g>
+
+  <!-- Stage 1: 3D SMS Message Bubbles -->
+  <g transform="translate(115,240)">
+    <polygon points="0,35 120,-25 180,10 60,70" fill="url(#isoTop)" stroke="#38bdf8" stroke-width="1.5"/>
+    <polygon points="0,35 60,70 60,115 0,80" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <polygon points="60,70 180,10 180,55 60,115" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="90" y="32" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="middle">RAW SMS</text>
+
+    <g transform="translate(18,110)">
+      <polygon points="0,35 120,-25 180,10 60,70" fill="url(#isoTop)" stroke="#fbbf24" stroke-width="1.5"/>
+      <polygon points="0,35 60,70 60,115 0,80" fill="#0b1220" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <polygon points="60,70 180,10 180,55 60,115" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <text x="90" y="32" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">TEXT CLEAN</text>
+    </g>
+  </g>
+
+  <!-- Flow conduits 1->2 -->
+  <g fill="none" stroke="#38bdf8" stroke-width="2.5" filter="url(#neon)">
+    <path d="M295,295 C355,295 365,345 415,345"/>
+    <path d="M313,405 C365,405 375,365 415,365" stroke="#fbbf24"/>
+  </g>
+
+  <!-- Stage 2: 3D TF-IDF Vector Matrix Cube -->
+  <g transform="translate(415,255)">
+    <polygon points="95,0 190,52 95,104 0,52" fill="url(#cyanPrism)" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="0,52 95,104 95,212 0,160" fill="#0b172a" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1.6"/>
+    <polygon points="95,104 190,52 190,160 95,212" fill="#091220" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.6"/>
+    <!-- Matrix dots inside cube -->
+    <g fill="#38bdf8" opacity="0.85">
+      <circle cx="35" cy="95" r="4"/><circle cx="55" cy="107" r="4"/><circle cx="75" cy="119" r="4"/>
+      <circle cx="35" cy="122" r="4"/><circle cx="55" cy="134" r="4"/><circle cx="75" cy="146" r="4"/>
+      <circle cx="120" cy="118" r="4" fill="#fbbf24"/><circle cx="145" cy="104" r="4" fill="#fbbf24"/>
+      <circle cx="120" cy="145" r="4" fill="#fbbf24"/><circle cx="145" cy="131" r="4" fill="#fbbf24"/>
+    </g>
+    <text x="95" y="242" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="middle">TF-IDF VECTORIZER</text>
+  </g>
+
+  <!-- Flow conduits 2->3 -->
+  <g fill="none" stroke="#38bdf8" stroke-width="2.2" filter="url(#neon)">
+    <path d="M605,345 C655,345 660,245 710,245"/>
+    <path d="M605,360 C655,360 660,360 710,360" stroke="#fbbf24"/>
+    <path d="M605,375 C655,375 660,475 710,475" stroke="#a855f7"/>
+  </g>
+
+  <!-- Stage 3: 3D Ensemble Base Learners -->
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle" font-weight="700">
+    <!-- NB -->
+    <g transform="translate(710,195)">
+      <polygon points="75,0 150,38 75,76 0,38" fill="url(#cyanPrism)" stroke="#38bdf8" stroke-width="1.8"/>
+      <polygon points="0,38 75,76 75,110 0,72" fill="#0b1526" stroke="#38bdf8"/>
+      <polygon points="75,76 150,38 150,72 75,110" fill="#0e1a2f" stroke="#38bdf8"/>
+      <text x="75" y="44" fill="#ffffff" font-size="13">MultinomialNB</text>
+    </g>
+    <!-- ExtraTrees / RF -->
+    <g transform="translate(710,315)">
+      <polygon points="75,0 150,38 75,76 0,38" fill="url(#amberPrism)" stroke="#fbbf24" stroke-width="1.8"/>
+      <polygon points="0,38 75,76 75,110 0,72" fill="#171412" stroke="#fbbf24"/>
+      <polygon points="75,76 150,38 150,72 75,110" fill="#1f1912" stroke="#fbbf24"/>
+      <text x="75" y="44" fill="#ffffff" font-size="13">ExtraTrees · SVC</text>
+    </g>
+    <!-- XGBoost -->
+    <g transform="translate(710,435)">
+      <polygon points="75,0 150,38 75,76 0,38" fill="#a855f7" fill-opacity="0.28" stroke="#c084fc" stroke-width="1.8"/>
+      <polygon points="0,38 75,76 75,110 0,72" fill="#160f24" stroke="#c084fc"/>
+      <polygon points="75,76 150,38 150,72 75,110" fill="#1d1330" stroke="#c084fc"/>
+      <text x="75" y="44" fill="#ffffff" font-size="13">XGBoost · GB</text>
+    </g>
+  </g>
+
+  <!-- Flow 3->4 -->
+  <g fill="none" stroke="#fbbf24" stroke-width="2.4" filter="url(#neon)">
+    <path d="M860,250 C905,250 915,355 955,355"/>
+    <path d="M860,365 L955,365"/>
+    <path d="M860,485 C905,485 915,375 955,375"/>
+  </g>
+
+  <!-- Stage 4: Stacking Meta-Learner Sphere + Outputs -->
+  <g transform="translate(955,310)">
+    <circle cx="55" cy="55" r="52" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" filter="url(#neon)"/>
+    <circle cx="55" cy="55" r="36" fill="#fbbf24" fill-opacity="0.16" stroke="#38bdf8" stroke-dasharray="6 4"/>
+    <text x="55" y="51" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" text-anchor="middle">STACKING</text>
+    <text x="55" y="68" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" text-anchor="middle">98.07%</text>
+  </g>
+
+  <g fill="none" stroke-width="2.5" filter="url(#neon)">
+    <path d="M1062,345 C1095,345 1105,270 1135,270" stroke="#10b981"/>
+    <path d="M1062,385 C1095,385 1105,460 1135,460" stroke="#f43f5e"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-weight="700" text-anchor="middle">
+    <rect x="1135" y="232" width="110" height="72" rx="14" fill="#052e22" stroke="#10b981" stroke-width="2"/>
+    <text x="1190" y="264" fill="#34d399" font-size="15">HAM</text>
+    <text x="1190" y="285" fill="#a7f3d0" font-size="11">Inbox Safe</text>
+
+    <rect x="1135" y="422" width="110" height="72" rx="14" fill="#2d0a15" stroke="#f43f5e" stroke-width="2"/>
+    <text x="1190" y="454" fill="#fb7185" font-size="15">SPAM</text>
+    <text x="1190" y="475" fill="#fecdd3" font-size="11">95.38% Prec</text>
+  </g>
+</svg>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL-Based Phishing Website Detection | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #38bdf8; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>URL Phishing Detection</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>CYBERSECURITY ML · 94.5% GBM</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-link"></i> CASE STUDY 06 · CYBERSECURITY · MALICIOUS URL CLASSIFICATION</div>
+      <h1 class="hero-title">URL-Based <span>Phishing Website Detection</span> Using Machine Learning</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · ML Security Developer</div>
+        <span class="inst-tag"><i class="fab fa-python"></i> Scikit-Learn · 8 Benchmarked Models · Phishing_model.pkl + app.py</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/URL-Based-Phishing-Detection-using-machine-Learning" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/URL-Based-Phishing-Detection-using-machine-Learning ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered an ML phishing URL classifier trained across <strong>5,849 deduplicated URL instances</strong> and <strong>30 lexical, structural, transport, and domain-reputation features</strong> (IP addresses, URL length, <code>@</code> symbols, redirects, subdomains, HTTPS, domain age, and PageRank). Benchmarked 8 supervised algorithms (Gradient Boosting, MLP, Random Forest, SVM, Logistic Regression, KNN, Decision Tree, and Naive Bayes), with <strong>Gradient Boosting leading at 94.5% test accuracy</strong> and packaged via <code>Phishing_model.pkl</code> and <code>app.py</code>."
+         data-plain="Scammers disguise fake banking and login pages behind tricky web links before blacklists can block them. This detector scans 30 structural clues inside any URL, such as raw IP links, sneaky redirects, missing HTTPS history, and unusual domain patterns, warning users with 94.5% accuracy before they enter passwords.">
+        Engineered an ML phishing URL classifier trained across <strong>5,849 deduplicated URL instances</strong> and <strong>30 lexical, structural, transport, and domain-reputation features</strong> (IP addresses, URL length, <code>@</code> symbols, redirects, subdomains, HTTPS, domain age, and PageRank). Benchmarked 8 supervised algorithms (Gradient Boosting, MLP, Random Forest, SVM, Logistic Regression, KNN, Decision Tree, and Naive Bayes), with <strong>Gradient Boosting leading at 94.5% test accuracy</strong> and packaged via <code>Phishing_model.pkl</code> and <code>app.py</code>.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">94.5%</div><div class="stat-label">Gradient Boosting</div><div class="stat-sub">Top Performer Across 8 Classifiers</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">93.9%</div><div class="stat-label">Neural Net (MLP)</div><div class="stat-sub">RF &amp; SVM Tied Closely at 93.8%</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">30 Clues</div><div class="stat-label">Extracted URL Signals</div><div class="stat-sub">Lexical, DOM, WHOIS &amp; PageRank Features</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#a855f7;">5,849</div><div class="stat-label">Cleaned URL Corpus</div><div class="stat-sub">Deduplicated from phishing.csv + app.py</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-lock"></i> 3D Isometric Architecture: URL Scanner Grid -> Gradient Boosting Prism -> Safe vs Phishing</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: URL-Based Phishing Defense Pipeline')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Phishing Detection" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Static URL blocklists always arrive after a victim clicks. Extracting <span>30 structural and reputation heuristics</span> catches zero-day phishing links at click time with <span>94.5% accuracy</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · 30-FEATURE TAXONOMY &amp; 8-MODEL BENCHMARK</span>
+          <h2 class="showcase-title">Lexical, TLS &amp; Web-Graph Signals Across Eight Supervised Models</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Phishing attackers leave fingerprints in how their links are structured: overly long URLs hiding legitimate brand names, raw IP addresses instead of proper domain names, newly registered certificates, or hidden iframe redirects. We check 30 of these clues simultaneously across 8 ML algorithms to pick the most accurate classifier.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Pipeline</h5>
+            <ul>
+              <li><strong>Data Sanitization:</strong> Loaded and deduplicated <code>phishing.csv</code> down to 5,849 unique labeled rows with zero null leakage across 30 engineered attributes + target class.</li>
+              <li><strong>8-Classifier Sweep:</strong> Evaluated Gradient Boosting (94.5%), MLP (93.9%), Random Forest (93.8%), SVM (93.8%), Logistic Regression (92.2%), KNN (92.2%), Decision Tree (91.0%), and Naive Bayes (66.0%).</li>
+              <li><strong>Deployment Artifact:</strong> Exported winning Gradient Boosting classifier to <code>Phishing_model.pkl</code> integrated with <code>app.py</code> for live link auditing.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-search"></i> Why Gradient Boosting Beats Naive Bayes by 28.5%</h5>
+            <ul>
+              <li>Naive Bayes (66.0%) assumes strict conditional independence across URL attributes, which fails when features correlate (e.g., short-lived domain + missing PageRank + suspicious anchor tags).</li>
+              <li>Gradient Boosting iteratively learns shallow interaction trees that capture non-linear combinations of lexical obfuscation and weak domain reputation.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-globe"></i> Real-Time Click Protection Readiness</h5>
+            <ul>
+              <li>Requires only lightweight URL parsing and domain metadata checks without rendering full malicious pages in an unsafe browser tab.</li>
+              <li>Ideal as a pre-click gateway filter inside browser extensions, email scanners, and institutional security proxies.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig1-phishing-models.svg', '8-Model Phishing Detection Accuracy Comparison')">
+            <img src="images/fig1-phishing-models.svg" alt="Phishing Model Comparison" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · 8-Model Accuracy Benchmark (Gradient Boosting Leading at 94.5%)</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-feature-taxonomy.svg', '30-Feature Lexical, Transport, DOM &amp; Reputation Taxonomy')">
+            <img src="images/fig2-feature-taxonomy.svg" alt="URL Feature Taxonomy" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Four Groups of 30 URL Structural &amp; Reputation Clues</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> BENCHMARK TABLE</div><h2 class="section-title">Eight-Model Experimental Leaderboard (5,849 Deduplicated URLs)</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Classifier</th><th>Learning Paradigm</th><th>Accuracy</th><th>Assessment</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Gradient Boosting Classifier</td><td>Sequential Additive Boosting</td><td class="pos-result">94.5%</td><td>Best accuracy &amp; interaction modeling (Deployed)</td></tr>
+          <tr><td>Multi-Layer Perceptron (MLP)</td><td>Feedforward Neural Net</td><td>93.9%</td><td>Strong continuous feature boundary</td></tr>
+          <tr><td>Random Forest &amp; SVM</td><td>Bagged Trees / Margin Kernel</td><td>93.8%</td><td>Consistent runner-up robustness</td></tr>
+          <tr><td>Logistic Regression &amp; KNN</td><td>Linear / Instance-Based</td><td>92.2%</td><td>Compact baseline reference</td></tr>
+          <tr><td>Decision Tree</td><td>Single Hierarchical Split</td><td>91.0%</td><td>Interpretable tree rules (<code>tree.txt</code>)</td></tr>
+          <tr><td>Naive Bayes</td><td>Probabilistic Baseline</td><td>66.0%</td><td>Degraded by correlated URL attributes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#38bdf8;"></i> Conclusion &amp; Future Phishing Defense</h3>
+      <p>
+        Probing 30 structural, transport, and domain reputation attributes enables reliable phishing link classification without relying on reactive blacklists. Tree-boosting ensembles (Gradient Boosting at 94.5%) and deep MLPs (93.9%) significantly outperform independence-assuming baselines on correlated web signals, and packaging <code>Phishing_model.pkl</code> into <code>app.py</code> allows immediate security screening.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Zero-Day Link Resilience</strong>
+          <span>Detects newly registered malicious domains by inspecting URL syntax, HTTPS validity, and link patterns.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Feature Interaction Matters</strong>
+          <span>Gradient Boosting gains +28.5 percentage points over Naive Bayes by modeling compound lexical and WHOIS red flags.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Browser &amp; Mail Extension Ready</strong>
+          <span>Next iterations can integrate character-level Transformer embeddings alongside TLS certificate inspection.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Inspect the notebook and <code>app.py</code> on GitHub or continue to the 284,808-transaction Credit Card Fraud Detection case study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/URL-Based-Phishing-Detection-using-machine-Learning" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../credit-card-fraud-detection/index.html" class="btn btn-secondary">Next: Credit Card Fraud Detection <i class="fas fa-arrow-right"></i></a>
+        <a href="../spam-sms-classifier/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: Spam SMS Classifier</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 06: URL-Based Phishing Website Detection</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

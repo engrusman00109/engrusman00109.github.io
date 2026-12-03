@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regional Sales Analysis Report (Python, Power BI &amp; Excel) | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #f59e0b; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>Regional Sales BI</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>BIG DATA BI · PYTHON · POWER BI · EXCEL</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-chart-pie"></i> CASE STUDY 10 · BIG DATA ANALYTICS &amp; BUSINESS INTELLIGENCE</div>
+      <h1 class="hero-title">Regional Sales Analysis: <span>5-Year U.S. Intelligence</span> (Python, Power BI &amp; Excel)</h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · Big Data &amp; BI Analyst</div>
+        <span class="inst-tag"><i class="fas fa-chart-bar"></i> Pandas · Seaborn · 3-Page Power BI (.pbix) · Executive Strategy Deck</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Regional-Sales-Analysis-Report-Using-Python-Power-Bi-and-Excel" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/Regional-Sales-Analysis-Report... ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Engineered a full-stack Business Intelligence and Exploratory Data Analysis pipeline spanning <strong>5 years of historical U.S. sales records</strong> across relational enterprise sheets (Orders, Customers, Products, 2017 Budgets, and U.S. Regions). Unified Excel data hygiene, Python feature engineering (<code>pandas</code>, <code>numpy</code>, <code>seaborn</code>), a <strong>3-page interactive Power BI dashboard</strong> (<code>.pbix</code>), and an executive PPTX strategy deck uncovering <strong>$230M California market dominance</strong>, May-June seasonal surges, 54% Wholesale channel volume, and ~38% Export profit margins."
+         data-plain="Turned 5 years of scattered U.S. sales spreadsheets into clean Python insights, a 3-page interactive Power BI dashboard, and clear executive recommendations, revealing peak sales months (May and June), California as the top revenue state ($230M), highest-margin export channels (~38%), and top-performing SKUs.">
+        Engineered a full-stack Business Intelligence and Exploratory Data Analysis pipeline spanning <strong>5 years of historical U.S. sales records</strong> across relational enterprise sheets (Orders, Customers, Products, 2017 Budgets, and U.S. Regions). Unified Excel data hygiene, Python feature engineering (<code>pandas</code>, <code>numpy</code>, <code>seaborn</code>), a <strong>3-page interactive Power BI dashboard</strong> (<code>.pbix</code>), and an executive PPTX strategy deck uncovering <strong>$230M California market dominance</strong>, May-June seasonal surges, 54% Wholesale channel volume, and ~38% Export profit margins.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">5 Years</div><div class="stat-label">U.S. Sales Ledger</div><div class="stat-sub">5 Joined Relational Enterprise Tables</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">$230M</div><div class="stat-label">California Revenue</div><div class="stat-sub">#1 Top Performing State (Northeast Lags)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">54% / 38%</div><div class="stat-label">Channel Split / Margin</div><div class="stat-sub">Wholesale Leads Vol · Export Leads Margin</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#a855f7;">3 Pages</div><div class="stat-label">Power BI + PPTX Deck</div><div class="stat-sub">Summary · Customer Seg · What-If Scenarios</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-chart-bar"></i> 3D Isometric Architecture: Excel &amp; Relational Tables -> Python EDA -> 3D U.S. Power BI Maps</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.jpg', '3D Architecture: End-to-End Business Intelligence &amp; Sales Pipeline')">
+          <img src="images/00-hero-3d.jpg" alt="3D Isometric Architecture of Regional Sales BI" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;Clean relational modeling transforms raw spreadsheets from backward-looking ledgers into <span>strategic margin, SKU, and regional growth intelligence</span>.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · DATA INTEGRATION, PYTHON EDA &amp; POWER BI ARCHITECTURE</span>
+          <h2 class="showcase-title">From Raw Multi-Sheet Excel Workbooks to Three-Page Interactive Intelligence</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Sales executives struggled with disconnected spreadsheets across states, customer accounts, and product lines without clear margin visibility. We merged five historical tables in Python, engineered unit-margin and seasonality metrics, and designed a 3-page interactive Power BI workbook so decision-makers can slice revenue by state, channel, or client in real time.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Pipeline</h5>
+            <ul>
+              <li><strong>Relational Star Schema:</strong> Cleaned in Excel and merged in Pandas across Orders, Customers, Products, Budgets, and Regions tables.</li>
+              <li><strong>Python Margin Engineering:</strong> Computed gross margin %, seasonal monthly cycles, Pareto SKU concentration (Products 26 &amp; 25 = ~25% revenue), and regional correlation heatmaps.</li>
+              <li><strong>Three-Page Power BI (.pbix):</strong> (1) Executive Performance Summary, (2) Customer &amp; Channel Segmentation, and (3) Interactive Revenue &amp; Margin Scenario Planner.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery-item gallery-dark gallery-wide" onclick="openLightbox('images/fig1-banner.png', 'Regional Sales Intelligence Project Header &amp; Scope')">
+          <img src="images/fig1-banner.png" alt="Regional Sales Analysis Banner" loading="lazy" />
+          <div class="gallery-caption">Fig 1.1 · End-to-End Python, Excel &amp; Power BI Workflow Banner</div>
+        </div>
+        <div class="image-gallery-2col" style="margin-top:18px;">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-dashboard-p1.png', 'Power BI Dashboard Page 1: Executive Performance Summary')">
+            <img src="images/fig2-dashboard-p1.png" alt="Power BI Dashboard Page 1" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · Power BI Page 1: Executive Performance &amp; California $230M Lead</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig3-dashboard-p2.png', 'Power BI Dashboard Page 2: Customer &amp; Channel Segmentation')">
+            <img src="images/fig3-dashboard-p2.png" alt="Power BI Dashboard Page 2" loading="lazy" />
+            <div class="gallery-caption">Fig 1.3 · Power BI Page 2: Top Clients (Aibox Co.) &amp; SKU Mix</div>
+          </div>
+        </div>
+        <div class="gallery-item gallery-dark gallery-wide" style="margin-top:18px;" onclick="openLightbox('images/fig4-dashboard-p3.png', 'Power BI Dashboard Page 3: Revenue &amp; Margin What-If Scenarios')">
+          <img src="images/fig4-dashboard-p3.png" alt="Power BI Dashboard Page 3" loading="lazy" />
+          <div class="gallery-caption">Fig 1.4 · Power BI Page 3: Interactive Channel Margin &amp; Budget Scenario Analysis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> STRATEGIC FINDINGS</div><h2 class="section-title">Data-Driven Business Insights &amp; Actionable Strategy</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Analytical Dimension</th><th>Verified Observation</th><th>Strategic Business Recommendation</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Geography</td><td>California dominates with <strong class="pos-result">$230M</strong>; Northeast lags behind</td><td>Replicate Western distributor playbook and target Northeast expansion</td></tr>
+          <tr><td class="highlight-col">Sales Channels</td><td>Wholesale = <strong>54%</strong> volume; Export yields highest <strong class="pos-result">~38% margin</strong></td><td>Scale Export partnerships while auditing sub-80% margin deals</td></tr>
+          <tr><td>Seasonality</td><td>Consistent revenue peak in May-June; dips in Jan &amp; Apr</td><td>Launch targeted off-peak seasonal promotions in Q1 and early Q2</td></tr>
+          <tr><td>SKU &amp; Client Mix</td><td>Products 26 &amp; 25 drive ~25% of revenue; concentrated in key accounts</td><td>Protect top-tier accounts (e.g., Aibox Co.) &amp; rationalize low-margin SKUs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#f59e0b;"></i> Conclusion &amp; Decision-Support Impact</h3>
+      <p>
+        Uniting Excel hygiene, Python exploratory statistical analysis, and interactive 3-page Power BI dashboards bridges raw operational transactions with executive boardroom strategy. By isolating seasonal dips, channel margin asymmetries (~38% Export vs. volume-heavy Wholesale), and top-SKU dependency, stakeholders gain repeatable self-service intelligence alongside an executive PPTX strategy briefing.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Multi-Tool Integration</strong>
+          <span>Pairs reproducible Python Pandas verification cleanly with interactive Power BI slicers and PPTX decks.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Margin-Driven Growth</strong>
+          <span>Identifies Export partnerships (~38% margin) as a clear profit lever beyond pure Wholesale volume growth.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Seasonal Actionability</strong>
+          <span>Targets January and April demand troughs ahead of recurring May-June revenue peaks.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Return to Portfolio</h2>
+      <p class="cta-desc">Inspect the complete notebook, Excel datasets, Power BI <code>.pbix</code> workbook, and PPTX presentation on GitHub.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Regional-Sales-Analysis-Report-Using-Python-Power-Bi-and-Excel" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../index.html" class="btn btn-secondary"><i class="fas fa-th-large"></i> Back to All 10 Case Studies</a>
+        <a href="../../index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Main Portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 10: Regional Sales Analysis BI Report</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

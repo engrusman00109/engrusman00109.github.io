@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Research &amp; Engineering Case Studies (10) | Muhammad Usman Akram</title>
+<meta content="In-depth ML, deep learning, network &amp; V2X cybersecurity, federated edge AI, and data analytics case studies by Muhammad Usman Akram." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #030303;
+    --bg-card: #0b0c10;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(255, 186, 73, 0.4);
+    --text: #f0f0f5;
+    --text-muted: #9aa0a6;
+    --accent: #ffba49;
+    --accent-2: #38bdf8;
+    --gradient: linear-gradient(135deg, #ffba49 0%, #38bdf8 100%);
+    --font-h: 'Outfit', sans-serif;
+    --font-b: 'Space Grotesk', sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow-glow: 0 0 50px rgba(255, 186, 73, 0.12);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-b); line-height: 1.6; padding: 3rem 1.5rem; }
+  .container { max-width: 1240px; margin: 0 auto; }
+  .header-box { text-align: center; margin-bottom: 3.5rem; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 0.9rem; border-radius: 50px;
+    background: rgba(255, 186, 73, 0.1); border: 1px solid rgba(255, 186, 73, 0.3);
+    color: var(--accent); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-family: var(--font-h); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  p.subtitle { color: var(--text-muted); font-size: 1.08rem; max-width: 740px; margin: 0 auto 2rem; }
+  .btn-back-home {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.4rem;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    color: var(--text); font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.25s ease;
+  }
+  .btn-back-home:hover { background: rgba(255, 186, 73, 0.15); border-color: var(--border-accent); color: var(--accent); transform: translateX(-3px); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  @media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gradient); opacity: 0.85; }
+  .card:hover { transform: translateY(-5px); border-color: var(--border-accent); box-shadow: var(--shadow-glow); }
+  .card-thumb {
+    width: 100%; height: 240px; border-radius: var(--radius-sm); overflow: hidden;
+    margin-bottom: 1.25rem; background: #060913; border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+  .card:hover .card-thumb img { transform: scale(1.04); }
+  .card-tag {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px;
+    color: var(--accent); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card-title { font-family: var(--font-h); font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 0.85rem; line-height: 1.3; }
+  .card-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.65; margin-bottom: 1.25rem; flex-grow: 1; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .pill { font-size: 0.74rem; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.6rem; color: #d1d5db; }
+  .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto; }
+  .btn-read {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.72rem 1.35rem; background: var(--gradient); color: #000; font-weight: 700; font-size: 0.88rem;
+    border-radius: var(--radius-sm); text-decoration: none; transition: all 0.25s ease;
+  }
+  .btn-read:hover { opacity: 0.92; transform: translateY(-2px); }
+  .btn-gh {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.72rem 1.2rem;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: #fff;
+    font-weight: 600; font-size: 0.88rem; border-radius: var(--radius-sm); text-decoration: none;
+  }
+  .btn-gh:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header-box">
+    <div class="badge"><i class="fas fa-book-open"></i> Technical &amp; Research Case Studies (10)</div>
+    <h1>Muhammad Usman Akram · Case Studies</h1>
+    <p class="subtitle">Detailed methodologies, 3D architectural diagrams, real benchmark visualizations, and verified metrics across all 10 featured GitHub projects.</p>
+    <a class="btn-back-home" href="../index.html"><i class="fas fa-arrow-left"></i> Back to Main Portfolio</a>
+  </div>
+
+  <div class="grid">
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-thumb"><img src="ra-dynstgcn-traffic/images/00-hero-3d.jpg" alt="RA-DynSTGCN 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-project-diagram"></i> 01 · Spatio-Temporal Graph Neural Networks</div>
+      <h2 class="card-title">RA-DynSTGCN: Urban Traffic Forecasting &amp; ADAS Congestion Detection</h2>
+      <p class="card-desc">Multi-horizon speed forecasting and &lt;45 mph congestion detection across 207 METR-LA &amp; 325 PEMS-BAY sensors in PyTorch, 4.35 mph 60-min MAE, 0.9609 ROC-AUC, 10.11 ms latency.</p>
+      <div class="pills"><span class="pill">PyTorch</span><span class="pill">ST-GNN</span><span class="pill">METR-LA</span><span class="pill">PEMS-BAY</span><span class="pill">ADAS</span></div>
+      <div class="actions">
+        <a class="btn-read" href="ra-dynstgcn-traffic/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/ra-dynstgcn-urban-traffic-forecasting" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-thumb"><img src="unsw-intrusion-detection/images/00-hero-3d.jpg" alt="UNSW-NB15 NIDS 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-shield-virus"></i> 02 · Network Intrusion Detection (NGIRI Funded)</div>
+      <h2 class="card-title">ANOVA F-Test Feature Selection for Network Intrusion Detection (UNSW-NB15)</h2>
+      <p class="card-desc">Two-stage NIDS isolating the top 15 ANOVA features, attaining 98.67% binary accuracy (Gaussian NB), 78.13% multi-class accuracy (Gradient Boosting), and Django web deployment.</p>
+      <div class="pills"><span class="pill">UNSW-NB15</span><span class="pill">ANOVA F-Test</span><span class="pill">Django</span><span class="pill">JISR-C 2026</span></div>
+      <div class="actions">
+        <a class="btn-read" href="unsw-intrusion-detection/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Intrusion-Detection-System-IDs-Through-Significant-Feature-Selection-By-ML-Techniques" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-thumb"><img src="secure-federated-aggregation/images/00-hero-3d.jpg" alt="Trust-Gated Federated Learning 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-user-shield"></i> 03 · Federated Learning &amp; Edge Vision Security</div>
+      <h2 class="card-title">Trust as a Gate, Not a Weight: Secure Federated Aggregation</h2>
+      <p class="card-desc">Byzantine-robust federated aggregation across 20 clients and 8 weather/time domains on BDD100K, retaining 0.710 clean accuracy and 0.708 at 45% adversarial clients.</p>
+      <div class="pills"><span class="pill">PyTorch</span><span class="pill">Federated Learning</span><span class="pill">BDD100K</span><span class="pill">ResNet-18</span></div>
+      <div class="actions">
+        <a class="btn-read" href="secure-federated-aggregation/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/secure-federated-aggregation-edge-security" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-thumb"><img src="vanet-misbehavior-detection/images/00-hero-3d.jpg" alt="VANET V2X Security 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-broadcast-tower"></i> 04 · Wireless &amp; Vehicular Security (V2X)</div>
+      <h2 class="card-title">Intrusion &amp; Misbehavior Detection in VANETs Using Machine Learning</h2>
+      <p class="card-desc">Physics-informed kinematic-temporal features, SMOTE-Tomek, XGBoost (0.9056 ROC-AUC), LightGBM, and custom PK-TCAN on VeReMi datasets with &le;1% FPR and 4.07 ms OBU latency.</p>
+      <div class="pills"><span class="pill">PK-TCAN</span><span class="pill">XGBoost</span><span class="pill">LightGBM</span><span class="pill">VeReMi V2X</span></div>
+      <div class="actions">
+        <a class="btn-read" href="vanet-misbehavior-detection/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Intrusion-and-Misbehavior-Detection-in-Vehicular-Ad-Hoc-Networks-VANETs-Using-Machine-Learning" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-thumb"><img src="spam-sms-classifier/images/00-hero-3d.svg" alt="Spam SMS Classifier 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-comment-slash"></i> 05 · NLP &amp; Ensemble Learning</div>
+      <h2 class="card-title">Spam SMS Classifier with Voting &amp; Stacking Ensembles</h2>
+      <p class="card-desc">TF-IDF text vectorization benchmarking 11+ classifiers with Voting and Stacking meta-learning, achieving 98.07% accuracy and 95.38% precision in Streamlit.</p>
+      <div class="pills"><span class="pill">TF-IDF</span><span class="pill">Voting &amp; Stacking</span><span class="pill">XGBoost</span><span class="pill">Streamlit</span></div>
+      <div class="actions">
+        <a class="btn-read" href="spam-sms-classifier/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Spam_SMS_Classifier" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-thumb"><img src="url-phishing-detection/images/00-hero-3d.jpg" alt="URL Phishing Detection 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-link"></i> 06 · Web Cybersecurity &amp; ML</div>
+      <h2 class="card-title">URL-Based Phishing Website Detection</h2>
+      <p class="card-desc">30 structural and domain URL features across 5,849 deduplicated records, evaluating 8 classifiers with Gradient Boosting leading at 94.5% accuracy.</p>
+      <div class="pills"><span class="pill">Gradient Boosting</span><span class="pill">MLP</span><span class="pill">SVM</span><span class="pill">30 Features</span></div>
+      <div class="actions">
+        <a class="btn-read" href="url-phishing-detection/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/URL-Based-Phishing-Detection-using-machine-Learning" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-thumb"><img src="credit-card-fraud-detection/images/00-hero-3d.jpg" alt="Credit Card Fraud Detection 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-credit-card"></i> 07 · FinTech Fraud &amp; Anomaly ML</div>
+      <h2 class="card-title">Credit Card Fraud Detection Using Machine Learning</h2>
+      <p class="card-desc">Four-model fraud detection study across 284,808 European transactions, achieving 0.9759 SVM ROC-AUC, 0.82 Decision Tree fraud F1, and 91.88% Logistic Regression test accuracy.</p>
+      <div class="pills"><span class="pill">SVM (0.9759 AUC)</span><span class="pill">Decision Tree</span><span class="pill">PCA</span><span class="pill">284k Rows</span></div>
+      <div class="actions">
+        <a class="btn-read" href="credit-card-fraud-detection/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Credit-Card-Fraud-Detection-Using-Machine-Learning" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-thumb"><img src="whatsapp-chat-analyzer/images/00-hero-3d.jpg" alt="WhatsApp Chat Analyzer 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fab fa-whatsapp"></i> 08 · Conversation &amp; Text Analytics</div>
+      <h2 class="card-title">WhatsApp Text Chat Analyzer (Streamlit App)</h2>
+      <p class="card-desc">Interactive Streamlit dashboard parsing exported .txt chats for timelines, activity heatmaps, per-user breakdowns, and WordClouds with Hinglish stopword support.</p>
+      <div class="pills"><span class="pill">Streamlit</span><span class="pill">Pandas</span><span class="pill">WordCloud</span><span class="pill">Hinglish NLP</span></div>
+      <div class="actions">
+        <a class="btn-read" href="whatsapp-chat-analyzer/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/WhatsApp_Text_Chat_Analysis" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-thumb"><img src="heart-disease-prediction/images/00-hero-3d.jpg" alt="Heart Disease Prediction 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-heartbeat"></i> 09 · Clinical Classification</div>
+      <h2 class="card-title">Heart Disease Prediction Using Machine Learning</h2>
+      <p class="card-desc">Supervised cardiovascular classification across 1,025 patient records and 14 medical features, achieving 80.33% SVC test accuracy with Joblib model serialization.</p>
+      <div class="pills"><span class="pill">Scikit-Learn SVC</span><span class="pill">1,025 Patients</span><span class="pill">14 Features</span><span class="pill">Joblib</span></div>
+      <div class="actions">
+        <a class="btn-read" href="heart-disease-prediction/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Heart-Disease-Prediction-" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-thumb"><img src="regional-sales-analysis/images/00-hero-3d.jpg" alt="Regional Sales BI 3D Architecture" loading="lazy"/></div>
+      <div class="card-tag"><i class="fas fa-chart-pie"></i> 10 · Business Intelligence &amp; EDA</div>
+      <h2 class="card-title">Regional Sales Analysis Report (Python, Power BI &amp; Excel)</h2>
+      <p class="card-desc">5-year U.S. sales analytics uniting Excel, Python EDA, a 3-page Power BI dashboard, and PPTX reporting, uncovering $230M California lead and ~38% Export margins.</p>
+      <div class="pills"><span class="pill">Python EDA</span><span class="pill">Power BI</span><span class="pill">Excel</span><span class="pill">PPTX Report</span></div>
+      <div class="actions">
+        <a class="btn-read" href="regional-sales-analysis/index.html"><i class="fas fa-book-open"></i> Read Case Study</a>
+        <a class="btn-gh" href="https://github.com/engrusman00109/Regional-Sales-Analysis-Report-Using-Python-Power-Bi-and-Excel" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

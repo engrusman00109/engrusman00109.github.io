@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam SMS Classifier with Voting &amp; Stacking Ensembles | Muhammad Usman Akram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../case-study.css" />
+  <style>:root { --accent: #f59e0b; }</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> All Case Studies</a>
+        <div class="breadcrumbs">
+          <a href="../../index.html">Portfolio</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <a href="../index.html">Case Studies</a> <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span>Spam SMS Classifier</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="badge-live"><span class="pulse-dot"></span><span>NLP · VOTING &amp; STACKING · STREAMLIT</span></div>
+        <button class="toggle-btn" onclick="toggleAudience()"><i class="fas fa-sliders"></i> <span id="toggleLabel">View: Technical &amp; Plain English</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrapper">
+      <div class="meta-tagline"><i class="fas fa-comment-dots"></i> CASE STUDY 05 · NLP TEXT CLASSIFICATION &amp; ENSEMBLE LEARNING</div>
+      <h1 class="hero-title">Spam SMS Classifier with <span>Voting &amp; Stacking Ensembles</span></h1>
+      <div class="hero-author-strip">
+        <div class="author-badge"><i class="fas fa-user-graduate"></i> Muhammad Usman Akram · ML &amp; NLP Developer</div>
+        <span class="inst-tag"><i class="fab fa-python"></i> NLTK · Scikit-Learn · XGBoost · Streamlit Web App</span>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/engrusman00109/Spam_SMS_Classifier" target="_blank" rel="noopener noreferrer" class="repo-pill">
+          <i class="fab fa-github"></i> engrusman00109/Spam_SMS_Classifier ↗
+        </a>
+      </div>
+      <p class="hero-lead" id="heroDesc"
+         data-tech="Built a precision-first NLP text classification pipeline across 11+ supervised models (MultinomialNB, SVC, RandomForest, ExtraTrees, AdaBoost, Bagging, GradientBoosting, XGBoost, KNN, DecisionTree, and LogisticRegression) over stemmed TF-IDF features (<code>spam.csv</code>, <code>vectorizer.pkl</code>, <code>model.pkl</code>). Combined top base learners using soft Voting and Stacking meta-learning to achieve <strong>98.07% accuracy</strong> and <strong>95.38% precision</strong> inside a serialized <strong>Streamlit</strong> web application (<code>app.py</code>)."
+         data-plain="Spam filters cannot afford to accidentally block real bank OTPs or personal family messages. I tested over 11 machine learning algorithms on real SMS texts, combined the strongest models into Voting and Stacking ensembles, and built a fast Streamlit web app that filters spam with 98.07% accuracy while keeping false alarms very low.">
+        Built a precision-first NLP text classification pipeline across 11+ supervised models (MultinomialNB, SVC, RandomForest, ExtraTrees, AdaBoost, Bagging, GradientBoosting, XGBoost, KNN, DecisionTree, and LogisticRegression) over stemmed TF-IDF features (<code>spam.csv</code>, <code>vectorizer.pkl</code>, <code>model.pkl</code>). Combined top base learners using soft Voting and Stacking meta-learning to achieve <strong>98.07% accuracy</strong> and <strong>95.38% precision</strong> inside a serialized <strong>Streamlit</strong> web application (<code>app.py</code>).
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-value" style="color:#fbbf24;">98.07%</div><div class="stat-label">Classification Accuracy</div><div class="stat-sub">Validated on SMS Corpus (spam.csv)</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#10b981;">95.38%</div><div class="stat-label">Spam Precision</div><div class="stat-sub">Minimizes Legitimate Message False Blocks</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#38bdf8;">11+ ML</div><div class="stat-label">Models Benchmarked</div><div class="stat-sub">NB · SVC · RF · ETC · XGB · Stacking</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:#a855f7;">Streamlit</div><div class="stat-label">Live Interactive App</div><div class="stat-sub">app.py + Pickled TF-IDF Vectorizer</div></div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+          <div class="address-bar"><i class="fas fa-envelope-open-text"></i> 3D Isometric Architecture: Raw SMS -> NLTK &amp; TF-IDF -> Voting/Stacking -> Streamlit UI</div>
+        </div>
+        <div class="diagram-container" onclick="openLightbox('images/00-hero-3d.svg', '3D Architecture: Spam SMS Classifier Ensemble Pipeline')">
+          <img src="images/00-hero-3d.svg" alt="3D Isometric Architecture of Spam SMS Classifier" />
+          <div class="zoom-overlay-hint"><i class="fas fa-search-plus"></i> Click to Zoom 3D Architecture</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-banner">
+    <div class="wrapper">
+      <p class="statement-text">
+        &ldquo;In SMS spam detection, <span>precision matters even more than raw accuracy</span>: blocking an important message costs more than letting an occasional promotion through.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="showcase-block">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-number">STAGE 01 · NLP TEXT NORMALIZATION &amp; TF-IDF ENGINEERING</span>
+          <h2 class="showcase-title">Deduplication, NLTK Stemming &amp; Sparse Feature Representation</h2>
+        </div>
+      </div>
+      <div class="showcase-body">
+        <div class="dual-tabs">
+          <div class="plain-box">
+            <h5><i class="fas fa-lightbulb"></i> Plain English</h5>
+            <p>Raw text messages contain slang, punctuation, duplicate rows, and messy capitalizations. First we remove duplicate messages so test accuracy isn't inflated, strip common filler words, stem words back to their root forms, and score discriminative spam keywords using TF-IDF weighting.</p>
+          </div>
+          <div class="tech-box">
+            <h5><i class="fas fa-cogs"></i> Technical Methodology</h5>
+            <ul>
+              <li><strong>Corpus Sanitization:</strong> Removed missing columns and deduplicated <code>spam.csv</code> records; engineered structural EDA signals (character, word, and sentence counts).</li>
+              <li><strong>NLTK Transform Pipeline:</strong> Lowercasing, tokenization, alphanumeric filtering, English stopword pruning, and Porter Stemming inside a single reusable transform helper.</li>
+              <li><strong>TF-IDF Vectorization:</strong> High-signal sparse n-gram matrix persisted cleanly to <code>vectorizer.pkl</code> for consistent training and web serving parity.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narrative-grid">
+          <div class="narrative-card">
+            <h5><i class="fas fa-filter"></i> Why Precision Leads Our Selection Criteria</h5>
+            <ul>
+              <li>SMS spam datasets naturally skew heavily toward legitimate ("ham") messages (~87% ham vs. ~13% spam).</li>
+              <li>Accuracy alone masks false positives that could quarantine banking OTPs or critical alerts.</li>
+              <li>Combining MultinomialNB's high precision with Voting/Stacking margin bounds protects legitimate mail.</li>
+            </ul>
+          </div>
+          <div class="narrative-card">
+            <h5><i class="fas fa-cubes"></i> Voting &amp; Stacking Architecture</h5>
+            <ul>
+              <li>Soft Voting averages calibrated class probabilities across top learners (SVC, MultinomialNB, ExtraTrees).</li>
+              <li>Stacking trains a Logistic Regression meta-learner over out-of-fold predictions of diverse base families.</li>
+              <li>Serialized into lightweight <code>model.pkl</code> + <code>vectorizer.pkl</code> loaded in milliseconds by Streamlit.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="image-gallery-2col">
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig1-ensemble-bench.svg', '11-Model Accuracy &amp; Precision Benchmark Chart')">
+            <img src="images/fig1-ensemble-bench.svg" alt="Ensemble Benchmark" loading="lazy" />
+            <div class="gallery-caption">Fig 1.1 · 11+ Classifier &amp; Ensemble Benchmark (98.07% Acc / 95.38% Prec)</div>
+          </div>
+          <div class="gallery-item gallery-dark" onclick="openLightbox('images/fig2-nlp-confusion.svg', 'TF-IDF Normalization &amp; Precision-First Inference Flow')">
+            <img src="images/fig2-nlp-confusion.svg" alt="NLP Inference Flow" loading="lazy" />
+            <div class="gallery-caption">Fig 1.2 · NLTK Stemming, TF-IDF &amp; Precision-First Ensemble Flow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-header"><div class="section-tag"><i class="fas fa-table"></i> BENCHMARK TABLE</div><h2 class="section-title">Selected Model Comparison (Spam SMS Evaluation)</h2></section>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Classifier / Meta-Ensemble</th><th>Family</th><th>Key Role in Benchmark</th><th>Observed Result</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight-col">Voting &amp; Stacking Ensembles</td><td>Multi-Model Meta-Learner</td><td>Unites NB, ExtraTrees &amp; SVC predictions</td><td class="pos-result">98.07% Acc · 95.38% Prec</td></tr>
+          <tr><td>Multinomial Naive Bayes</td><td>Probabilistic Generative</td><td>Precision leader among single baselines</td><td>Ultra-low false positives</td></tr>
+          <tr><td>Extra Trees &amp; SVC</td><td>Tree / Margin Kernel</td><td>Strong non-linear TF-IDF boundary separation</td><td>Core Voting/Stacking base</td></tr>
+          <tr><td>XGBoost &amp; Gradient Boosting</td><td>Boosted Ensembles</td><td>Tree-based boosting comparison across terms</td><td>Deployed benchmark baseline</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion-box">
+      <h3><i class="fas fa-flag-checkered" style="color:#f59e0b;"></i> Conclusion &amp; Practical Deployment</h3>
+      <p>
+        Systematically benchmarking 11+ classifiers proves that combining probabilistic Naive Bayes models with kernel margins (SVC) and randomized trees (ExtraTrees) through Voting and Stacking consistently stabilizes SMS filtering at 98.07% accuracy and 95.38% precision. Packaging the identical NLTK preprocessing pipeline and pickled artifacts inside Streamlit (app.py) delivers zero-drift interactive classification.
+      </p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">
+          <strong>01 · Zero Train-Serve Skew</strong>
+          <span>The exact PorterStemmer and vectorizer.pkl used in notebook training power real-time Streamlit inputs.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>02 · Diverse Meta-Learning</strong>
+          <span>Blending linear, probabilistic, and tree families outperforms individual models on noisy short-text SMS messages.</span>
+        </div>
+        <div class="conclusion-point">
+          <strong>03 · Future Multilingual Extension</strong>
+          <span>Adding custom Roman-Urdu / Hinglish stopword handling bridges seamlessly into regional mobile spam filtering.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <h2 class="cta-title">Explore Source Code &amp; Next Study</h2>
+      <p class="cta-desc">Test the Streamlit SMS filtering repository on GitHub or continue to the URL-Based Phishing Website Detection case study.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/engrusman00109/Spam_SMS_Classifier" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> Open GitHub Repo</a>
+        <a href="../url-phishing-detection/index.html" class="btn btn-secondary">Next: URL Phishing Detection <i class="fas fa-arrow-right"></i></a>
+        <a href="../vanet-misbehavior-detection/index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev: VANET V2X Security</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrapper">&copy; 2026 Muhammad Usman Akram | Case Study 05: Spam SMS Classifier</div></footer>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+  <script src="../case-study.js"></script>
+</body>
+</html>

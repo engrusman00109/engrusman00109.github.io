@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Portfolio of Muhammad Usman Akram - Computer Systems Engineer specializing in Machine Learning, Deep Learning, Cybersecurity ML, Spatio-Temporal Graph Neural Networks, and Data Analytics."
+    name="description" />
+  <title>Muhammad Usman Akram | Computer Systems Engineer · ML &amp; Data Science</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+  <canvas id="bg-animation"></canvas>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+  <!-- Nav Overlay (mobile) -->
+  <div class="nav-overlay"></div>
+
+  <!-- Welcome View Mode Selection Modal -->
+  <div class="mode-modal-overlay" id="modeModalOverlay">
+    <div class="mode-modal-card">
+      <div class="mode-modal-badge">
+        <i class="fas fa-sparkles"></i> Customize Your Experience
+      </div>
+      <h2 class="mode-modal-title">Welcome to Muhammad Usman Akram's Portfolio</h2>
+      <p class="mode-modal-subtitle">
+        How would you like to explore this portfolio? Choose the version that best matches your background.
+      </p>
+
+      <div class="mode-modal-options">
+        <!-- Option 1: Technical Mode -->
+        <div class="mode-option-card" data-select-mode="tech">
+          <div class="mode-option-header">
+            <div class="mode-icon-circle tech-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <span class="mode-tag tech-tag">For Professors &amp; Research Labs</span>
+          </div>
+          <h3>Research &amp; Methods</h3>
+          <p class="mode-option-desc">
+            Clear summaries of what was built and tested in each project, datasets, methods, and observed results.
+          </p>
+          <ul class="mode-option-bullets">
+            <li><i class="fas fa-check"></i> Traffic forecasting, network &amp; V2X security</li>
+            <li><i class="fas fa-check"></i> Federated learning &amp; ML classification studies</li>
+            <li><i class="fas fa-check"></i> Reproducible notebooks, code &amp; evaluation metrics</li>
+          </ul>
+          <button class="mode-select-btn tech-btn" type="button">
+            Select Research View <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Option 2: Plain English Mode -->
+        <div class="mode-option-card" data-select-mode="nt">
+          <div class="mode-option-header">
+            <div class="mode-icon-circle nt-icon">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <span class="mode-tag nt-tag">Quick Overview</span>
+          </div>
+          <h3>Plain English</h3>
+          <p class="mode-option-desc">
+            Simple, everyday explanations of what each project does and the practical problem it addresses.
+          </p>
+          <ul class="mode-option-bullets">
+            <li><i class="fas fa-check"></i> Easy to read with minimal technical terms</li>
+            <li><i class="fas fa-check"></i> Straight to the point on what was done</li>
+            <li><i class="fas fa-check"></i> Clear look at outcomes and findings</li>
+          </ul>
+          <button class="mode-select-btn nt-btn" type="button">
+            Select Plain English View <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mode-modal-footer">
+        <i class="fas fa-info-circle"></i> You can switch anytime using the toggle in the top navigation bar.
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <nav class="navbar">
+      <a class="logo" href="#">MUA.</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="case-studies/index.html">Case Studies</a></li>
+        <li><a href="#fields">Domains</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="view-toggle-pill" id="viewToggle" title="Switch between Technical and Plain English view">
+        <button class="vt-btn active" data-mode="tech" id="btnTech"><i class="fas fa-code"></i> Technical</button>
+        <button class="vt-btn" data-mode="nt" id="btnNT"><i class="fas fa-user-friends"></i> Plain English</button>
+      </div>
+      <div aria-label="Toggle menu" class="menu-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <nav class="mobile-nav">
+    <div class="mobile-toggle-wrapper" style="padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <div class="view-toggle-pill" id="viewToggleMobile" style="margin: 0; width: 100%; justify-content: center;">
+        <button class="vt-btn active" data-mode="tech"><i class="fas fa-code"></i> Technical</button>
+        <button class="vt-btn" data-mode="nt"><i class="fas fa-user-friends"></i> Plain English</button>
+      </div>
+    </div>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="case-studies/index.html">Case Studies</a>
+    <a href="#fields">Domains</a>
+    <a href="#skills">Skills</a>
+    <a href="#publications">Publications</a>
+    <a href="#education">Education</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="profile-img-container">
+            <div class="profile-ring"></div>
+            <div class="profile-ring-mask"></div>
+            <img alt="Muhammad Usman Akram" class="profile-img" src="prof.jpeg" />
+          </div>
+          <div class="available-badge">
+            <span class="available-dot"></span>
+            Prospective MS / MS-Combined PhD Research Candidate
+          </div>
+          <span class="hero-subtitle">Hello, I'm</span>
+          <h1 class="hero-title">Muhammad Usman Akram</h1>
+          <h2 class="hero-role"><span class="hero-role-title">Software Engineer</span> <span
+              class="role-separator">&amp;</span> <span class="hero-role-title">AI Researcher</span></h2>
+          <p class="hero-description tech-only">
+            I focus on building a strong interest in Artificial Intelligence, Machine Learning, Networks, Wireless
+            Network Security, Medical Imaging, and Big Data Systems. Across my engineering work and research, I have
+            worked on intelligent transportation forecasting, wired and vehicular intrusion detection, federated
+            learning, and large-scale data analytics.
+          </p>
+          <p class="hero-description nt-only" style="display:none;">
+            I am a Software Engineer and prospective MS / MS-Combined PhD candidate building a strong interest in
+            Artificial Intelligence, Machine Learning, Networks, Wireless Network Security, Medical Imaging, and Big
+            Data Systems. My projects focus on real datasets, reliable prediction and security models, and reproducible
+            results.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects"><i class="fas fa-briefcase"></i> Explore 10 Projects</a>
+            <a class="btn btn-secondary" href="https://github.com/engrusman00109?tab=repositories" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub Profile</a>
+            <a class="btn btn-secondary" href="#contact"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+            <a class="btn btn-secondary" href="assets/Muhammad_Usman_Akram_CV.pdf"
+              download="Muhammad_Usman_Akram_CV.pdf"><i class="fas fa-file-download"></i> Download CV</a>
+          </div>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/muhammad-usman-akram-b29685251/" target="_blank"
+              rel="noopener noreferrer" title="LinkedIn (15,000+ Followers)"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.kaggle.com/engrusman00109" target="_blank" rel="noopener noreferrer"
+              title="Kaggle (Notebooks Legacy Master · Datasets Expert)"><i class="fab fa-kaggle"></i></a>
+            <a href="https://github.com/engrusman00109" target="_blank" rel="noopener noreferrer"
+              title="GitHub (engrusman00109)"><i class="fab fa-github"></i></a>
+            <a href="mailto:musman00109@gmail.com" title="Email: musman00109@gmail.com"><i
+                class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Highlights & 5-Area Research Chart -->
+    <section class="research-snapshot-section section" id="research-snapshot">
+      <div class="container">
+        <div class="snapshot-grid">
+          <!-- Left: Kaggle, LinkedIn & GitHub Highlights -->
+          <div class="snapshot-card reveal">
+            <div class="snapshot-card-head">
+              <h3><i class="fas fa-user-graduate"></i> Profiles &amp; Recognition</h3>
+              <span class="snapshot-hint">Verified profiles</span>
+            </div>
+            <div class="profile-highlights-grid">
+              <a class="profile-stat-tile" href="https://www.kaggle.com/engrusman00109" target="_blank"
+                rel="noopener noreferrer">
+                <div class="tile-icon" style="color: #20beff; background: rgba(32, 190, 255, 0.12);"><i
+                    class="fab fa-kaggle"></i></div>
+                <div class="tile-body">
+                  <span class="tile-label">Kaggle Notebooks</span>
+                  <strong class="tile-value">Notebooks Master</strong>
+                  <span class="tile-sub">10 Silver · 2 Bronze · Top 3%</span>
+                </div>
+              </a>
+              <a class="profile-stat-tile" href="https://www.kaggle.com/engrusman00109/datasets" target="_blank"
+                rel="noopener noreferrer">
+                <div class="tile-icon" style="color: #38bdf8; background: rgba(56, 189, 248, 0.12);"><i
+                    class="fas fa-database"></i></div>
+                <div class="tile-body">
+                  <span class="tile-label">Kaggle Datasets &amp; Talks</span>
+                  <strong class="tile-value">Datasets &amp; Discussions Expert</strong>
+                  <span class="tile-sub">Rank #477 · 2 Silver, 8 Bronze</span>
+                </div>
+              </a>
+              <a class="profile-stat-tile" href="https://www.linkedin.com/in/muhammad-usman-akram-b29685251/"
+                target="_blank" rel="noopener noreferrer">
+                <div class="tile-icon" style="color: #ffba49; background: rgba(255, 186, 73, 0.12);"><i
+                    class="fab fa-linkedin-in"></i></div>
+                <div class="tile-body">
+                  <span class="tile-label">LinkedIn Network</span>
+                  <strong class="tile-value">15,000+ Followers</strong>
+                  <span class="tile-sub">Sharing ML &amp; research insights</span>
+                </div>
+              </a>
+              <a class="profile-stat-tile" href="#education"
+                onclick="setTimeout(function(){var el=document.getElementById('pec-proof-img');if(el)el.click();},350);">
+                <div class="tile-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.12);"><i
+                    class="fas fa-certificate"></i></div>
+                <div class="tile-body">
+                  <span class="tile-label">Engineering Accreditation</span>
+                  <strong class="tile-value">PEC Registered Engineer</strong>
+                  <span class="tile-sub">Level-II · Reg No: COMP/027364</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 5-Area Research & Technical Focus Chart -->
+          <div class="snapshot-card reveal">
+            <div class="snapshot-card-head">
+              <h3><i class="fas fa-chart-pie"></i> Research &amp; Project Focus (5 Areas)</h3>
+              <span class="snapshot-hint">Click to explore</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg aria-label="5-area research focus chart" class="donut-svg" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" fill="none" r="66" stroke="rgba(255,255,255,0.06)" stroke-width="20" />
+                  <!-- Circumference = 414.69: 20%=82.9, 25%=103.7, 15%=62.2, 20%=82.9, 20%=82.9 (with 4px gaps) -->
+                  <circle class="donut-seg" cx="90" cy="90" data-target-filter="research" fill="none" r="66"
+                    stroke="#38bdf8" stroke-dasharray="79 415" stroke-dashoffset="0" stroke-linecap="round"
+                    stroke-width="20" />
+                  <circle class="donut-seg" cx="90" cy="90" data-target-filter="ml-security" fill="none" r="66"
+                    stroke="#10b981" stroke-dasharray="100 415" stroke-dashoffset="-83" stroke-linecap="round"
+                    stroke-width="20" />
+                  <circle class="donut-seg" cx="90" cy="90" data-target-filter="research" fill="none" r="66"
+                    stroke="#a855f7" stroke-dasharray="58 415" stroke-dashoffset="-187" stroke-linecap="round"
+                    stroke-width="20" />
+                  <circle class="donut-seg" cx="90" cy="90" data-target-filter="research" fill="none" r="66"
+                    stroke="#ffba49" stroke-dasharray="79 415" stroke-dashoffset="-249" stroke-linecap="round"
+                    stroke-width="20" />
+                  <circle class="donut-seg" cx="90" cy="90" data-target-filter="data-analytics" fill="none" r="66"
+                    stroke="#ec4899" stroke-dasharray="79 415" stroke-dashoffset="-332" stroke-linecap="round"
+                    stroke-width="20" />
+                </svg>
+                <div class="donut-center">
+                  <span class="donut-num">5</span>
+                  <span class="donut-lbl">Core Areas</span>
+                </div>
+              </div>
+              <div class="donut-legend donut-legend-5">
+                <button class="legend-item" data-target-filter="research" type="button">
+                  <span class="legend-dot" style="background: #38bdf8;"></span>
+                  <div class="legend-info">
+                    <strong>Wireless &amp; Vehicular Security</strong>
+                    <span>VANETs · V2X BSM · Sybil &amp; DoS Defense</span>
+                  </div>
+                  <span class="legend-count" style="color: #38bdf8;">20%</span>
+                </button>
+                <button class="legend-item" data-target-filter="ml-security" type="button">
+                  <span class="legend-dot" style="background: #10b981;"></span>
+                  <div class="legend-info">
+                    <strong>Network &amp; Cyber Threat ML</strong>
+                    <span>UNSW-NB15 NIDS · URL Phishing · Card Fraud</span>
+                  </div>
+                  <span class="legend-count" style="color: #10b981;">25%</span>
+                </button>
+                <button class="legend-item" data-target-filter="research" type="button">
+                  <span class="legend-dot" style="background: #a855f7;"></span>
+                  <div class="legend-info">
+                    <strong>Computer Vision &amp; Edge AI</strong>
+                    <span>BDD100K Visual Perception · ResNet-18 · Federated</span>
+                  </div>
+                  <span class="legend-count" style="color: #c084fc;">15%</span>
+                </button>
+                <button class="legend-item" data-target-filter="research" type="button">
+                  <span class="legend-dot" style="background: #ffba49;"></span>
+                  <div class="legend-info">
+                    <strong>Deep Learning, ST-GNNs &amp; NLP</strong>
+                    <span>Urban Traffic GNNs · Spam &amp; Text Classification</span>
+                  </div>
+                  <span class="legend-count" style="color: #ffba49;">20%</span>
+                </button>
+                <button class="legend-item" data-target-filter="data-analytics" type="button">
+                  <span class="legend-dot" style="background: #ec4899;"></span>
+                  <div class="legend-info">
+                    <strong>Data Analytics, Health &amp; BI</strong>
+                    <span>Power BI · Excel · Heart Disease · Streamlit</span>
+                  </div>
+                  <span class="legend-count" style="color: #f472b6;">20%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">About Me</h2>
+          <h2 class="section-title nt-only" style="display:none;">About Me</h2>
+          <div class="line"></div>
+        </div>
+        <div class="about-content">
+          <p class="reveal tech-only">
+            I'm <strong>Muhammad Usman Akram</strong>, a Computer Systems Engineering graduate from Bahawalpur,
+            Pakistan, preparing for a Master's (MS) research degree in machine learning and intelligent systems. I enjoy
+            working hands-on with large datasets, cleaning noisy signals, and testing models fairly from end to end.
+          </p>
+          <p class="reveal tech-only">
+            My technical work centers on four connected areas: intelligent transportation forecasting on highway sensor
+            graphs (METR-LA and PEMS-BAY), wireless and vehicular network security (VANETs, V2X safety messages, and
+            UNSW-NB15 intrusion detection), Byzantine-robust federated learning, and applied big data analytics.
+          </p>
+          <p class="reveal tech-only">
+            I also explore <strong>computer vision and medical imaging</strong> alongside clinical risk screening, and
+            actively contribute to open research on Kaggle as a <strong>Notebooks Master</strong> and <strong>Datasets
+              &amp; Discussions Expert</strong>, sharing reproducible notebooks with a LinkedIn community of 15,000+
+            followers.
+          </p>
+          <p class="reveal tech-only">
+            Alongside research studies, I have built full end-to-end applications for SMS spam filtering, phishing URL
+            detection, credit card fraud analysis over 284K+ transactions, interactive WhatsApp chat analysis in
+            Streamlit, and a 5-year U.S. sales BI reporting pipeline using Python, Excel, and Power BI.
+          </p>
+
+          <p class="reveal nt-only" style="display:none;">
+            I'm <strong>Muhammad Usman Akram</strong>, a Computer Systems Engineering graduate from Bahawalpur,
+            Pakistan, preparing for Master's research in AI, computer vision (including medical imaging), wireless
+            network security, and big data.
+          </p>
+          <p class="reveal nt-only" style="display:none;">
+            Across my Kaggle notebooks, GitHub repositories, and engineering work, I focus on learning how machine
+            learning makes transportation safer, networks more secure against wireless attacks, and healthcare screening
+            more accessible.
+          </p>
+          <p class="reveal nt-only" style="display:none;">
+            Every project in this portfolio takes raw, real-world data and turns it into clear experiments, honest model
+            comparisons, and practical interactive tools that anyone can test and verify.
+          </p>
+
+          <div class="about-highlights reveal tech-only">
+            <div class="about-highlight-card">
+              <i class="fas fa-route"></i>
+              <div>
+                <h4>Transportation &amp; Traffic AI</h4>
+                <p>Forecasting highway speeds and road congestion across city sensor networks<br>to support earlier driver advisories.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-shield-alt"></i>
+              <div>
+                <h4>Wireless &amp; Network Security</h4>
+                <p>Detecting intrusions in computer and vehicular wireless networks while protecting<br>federated models from poisoned updates.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-microscope"></i>
+              <div>
+                <h4>Computer Vision &amp; Medical AI</h4>
+                <p>Exploring medical imaging and visual edge perception alongside supervised<br>models for early cardiac risk screening.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-database"></i>
+              <div>
+                <h4>Big Data &amp; BI Analytics</h4>
+                <p>Processing large transaction logs, text streams, and multi-year tables<br>into reproducible Python and Power BI reports.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-highlights reveal nt-only" style="display:none;">
+            <div class="about-highlight-card">
+              <i class="fas fa-route"></i>
+              <div>
+                <h4>Transportation Systems AI</h4>
+                <p>Studying highway sensor speeds to predict upcoming traffic slowdowns<br>well before bottlenecks form on the road.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-shield-alt"></i>
+              <div>
+                <h4>Wireless &amp; Vehicle Safety</h4>
+                <p>Building detectors that catch wireless network attacks, fake car signals,<br>and deceptive phishing links with few false alarms.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-microscope"></i>
+              <div>
+                <h4>Vision &amp; Medical Imaging</h4>
+                <p>Applying visual AI concepts and clinical patient data analysis<br>to support faster medical screening and perception.</p>
+              </div>
+            </div>
+            <div class="about-highlight-card">
+              <i class="fas fa-database"></i>
+              <div>
+                <h4>Big Data &amp; Reports</h4>
+                <p>Turning huge spreadsheets and message logs into clean dashboards<br>and easy-to-read business summaries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">Work Experience</h2>
+          <h2 class="section-title nt-only" style="display:none;">Work Experience</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only">
+            Practical software engineering, machine learning, networking, and mentoring experience alongside my research
+            studies.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none;">
+            Where I have worked, mentored students, and built software and machine learning systems.
+          </p>
+        </div>
+
+        <div class="work-exp-list">
+
+          <!-- 1. Ranbval Secret Manager -->
+          <div class="work-exp-card reveal">
+            <div class="work-exp-header">
+              <div>
+                <h3 class="work-exp-role">Software Engineer</h3>
+                <div class="work-exp-company"><i class="fas fa-code"></i> Ranbval Secret Manager</div>
+              </div>
+              <div class="work-exp-meta">
+                <span class="work-exp-date"><i class="far fa-calendar-alt"></i> Mar 2026 - Present</span>
+                <span class="work-exp-loc"><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</span>
+              </div>
+            </div>
+            <ul class="work-exp-bullets tech-only">
+              <li>Designed and implemented modular Python backend services and structured REST APIs to support core
+                application workflows with clean separation of concerns.</li>
+              <li>Built database-backed storage layers, access-control checks, and input validation routines to keep
+                sensitive configuration and application records consistent.</li>
+              <li>Engineered automated test scripts, error-handling middleware, and logging pipelines to improve runtime
+                reliability and simplify debugging across modules.</li>
+              <li>Collaborated on frontend and API integration, optimizing request latency, payload serialization, and
+                reusable utility components for web dashboards.</li>
+              <li>Maintained Git-based version control, environment configuration scripts, and deployment documentation for
+                smooth local and staging releases.</li>
+            </ul>
+            <ul class="work-exp-bullets nt-only" style="display:none;">
+              <li>Built core Python software modules and backend APIs that keep application workflows fast and dependable.</li>
+              <li>Added clean database models and strict input checks so stored application data remains organized.</li>
+              <li>Wrote automated verification tests and error logs to catch bugs early before deployment.</li>
+              <li>Connected web user interfaces to backend endpoints with responsive and maintainable code.</li>
+              <li>Maintained structured code repositories and clear setup documentation for reliable releases.</li>
+            </ul>
+          </div>
+
+          <!-- 2. Stemeye Technologies (Python Developer - AI / ML) -->
+          <div class="work-exp-card reveal">
+            <div class="work-exp-header">
+              <div>
+                <h3 class="work-exp-role">Python Developer - AI / ML</h3>
+                <div class="work-exp-company"><i class="fas fa-brain"></i> Stemeye Technologies</div>
+              </div>
+              <div class="work-exp-meta">
+                <span class="work-exp-date"><i class="far fa-calendar-alt"></i> Nov 2024 - Feb 2026</span>
+                <span class="work-exp-loc"><i class="fas fa-map-marker-alt"></i> Bahawalpur, Pakistan</span>
+              </div>
+            </div>
+            <ul class="work-exp-bullets tech-only">
+              <li>Developed computer vision and spatio-temporal feature extraction pipelines in Python and PyTorch for
+                visual perception, medical imaging analysis, and transportation speed forecasting.</li>
+              <li>Implemented privacy-preserving federated learning aggregation and wireless/vehicular (VANET/V2X)
+                misbehavior detection models under non-IID data distributions.</li>
+              <li>Benchmarked deep neural architectures alongside gradient-boosted ensembles (XGBoost, LightGBM) with a
+                focus on low-latency inference and calibrated false-positive control.</li>
+              <li>Built interactive Python web prototypes and evaluation scripts using Scikit-Learn, Pandas, and
+                Streamlit for reproducible model inspection and reporting.</li>
+            </ul>
+            <ul class="work-exp-bullets nt-only" style="display:none;">
+              <li>Built computer vision and deep learning workflows in Python to process images and traffic sensor data.</li>
+              <li>Worked on collaborative AI training and wireless connected-vehicle safety models across varied conditions.</li>
+              <li>Compared accuracy, speed, and reliability across deep neural networks and gradient-boosted algorithms.</li>
+              <li>Packaged analytical outputs into reproducible evaluation scripts and interactive visual apps.</li>
+            </ul>
+          </div>
+
+          <!-- 3. FEMCodes -->
+          <div class="work-exp-card reveal">
+            <div class="work-exp-header">
+              <div>
+                <h3 class="work-exp-role">Machine Learning Project Mentor (Part-Time)</h3>
+                <div class="work-exp-company"><i class="fas fa-chalkboard-teacher"></i> FEMCodes</div>
+              </div>
+              <div class="work-exp-meta">
+                <span class="work-exp-date"><i class="far fa-calendar-alt"></i> Aug 2024 - Oct 2024</span>
+                <span class="work-exp-loc"><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</span>
+              </div>
+            </div>
+            <ul class="work-exp-bullets tech-only">
+              <li>Mentored student cohorts on end-to-end machine learning pipelines covering exploratory data analysis,
+                ANOVA F-test feature selection, and cross-validated classification tuning.</li>
+              <li>Guided hands-on implementations across cybersecurity and applied ML tasks including network intrusion
+                detection, spam/phishing classification, fraud scoring, and heart disease prediction.</li>
+              <li>Reviewed Jupyter notebooks, code modularity, and interactive Streamlit/Django deployments to ensure
+                reproducible and clearly documented project outcomes.</li>
+            </ul>
+            <ul class="work-exp-bullets nt-only" style="display:none;">
+              <li>Guided students through building real machine learning projects from scratch, from cleaning raw
+                datasets to testing working models.</li>
+              <li>Helped learners complete practical projects in cybersecurity, spam detection, fraud analysis, and
+                medical risk prediction.</li>
+              <li>Reviewed code quality, visual charts, and web app demos so every project was well-documented.</li>
+            </ul>
+          </div>
+
+          <!-- 4. Computer Networks and Communications Lab (IUB) -->
+          <div class="work-exp-card reveal">
+            <div class="work-exp-header">
+              <div>
+                <h3 class="work-exp-role">Associate Networking Engineer (Part-Time)</h3>
+                <div class="work-exp-company"><i class="fas fa-network-wired"></i> Computer Networks and Communications
+                  Lab (IUB)</div>
+              </div>
+              <div class="work-exp-meta">
+                <span class="work-exp-date"><i class="far fa-calendar-alt"></i> Nov 2022 - May 2023</span>
+                <span class="work-exp-loc"><i class="fas fa-map-marker-alt"></i> Bahawalpur, Pakistan</span>
+              </div>
+            </div>
+            <ul class="work-exp-bullets tech-only">
+              <li>Analyzed multi-node wired and wireless network topologies, routing latency, and packet-level traffic
+                flows using network monitoring and simulation testbeds.</li>
+              <li>Supported wireless and vehicular (VANET/V2X) security experiments and anomaly-detection benchmarking
+                across UNSW-NB15 and simulated vehicular communication traces.</li>
+              <li>Maintained lab documentation, packet capture summaries (Wireshark), and structured test logs for
+                undergraduate network security evaluations.</li>
+            </ul>
+            <ul class="work-exp-bullets nt-only" style="display:none;">
+              <li>Studied how wired and wireless networks behave under heavy traffic and measured speed and reliability.</li>
+              <li>Assisted with lab experiments on detecting unusual network attacks and securing wireless vehicle links.</li>
+              <li>Organized packet capture results and lab test records to support reproducible security analysis.</li>
+            </ul>
+          </div>
+
+          <!-- 5. Stemeye Technologies (Internship) -->
+          <div class="work-exp-card reveal">
+            <div class="work-exp-header">
+              <div>
+                <h3 class="work-exp-role">Python Developer (Internship)</h3>
+                <div class="work-exp-company"><i class="fas fa-laptop-code"></i> Stemeye Technologies</div>
+              </div>
+              <div class="work-exp-meta">
+                <span class="work-exp-date"><i class="far fa-calendar-alt"></i> Jul 2022 - Sep 2022</span>
+                <span class="work-exp-loc"><i class="fas fa-map-marker-alt"></i> Bahawalpur, Pakistan</span>
+              </div>
+            </div>
+            <ul class="work-exp-bullets tech-only">
+              <li>Implemented Python preprocessing scripts for network traffic logs, basic image filtering tasks, and
+                structured tabular datasets using Pandas and NumPy.</li>
+              <li>Assisted with exploratory data analysis, statistical visualization (Matplotlib/Seaborn), and dataset
+                cleaning workflows for early ML experiments.</li>
+              <li>Supported baseline Scikit-Learn classification testing, model serialization, and Git repository
+                maintenance alongside senior developers.</li>
+            </ul>
+            <ul class="work-exp-bullets nt-only" style="display:none;">
+              <li>Wrote Python scripts to clean raw datasets, process images, and prepare structured tables for analysis.</li>
+              <li>Created visual charts and statistical summaries to uncover trends inside project data.</li>
+              <li>Helped test baseline prediction models and maintain shared project files cleanly.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (10 Selected GitHub Projects) -->
+    <section class="case-studies-section section" id="projects">
+      <span id="case-studies" style="position:relative; top:-90px; visibility:hidden; display:block;"></span>
+      <div class="container">
+        <div class="section-header reveal">
+          <a class="section-tag tech-only" href="https://github.com/engrusman00109?tab=repositories" target="_blank"
+            rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub · Repositories</a>
+          <a class="section-tag nt-only" href="https://github.com/engrusman00109?tab=repositories" target="_blank"
+            rel="noopener noreferrer" style="display:none;"><i class="fab fa-github"></i> GitHub · Repositories</a>
+          <h2 class="section-title tech-only">Featured Projects</h2>
+          <h2 class="section-title nt-only" style="display:none;">Featured Projects</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only" style="max-width: 780px; margin-left: auto; margin-right: auto;">
+            A curated collection of 10 open-source repositories spanning intelligent transportation forecasting,
+            wireless and vehicular (VANET/V2X) intrusion detection, Byzantine-robust federated learning, cybersecurity
+            threat classification, NLP text analytics, clinical health screening, and multi-year big data business
+            intelligence. Each project includes full source code, quantitative benchmarks, and an interactive case study
+            with architecture visuals.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none; max-width: 780px; margin-left: auto; margin-right: auto;">
+            Explore all 10 projects from my GitHub repositories, covering smart highway traffic prediction, wireless
+            network and connected-vehicle security, scam and fraud filtering, medical risk screening, and business sales
+            dashboards. Open any card to view a dedicated case study explaining the problem, step-by-step method, and
+            verified results in simple terms.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="projects-filter-bar reveal">
+          <button class="project-filter-btn active" data-filter="all" type="button">
+            <i class="fas fa-border-all"></i> All Projects <span class="filter-count">10</span>
+          </button>
+          <button class="project-filter-btn" data-filter="research" type="button">
+            <i class="fas fa-microscope"></i> Deep Learning &amp; Security Research <span class="filter-count">4</span>
+          </button>
+          <button class="project-filter-btn" data-filter="ml-security" type="button">
+            <i class="fas fa-shield-alt"></i> Applied ML &amp; Threat Detection <span class="filter-count">3</span>
+          </button>
+          <button class="project-filter-btn" data-filter="data-analytics" type="button">
+            <i class="fas fa-chart-line"></i> Data Analytics, BI &amp; Health <span class="filter-count">3</span>
+          </button>
+        </div>
+
+        <div class="case-studies-grid">
+
+          <!-- Project 1: RA-DynSTGCN Urban Traffic Forecasting -->
+          <div class="case-study-feature-card reveal" data-category="research" style="border-left: 4px solid #38bdf8;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8;">
+                <i class="fas fa-project-diagram"></i>
+                <span>Deep Learning · Spatio-Temporal GNN · ADAS</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="RA-DynSTGCN Traffic Forecasting Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="RA-DynSTGCN: Multi-horizon traffic forecasting and congestion detection on METR-LA &amp; PEMS-BAY."
+                  loading="lazy" src="assets/projects/01-ra-dynstgcn.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> PyTorch</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/ra-dynstgcn-traffic/index.html">RA-DynSTGCN: Urban Traffic Forecasting &amp; Congestion Detection</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Multi-horizon highway speed forecasting &amp; congestion detection (&lt;45 mph) on 207 METR-LA and 325
+                PEMS-BAY sensors in PyTorch. Benchmarks LSTM, GRU-Attention, Transformer, custom
+                <strong>RA-DynSTGCN</strong>, and a Horizon-Adaptive Gated Ensemble across physical &amp; multi-modal
+                road graphs, feeding shockwave &amp; eco-speed ADAS cues.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                An AI traffic prediction engine that watches hundreds of highway speed sensors and forecasts traffic
+                slowdowns up to 60 minutes in advance, giving smart driving systems early warnings to suggest smoother
+                speeds and avoid sudden braking.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">4.35 mph</span>
+                  <span class="case-stat-lbl">60-Min MAE (METR-LA)</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">0.9609</span>
+                  <span class="case-stat-lbl">Congestion ROC-AUC</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">10.11 ms</span>
+                  <span class="case-stat-lbl">Inference Latency</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">207 / 325</span>
+                  <span class="case-stat-lbl">METR-LA &amp; PEMS-BAY</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fas fa-fire"></i> PyTorch</span>
+                <span class="case-tag"><i class="fas fa-network-wired"></i> ST-GNN</span>
+                <span class="case-tag"><i class="fas fa-layer-group"></i> GRU-Attention &amp; Transformer</span>
+                <span class="case-tag"><i class="fas fa-car"></i> ADAS Advisory Layer</span>
+                <span class="case-tag"><i class="fas fa-road"></i> METR-LA &amp; PEMS-BAY</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/ra-dynstgcn-traffic/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/ra-dynstgcn-urban-traffic-forecasting" target="_blank"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Intrusion Detection System (ANOVA Feature Selection) -->
+          <div class="case-study-feature-card reveal" data-category="research" style="border-left: 4px solid #10b981;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #10b981;">
+                <i class="fas fa-shield-virus"></i>
+                <span>Cybersecurity ML · UNSW-NB15 · Django App</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Network Intrusion Detection Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="UNSW-NB15 Intrusion Detection: Binary vs Multi-class classification performance after ANOVA F-Test feature selection."
+                  loading="lazy" src="assets/projects/02-nids-anova.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> Scikit-Learn · Django</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/unsw-intrusion-detection/index.html">Network Intrusion Detection System (IDS) via ANOVA Feature Selection</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Optimized two-stage Network Intrusion Detection System (binary attack vs. normal and multi-class attack
+                categorization) on the <strong>UNSW-NB15</strong> benchmark. Applies ANOVA F-statistic ranking to select
+                the top 15 significant features, benchmarking Logistic Regression, Gaussian Naive Bayes, and Gradient
+                Boosting/XGBoost with a live <strong>Django</strong> web interface.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                A smart cybersecurity guard for computer networks. Instead of scanning dozens of noisy signals, it picks
+                the 15 most telling clues in network traffic to spot hackers in real time, built with a working Django
+                web dashboard.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">98.67%</span>
+                  <span class="case-stat-lbl">Binary Accuracy (GNB)</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">78.13%</span>
+                  <span class="case-stat-lbl">Multi-Class (GB)</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">Top 15</span>
+                  <span class="case-stat-lbl">ANOVA F-Test Features</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">Django</span>
+                  <span class="case-stat-lbl">Live Web Deployment</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-filter"></i> ANOVA F-Statistic</span>
+                <span class="case-tag"><i class="fas fa-cogs"></i> Scikit-Learn &amp; XGBoost</span>
+                <span class="case-tag"><i class="fas fa-globe"></i> Django Web App</span>
+                <span class="case-tag"><i class="fas fa-database"></i> UNSW-NB15</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/unsw-intrusion-detection/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/Intrusion-Detection-System-IDs-Through-Significant-Feature-Selection-By-ML-Techniques"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Secure Federated Aggregation for Edge Security -->
+          <div class="case-study-feature-card reveal" data-category="research" style="border-left: 4px solid #a855f7;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); color: #c084fc;">
+                <i class="fas fa-user-shield"></i>
+                <span>Federated Learning · Edge AI · Byzantine Defense</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Trust-Gated Federated Aggregation Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="Trust as a Gate, Not a Weight: Balanced accuracy under up to 45% Byzantine adversaries across natural weather/lighting domains."
+                  loading="lazy" src="assets/projects/03-federated-trust.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> PyTorch · FL</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/secure-federated-aggregation/index.html">Trust as a Gate: Secure Federated Aggregation for Edge Perception</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Byzantine-robust Federated Learning framework evaluated across 20 clients and 8 natural
+                weather/time-of-day domains on <strong>BDD100K</strong> (ResNet-18 features). Replaces soft trust
+                weighting with a size-invariant <strong>Trust Gate</strong> that separates genuine edge domain shifts
+                (night, rain, fog) from shrink and label/sign-flip poisoning attacks.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                When autonomous vehicles learn together from different roads and weather conditions, attackers can send
+                poisoned updates to break the shared AI. This system acts as a strict security gate that blocks
+                malicious updates without penalizing honest vehicles driving in rare fog or night conditions.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #c084fc;">0.710</span>
+                  <span class="case-stat-lbl">Clean Balanced Acc</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #c084fc;">0.708</span>
+                  <span class="case-stat-lbl">At 45% Adversaries</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #c084fc;">0.004</span>
+                  <span class="case-stat-lbl">Clean-vs-Attack Gap</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #c084fc;">8 Domains</span>
+                  <span class="case-stat-lbl">BDD100K Weather/Time</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fas fa-fire"></i> PyTorch</span>
+                <span class="case-tag"><i class="fas fa-network-wired"></i> Federated Learning</span>
+                <span class="case-tag"><i class="fas fa-shield-alt"></i> Trust-Gated Defense</span>
+                <span class="case-tag"><i class="fas fa-car-side"></i> BDD100K Perception</span>
+                <span class="case-tag"><i class="fas fa-balance-scale"></i> FedAvg / Krum / FLTrust</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/secure-federated-aggregation/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/secure-federated-aggregation-edge-security" target="_blank"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Intrusion & Misbehavior Detection in VANETs -->
+          <div class="case-study-feature-card reveal" data-category="research" style="border-left: 4px solid #f59e0b;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fbbf24;">
+                <i class="fas fa-car-crash"></i>
+                <span>V2X Security · VANETs · PK-TCAN &amp; GBDT</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="VANET Misbehavior Detection Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="PK-TCAN &amp; VeReMi V2X attack detection pipeline with 0.9056 ROC-AUC and 4.07 ms mean OBU latency."
+                  loading="lazy" src="assets/projects/04-vanet-pktcan.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> PyTorch · XGBoost</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/vanet-misbehavior-detection/index.html">Intrusion &amp; Misbehavior Detection in VANETs (V2X Security)</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Modular ML and deep sequence framework for detecting falsified Basic Safety Messages (BSMs), Sybil
+                grids, and DoS flooding across <strong>VeReMi &amp; VeReMi Extension</strong> datasets. Combines
+                physics-informed kinematic-temporal features, leakage-free SMOTE-Tomek, ANOVA/MI selection, XGBoost,
+                LightGBM, and custom <strong>PK-TCAN</strong> with &le;1% FPR calibration.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                Connected cars constantly share their speed and location wirelessly. If a malicious car sends fake
+                coordinates or floods the channel, accidents can happen. This system verifies whether incoming vehicle
+                signals obey real-world physics in just a few milliseconds.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">0.9056</span>
+                  <span class="case-stat-lbl">ROC-AUC (XGBoost)</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">&le; 1.0%</span>
+                  <span class="case-stat-lbl">Calibrated FPR</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">4.07 ms</span>
+                  <span class="case-stat-lbl">Mean OBU Latency</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">19 Classes</span>
+                  <span class="case-stat-lbl">Sybil · DoS · Spoofed BSM</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fas fa-fire"></i> PyTorch (PK-TCAN)</span>
+                <span class="case-tag"><i class="fas fa-bolt"></i> XGBoost &amp; LightGBM</span>
+                <span class="case-tag"><i class="fas fa-broadcast-tower"></i> V2X / BSM Telemetry</span>
+                <span class="case-tag"><i class="fas fa-balance-scale"></i> SMOTE-Tomek</span>
+                <span class="case-tag"><i class="fas fa-tachometer-alt"></i> Real-Time Simulator</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/vanet-misbehavior-detection/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/Intrusion-and-Misbehavior-Detection-in-Vehicular-Ad-Hoc-Networks-VANETs-Using-Machine-Learning"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Spam SMS Classifier -->
+          <div class="case-study-feature-card reveal" data-category="ml-security"
+            style="border-left: 4px solid #f59e0b;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fbbf24;">
+                <i class="fas fa-comment-dots"></i>
+                <span>NLP · Ensemble Learning · Streamlit App</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Spam SMS Classifier Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="Spam SMS Classifier: TF-IDF feature pipeline with Voting &amp; Stacking ensemble achieving 98.07% accuracy."
+                  loading="lazy" src="assets/projects/05-spam-sms.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> NLP · Stacking</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/spam-sms-classifier/index.html">Spam SMS Classifier with Voting &amp; Stacking Ensembles</a>
+              </h3>
+              <p class="case-desc tech-only">
+                End-to-end NLP text classification pipeline comparing 11+ classifiers (MultinomialNB, SVC, RandomForest,
+                ExtraTrees, AdaBoost, Bagging, GradientBoosting, XGBoost, KNN, DecisionTree, LogisticRegression) over
+                TF-IDF features, combined via Voting &amp; Stacking meta-learning and deployed with Streamlit.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                An automated SMS filter that reads incoming text messages and separates genuine messages from scam or
+                spam alerts with over 98% accuracy, packaged into a clean interactive web app.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">98.07%</span>
+                  <span class="case-stat-lbl">Accuracy</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">95.38%</span>
+                  <span class="case-stat-lbl">Precision</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">11+</span>
+                  <span class="case-stat-lbl">Models Benchmarked</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">Streamlit</span>
+                  <span class="case-stat-lbl">Interactive App</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-font"></i> TF-IDF</span>
+                <span class="case-tag"><i class="fas fa-cubes"></i> Voting &amp; Stacking</span>
+                <span class="case-tag"><i class="fas fa-bolt"></i> XGBoost &amp; NB</span>
+                <span class="case-tag"><i class="fas fa-desktop"></i> Streamlit</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/spam-sms-classifier/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/engrusman00109/Spam_SMS_Classifier"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: URL-Based Phishing Detection -->
+          <div class="case-study-feature-card reveal" data-category="ml-security"
+            style="border-left: 4px solid #38bdf8;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8;">
+                <i class="fas fa-link"></i>
+                <span>Cybersecurity ML · URL Threat Classification</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="URL-Based Phishing Detection Model Benchmark" class="lightbox-trigger"
+                  data-caption="URL-Based Phishing Detection: 8-model accuracy comparison with Gradient Boosting leading at 94.5%."
+                  loading="lazy" src="assets/projects/06-url-phishing.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> 8 Classifiers</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/url-phishing-detection/index.html">URL-Based Phishing Website Detection</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Classifies suspicious URLs as legitimate or phishing using 30 extracted structural &amp; domain features
+                (IP usage, URL length, <code>@</code> symbols, redirects, subdomains, HTTPS, PageRank, domain age)
+                across 5,849 deduplicated records. Benchmarked 8 ML models with <strong>Gradient Boosting</strong>
+                leading at 94.5% accuracy and packaged via <code>app.py</code>.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                Scam websites often imitate real banking or login pages using sneaky web links. This tool inspects 30
+                telltale clues inside any URL, such as hidden redirects or unusual domains, to warn users before they
+                click a phishing link.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">94.5%</span>
+                  <span class="case-stat-lbl">Gradient Boosting</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">8 Models</span>
+                  <span class="case-stat-lbl">GBM · MLP · SVM · RF</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">30</span>
+                  <span class="case-stat-lbl">URL Features</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #38bdf8;">5,849</span>
+                  <span class="case-stat-lbl">Cleaned URLs</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-chart-line"></i> Gradient Boosting</span>
+                <span class="case-tag"><i class="fas fa-brain"></i> MLP &amp; SVM</span>
+                <span class="case-tag"><i class="fas fa-search"></i> URL Feature Extraction</span>
+                <span class="case-tag"><i class="fas fa-file-code"></i> Pickled App</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/url-phishing-detection/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/URL-Based-Phishing-Detection-using-machine-Learning"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 7: Credit Card Fraud Detection -->
+          <div class="case-study-feature-card reveal" data-category="ml-security"
+            style="border-left: 4px solid #10b981;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #10b981;">
+                <i class="fas fa-credit-card"></i>
+                <span>FinTech Security · Anomaly Detection</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Credit Card Fraud Detection ROC &amp; Metrics" class="lightbox-trigger"
+                  data-caption="Credit Card Fraud Detection: SVM ROC-AUC 0.9759 &amp; Decision Tree evaluation across 284,808 European card transactions."
+                  loading="lazy" src="assets/projects/07-credit-fraud.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> FinTech ML</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/credit-card-fraud-detection/index.html">Credit Card Fraud Detection Using Machine Learning</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Comparative fraud detection study across <strong>284,808</strong> European cardholder transactions (31
+                PCA-transformed, Time, and Amount attributes). Evaluates Support Vector Machines (0.9759 ROC-AUC),
+                Decision Trees (0.82 fraud F1 on 85,443 test rows), Logistic Regression (91.88% balanced test accuracy),
+                and K-Nearest Neighbors.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                Fraudulent card charges are rare needles in a giant haystack of normal purchases. This project compares
+                four machine learning detectors across nearly 285,000 real transactions to catch stolen-card activity
+                accurately without blocking legitimate shoppers.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">0.9759</span>
+                  <span class="case-stat-lbl">SVM ROC-AUC</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">0.82 F1</span>
+                  <span class="case-stat-lbl">Decision Tree Fraud</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">284,808</span>
+                  <span class="case-stat-lbl">Transactions</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">4 Models</span>
+                  <span class="case-stat-lbl">SVM · DT · KNN · LR</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-cogs"></i> Scikit-Learn</span>
+                <span class="case-tag"><i class="fas fa-project-diagram"></i> SVM &amp; Decision Tree</span>
+                <span class="case-tag"><i class="fas fa-balance-scale"></i> Imbalanced Data</span>
+                <span class="case-tag"><i class="fas fa-chart-area"></i> ROC-AUC Analysis</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/credit-card-fraud-detection/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/Credit-Card-Fraud-Detection-Using-Machine-Learning"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 8: WhatsApp Text Chat Analysis -->
+          <div class="case-study-feature-card reveal" data-category="data-analytics"
+            style="border-left: 4px solid #10b981;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #10b981;">
+                <i class="fab fa-whatsapp"></i>
+                <span>Streamlit Web App · Text &amp; Activity Analytics</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="WhatsApp Text Chat Analyzer Dashboard" class="lightbox-trigger"
+                  data-caption="WhatsApp Text Chat Analyzer: Streamlit application for timeline trends, Hinglish word clouds, and user activity maps."
+                  loading="lazy" src="assets/projects/08-whatsapp-chat.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> Streamlit</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/whatsapp-chat-analyzer/index.html">WhatsApp Text Chat Analyzer (Interactive Streamlit App)</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Modular Python &amp; Streamlit application (<code>app.py</code>, <code>preprocessor.py</code>,
+                <code>helper.py</code>) that parses exported WhatsApp <code>.txt</code> chat logs to generate per-user
+                and group metrics: message/word/media/link counts, monthly &amp; daily timelines, weekly activity maps,
+                and WordClouds filtered with custom Hinglish stopwords.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                Upload any exported WhatsApp group or personal chat file and instantly explore who talks the most, which
+                days and hours are busiest, what words come up most often (even in Roman Urdu/Hinglish), and how
+                activity changes over time.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">.txt Export</span>
+                  <span class="case-stat-lbl">Instant Chat Parser</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">Per-User</span>
+                  <span class="case-stat-lbl">Filtered Insights</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">Hinglish</span>
+                  <span class="case-stat-lbl">Custom Stopwords</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #10b981;">Streamlit</span>
+                  <span class="case-stat-lbl">Live Visual App</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-desktop"></i> Streamlit</span>
+                <span class="case-tag"><i class="fas fa-table"></i> Pandas</span>
+                <span class="case-tag"><i class="fas fa-chart-bar"></i> Matplotlib &amp; Seaborn</span>
+                <span class="case-tag"><i class="fas fa-cloud"></i> WordCloud</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/whatsapp-chat-analyzer/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/engrusman00109/WhatsApp_Text_Chat_Analysis"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 9: Heart Disease Prediction -->
+          <div class="case-study-feature-card reveal" data-category="data-analytics"
+            style="border-left: 4px solid #ec4899;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); color: #f472b6;">
+                <i class="fas fa-heartbeat"></i>
+                <span>Healthcare ML · Clinical Classification</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Heart Disease Prediction SVM Pipeline" class="lightbox-trigger"
+                  data-caption="Heart Disease Prediction: Support Vector Machine classifier trained on 1,025 patient records and 14 clinical attributes."
+                  loading="lazy" src="assets/projects/09-heart-disease.svg" />
+              </div>
+              <span class="case-read-time"><i class="fab fa-python"></i> Scikit-Learn</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/heart-disease-prediction/index.html">Heart Disease Prediction Using Machine Learning</a>
+              </h3>
+              <p class="case-desc tech-only">
+                Clinical binary classification pipeline trained on <strong>1,025 patient records</strong> across 14
+                cardiovascular attributes (<code>age</code>, <code>cp</code>, <code>trestbps</code>, <code>chol</code>,
+                <code>thalach</code>, <code>oldpeak</code>, <code>restecg</code>, etc.). Trains a Support Vector
+                Classifier (SVC) reaching <strong>80.33% test accuracy</strong> and exports a reusable
+                <code>Joblib</code> model artifact.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                A medical screening model that analyzes 14 patient health measurements, including blood pressure,
+                cholesterol, age, and heart rate, to estimate the likelihood of heart disease and support early
+                clinical awareness.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #f472b6;">80.33%</span>
+                  <span class="case-stat-lbl">SVM Test Accuracy</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #f472b6;">1,025</span>
+                  <span class="case-stat-lbl">Patient Records</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #f472b6;">14</span>
+                  <span class="case-stat-lbl">Medical Features</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #f472b6;">Joblib</span>
+                  <span class="case-stat-lbl">Saved Inference Model</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="case-tag"><i class="fas fa-cogs"></i> Scikit-Learn (SVC)</span>
+                <span class="case-tag"><i class="fas fa-table"></i> Pandas &amp; NumPy</span>
+                <span class="case-tag"><i class="fas fa-save"></i> Joblib Serialization</span>
+                <span class="case-tag"><i class="fas fa-notes-medical"></i> Healthcare AI</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/heart-disease-prediction/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/engrusman00109/Heart-Disease-Prediction-"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 10: Regional Sales Analysis Report -->
+          <div class="case-study-feature-card reveal" data-category="data-analytics"
+            style="border-left: 4px solid #f59e0b;">
+            <div class="case-card-header">
+              <div class="case-badge-pill"
+                style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fbbf24;">
+                <i class="fas fa-chart-pie"></i>
+                <span>Business Intelligence · Power BI · Python · Excel</span>
+              </div>
+              <div class="case-card-thumb">
+                <img alt="Regional Sales Analysis Pipeline &amp; Metrics" class="lightbox-trigger"
+                  data-caption="Regional Sales Analysis: Interactive Power BI executive dashboard covering 5 years of U.S. sales, channels, and SKU profitability."
+                  loading="lazy" src="assets/projects/10-regional-sales.svg" />
+              </div>
+              <span class="case-read-time"><i class="fas fa-chart-bar"></i> Power BI &amp; Python</span>
+            </div>
+            <div class="case-card-content">
+              <h3 class="case-title">
+                <a href="case-studies/regional-sales-analysis/index.html">Regional Sales Analysis Report (Python, Power BI &amp; Excel)</a>
+              </h3>
+              <p class="case-desc tech-only">
+                End-to-end BI &amp; EDA pipeline analyzing <strong>5 years of U.S. sales data</strong> across relational
+                tables (Sales, Customers, Products, Budgets, Regions). Combines Excel data cleaning, Python
+                preprocessing &amp; margin engineering (<code>pandas</code>, <code>seaborn</code>), a 3-page
+                <strong>Power BI</strong> dashboard (<code>.pbix</code>), and an executive PPTX strategy deck.
+              </p>
+              <p class="case-desc nt-only" style="display:none;">
+                A complete business analytics project turning 5 years of U.S. sales spreadsheets into interactive Power
+                BI dashboards and clear recommendations, uncovering top-earning states like California ($230M), peak
+                seasonal months, and the highest-margin sales channels.
+              </p>
+              <div class="case-stats-row">
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">5 Years</span>
+                  <span class="case-stat-lbl">U.S. Sales History</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">$230M</span>
+                  <span class="case-stat-lbl">Top State (California)</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">54% / 38%</span>
+                  <span class="case-stat-lbl">Wholesale / Export Margin</span>
+                </div>
+                <div class="case-stat-item">
+                  <span class="case-stat-val" style="color: #fbbf24;">3 Pages</span>
+                  <span class="case-stat-lbl">Power BI + PPTX Deck</span>
+                </div>
+              </div>
+              <div class="case-tags">
+                <span class="case-tag"><i class="fab fa-python"></i> Python EDA</span>
+                <span class="case-tag"><i class="fas fa-chart-bar"></i> Power BI (.pbix)</span>
+                <span class="case-tag"><i class="fas fa-file-excel"></i> Microsoft Excel</span>
+                <span class="case-tag"><i class="fas fa-file-powerpoint"></i> Executive PPTX</span>
+                <span class="case-tag"><i class="fas fa-coins"></i> Profit &amp; Margin KPIs</span>
+              </div>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="case-studies/regional-sales-analysis/index.html">
+                  <i class="fas fa-book-open"></i> Read Case Study
+                </a>
+                <a class="btn btn-secondary"
+                  href="https://github.com/engrusman00109/Regional-Sales-Analysis-Report-Using-Python-Power-Bi-and-Excel"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Projects Toggle, Counter & Case Studies Hub Link -->
+        <div class="projects-toggle-wrapper reveal"
+          style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <button class="projects-toggle-btn" id="toggleAllProjectsBtn" type="button">
+            <i class="fas fa-th-large"></i> <span id="toggleAllProjectsText">Click Here to See All Projects (10)</span>
+          </button>
+          <div class="projects-count-indicator" id="projectsCountIndicator">
+            Showing <strong>4</strong> of <strong>10</strong> Featured Projects
+          </div>
+          <a class="btn btn-secondary" href="case-studies/index.html" style="padding: 11px 22px;">
+            <i class="fas fa-layer-group"></i> Open Full Case Studies Hub (All 10 Studies &amp; 3D Diagrams)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domains of Expertise -->
+    <section class="section fields-section" id="fields">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">Research &amp; Focus Areas</h2>
+          <h2 class="section-title nt-only" style="display:none;">Areas I Work In</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only">
+            Key areas I have explored across my undergraduate studies and independent ML and data projects.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none;">
+            The main problem areas covered across the 10 projects in this portfolio.
+          </p>
+        </div>
+        <div class="fields-grid">
+
+          <!-- Row 1: General Core Areas -->
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-brain"></i></div>
+              <span class="field-badge">Core Area</span>
+            </div>
+            <h3 class="field-title">Artificial Intelligence</h3>
+            <div class="field-role">Intelligent Decision &amp; Predictive Systems</div>
+            <p class="field-desc tech-only">
+              Designing practical AI pipelines that turn noisy real-world telemetry, transportation feeds, and big data
+              records into reliable, measurable predictions.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Building practical AI systems that learn patterns from real-world data to solve everyday engineering,
+              safety, and healthcare challenges.
+            </p>
+            <div class="field-competencies">
+              <span>Applied AI</span><span>Predictive Modeling</span><span>Edge AI</span><span>Transportation AI</span><span>Big Data</span>
+            </div>
+          </div>
+
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-project-diagram"></i></div>
+              <span class="field-badge">ML &amp; DL</span>
+            </div>
+            <h3 class="field-title">Machine Learning &amp; Deep Learning</h3>
+            <div class="field-role">Supervised, Ensemble &amp; Neural Models</div>
+            <p class="field-desc tech-only">
+              Developing and benchmarking Scikit-Learn, XGBoost, LightGBM, PyTorch neural networks, ST-GNNs, and
+              Federated Learning architectures across balanced and imbalanced datasets.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Training and comparing classic machine learning and deep neural networks so the most accurate and reliable
+              model is chosen for each task.
+            </p>
+            <div class="field-competencies">
+              <span>PyTorch</span><span>Scikit-Learn</span><span>XGBoost &amp; LightGBM</span><span>ST-GNNs</span><span>Federated Learning</span>
+            </div>
+          </div>
+
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-shield-virus"></i></div>
+              <span class="field-badge">Security</span>
+            </div>
+            <h3 class="field-title">Wireless Network &amp; Cyber Security</h3>
+            <div class="field-role">Intrusion, Anomaly &amp; Fraud Defense</div>
+            <p class="field-desc tech-only">
+              Protecting wired and wireless networks against intrusions, malicious URLs, financial fraud, and federated
+              poisoning using statistical feature selection and threat modeling.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Spotting attacks on wireless and computer networks, fake web links, and fraudulent transactions early with
+              very low false alarm rates.
+            </p>
+            <div class="field-competencies">
+              <span>UNSW-NB15 NIDS</span><span>Wireless Security</span><span>Wireshark</span><span>Phishing &amp; Fraud</span><span>ANOVA Selection</span>
+            </div>
+          </div>
+
+          <!-- Row 2: Specialized Research Areas -->
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-font"></i></div>
+              <span class="field-badge">NLP &amp; Text</span>
+            </div>
+            <h3 class="field-title">NLP &amp; Text Classification</h3>
+            <div class="field-role">Spam Filtering &amp; Multilingual Chat Mining</div>
+            <p class="field-desc tech-only">
+              Building text preprocessing, custom Hinglish stopword pipelines, TF-IDF vectorization, and Voting or
+              Stacking ensembles for SMS spam filtering and WhatsApp analytics.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Understanding written messages to automatically block scam SMS alerts and turn long group chats into
+              clean activity trends and word summaries.
+            </p>
+            <div class="field-competencies">
+              <span>TF-IDF</span><span>Voting &amp; Stacking</span><span>Spam Detection</span><span>Hinglish NLP</span><span>Streamlit</span>
+            </div>
+          </div>
+
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-eye"></i></div>
+              <span class="field-badge">Vision &amp; Medical</span>
+            </div>
+            <h3 class="field-title">Computer Vision &amp; Medical Imaging</h3>
+            <div class="field-role">Visual Perception &amp; Healthcare Screening</div>
+            <p class="field-desc tech-only">
+              Applying CNN feature extractors (ResNet-18) and image processing techniques to edge visual perception
+              alongside medical imaging research and clinical risk prediction.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Teaching AI to interpret visual scenes and medical imagery, paired with patient health screening models for
+              early clinical awareness.
+            </p>
+            <div class="field-competencies">
+              <span>Medical Imaging</span><span>Computer Vision</span><span>ResNet-18 / CNNs</span><span>OpenCV</span><span>Clinical ML</span>
+            </div>
+          </div>
+
+          <div class="field-card reveal">
+            <div class="field-card-header">
+              <div class="field-icon-box"><i class="fas fa-car-crash"></i></div>
+              <span class="field-badge">Vehicular Security</span>
+            </div>
+            <h3 class="field-title">Vehicular &amp; V2X Security (VANETs)</h3>
+            <div class="field-role">Connected Vehicle Misbehavior Detection</div>
+            <p class="field-desc tech-only">
+              Securing wireless V2X Basic Safety Message (BSM) channels against Sybil grids, DoS floods, and location
+              spoofing using physics-informed kinematics and PK-TCAN under 4.1 ms latency.
+            </p>
+            <p class="field-desc nt-only" style="display:none;">
+              Protecting wireless safety messages shared between connected cars so fake coordinates or signal floods are
+              caught in milliseconds before accidents occur.
+            </p>
+            <div class="field-competencies">
+              <span>VANETs / VeReMi</span><span>V2X BSM</span><span>PK-TCAN</span><span>Sybil &amp; DoS</span><span>&le;1% FPR Gate</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">Technical Skills</h2>
+          <h2 class="section-title nt-only" style="display:none;">Tools &amp; Technologies</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only">
+            Core languages, ML/DL libraries, analytics tools, and deployment frameworks used across these 10 projects.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none;">
+            The everyday software tools and programming skills I use to build AI models and data dashboards.
+          </p>
+        </div>
+
+        <div class="skills-wrapper tech-only">
+          <div class="skill-category reveal">
+            <h3>Programming, Software &amp; Big Data</h3>
+            <div class="skill-tags">
+              <span
+                style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 700;">Python</span><span>SQL</span><span>C
+                / C++</span><span>HTML5 / CSS3</span><span>REST APIs</span><span>Big Data Processing</span><span>Jupyter
+                Notebook</span><span>Git &amp; GitHub</span><span>Linux CLI</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <h3>AI, Machine Learning, Deep Learning &amp; Computer Vision</h3>
+            <div class="skill-tags">
+              <span
+                style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 700;">PyTorch</span><span>Scikit-Learn</span><span>Computer
+                Vision &amp; OpenCV</span><span>Medical Imaging AI</span><span>ResNet-18 &amp; CNNs</span><span>XGBoost</span><span>LightGBM</span><span>ST-GNNs</span><span>Federated
+                Learning</span><span>Voting &amp; Stacking Ensembles</span><span>SMOTE-Tomek</span><span>ANOVA F-Test
+                &amp; MI</span><span>TF-IDF NLP</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <h3>Wireless Networking &amp; Cybersecurity</h3>
+            <div class="skill-tags">
+              <span style="border-color: rgba(16, 185, 129, 0.4); color: #34d399; font-weight: 700;">Wireless Network
+                Security</span><span>VANETs / V2X (VeReMi)</span><span>Network Intrusion Detection (NIDS)</span><span>Wireshark
+                Packet Analysis</span><span>Byzantine-Robust Aggregation</span><span>URL Phishing Defense</span><span>Fraud
+                Anomaly Detection</span><span>Authentication &amp; Access Control</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <h3>Big Data Analytics, BI &amp; Web Deployment</h3>
+            <div class="skill-tags">
+              <span style="border-color: rgba(245, 183, 59, 0.4); color: #f5b73b; font-weight: 700;">Power BI
+                (.pbix)</span><span>Microsoft
+                Excel</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>WordCloud</span><span>Streamlit</span><span>Django</span><span>Joblib
+                / Pickle</span><span>PyPI Packaging (isgc)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-wrapper nt-only" style="display:none;">
+          <div class="skill-category reveal">
+            <h3>AI &amp; Prediction Models</h3>
+            <div class="skill-tags">
+              <span>Teaching computers to spot spam, phishing, and fraud</span>
+              <span>Predicting highway traffic congestion ahead of time</span>
+              <span>Protecting connected vehicles and computer networks</span>
+              <span>Supporting early medical risk screening</span>
+            </div>
+          </div>
+          <div class="skill-category reveal">
+            <h3>Data Dashboards &amp; Business Reports</h3>
+            <div class="skill-tags">
+              <span>Cleaning and organizing large Excel &amp; CSV datasets</span>
+              <span>Building interactive Power BI sales dashboards</span>
+              <span>Creating web apps with Streamlit and Django</span>
+              <span>Visualizing trends clearly for decision-makers</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Publications & Research Papers -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">Publications &amp; Research Manuscripts</h2>
+          <h2 class="section-title nt-only" style="display:none;">Published &amp; Under-Review Research</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only">
+            Peer-reviewed journal articles, open-source academic software packages, and active manuscripts across network
+            intrusion detection, federated learning, and automated university analytics.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none;">
+            Research papers and open-source scientific software I have authored and submitted to academic journals.
+          </p>
+        </div>
+
+        <div class="pub-group-header reveal"><i class="fas fa-check-circle"></i> Accepted Journal Papers</div>
+        <div class="publications-list">
+
+          <!-- Accepted Paper 1: ANOVA NIDS (JISR-C) -->
+          <div class="pub-card reveal">
+            <div class="pub-card-left">
+              <span class="pub-card-title">ANOVA F-Test Feature Selection for Machine Learning-Based Network Intrusion
+                Detection on the UNSW-NB15 Dataset</span>
+              <div class="pub-card-authors">
+                <strong>Muhammad Usman Akram</strong>, Ahsan Tariq, Reehan Ali Shah, Aqsa Akram
+              </div>
+              <p class="pub-card-desc">
+                Two-stage network intrusion detection framework (binary attack vs. normal traffic and 9-class attack
+                categorization) evaluated on the UNSW-NB15 benchmark. Applies ANOVA F-statistic ranking to isolate the
+                top 15 significant flow features, attaining <strong>98.67% binary accuracy</strong> with Gaussian Naive
+                Bayes and <strong>78.13% multi-class accuracy</strong> with Gradient Boosting, integrated with a live
+                Django web interface and federated privacy extension.
+              </p>
+              <div class="pub-card-pills">
+                <span class="pub-pill pill-production"><i class="fas fa-check-circle"></i> In Production (Accepted)</span>
+                <span class="pub-pill pill-jisrc"><i class="fas fa-book"></i> Journal of Independent Studies and Research
+                  Computing (JISR-C - SZABIST · Vol. 24, No. 2, 2026)</span>
+                <span class="pub-pill pill-accent"><i class="fas fa-id-card-alt"></i> Submission ID: #429</span>
+                <span class="pub-pill"><i class="fas fa-landmark"></i> Ignite NGIRI-2024-24800</span>
+                <span class="pub-pill pill-primary"><i class="fas fa-percentage"></i> 98.67% Binary Acc</span>
+              </div>
+            </div>
+            <div class="pub-card-right">
+              <div class="pub-cert-thumb-box" title="Click to view NIDS Architecture">
+                <img alt="ANOVA NIDS Pipeline Architecture" class="lightbox-trigger"
+                  data-caption="JISR-C Accepted Manuscript: Network Intrusion Detection Pipeline &amp; Architecture with ANOVA F-test Feature Selection (Top 15 Features)."
+                  loading="lazy" src="assets/publications/anova-nids-pipeline.png" />
+              </div>
+              <button class="pub-cert-btn" type="button"
+                onclick="document.querySelector('#publications [src*=\'anova-nids-pipeline.png\']').click()">
+                <i class="fas fa-search-plus"></i> View Pipeline
+              </button>
+              <a class="btn btn-secondary btn-sm" href="case-studies/unsw-intrusion-detection/index.html"
+                style="margin-top: 0.25rem;">
+                <i class="fas fa-book-open"></i> Case Study
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pub-group-header under-review reveal"><i class="fas fa-clock"></i> Manuscripts Under Review &amp;
+          Benchmark Studies</div>
+        <div class="publications-list">
+
+          <!-- Under Review Paper 2: Trust as a Gate -->
+          <div class="pub-card reveal">
+            <div class="pub-card-left">
+              <span class="pub-card-title">Trust as a Gate, Not a Weight: Size-Invariant and Reputation-Gated
+                Federated Aggregation for Safety-Critical Perception under Natural Heterogeneity</span>
+              <div class="pub-card-authors">
+                Ahsan Tariq, <strong>Muhammad Usman Akram</strong>, Reehan Ali Shah, Sundas Tariq
+              </div>
+              <p class="pub-card-desc">
+                Byzantine-robust federated learning framework designed for distributed autonomous vision perception across
+                20 clients and 8 real-world BDD100K weather and time-of-day domains. Exposes sample-size bias in Krum and
+                introduces a multiplicative Trust Gate that outperforms FedAvg, Krum, Median, Trimmed Mean, and
+                FLTrust, retaining <strong>0.710 clean balanced accuracy</strong> and <strong>0.708 at 45% adversarial
+                  clients</strong>.
+              </p>
+              <div class="pub-card-pills">
+                <span class="pub-pill pill-submitted"><i class="fas fa-clock"></i> Submitted &amp; Under Active
+                  Review</span>
+                <span class="pub-pill pill-jisrc"><i class="fas fa-book"></i> Journal of Computer Security (JCS-26-0497)
+                  / JISR-C (#460)</span>
+                <span class="pub-pill"><i class="fas fa-car-side"></i> BDD100K Autonomous Vision</span>
+                <span class="pub-pill pill-wos"><i class="fas fa-shield-alt"></i> 0.708 @ 45% Adversaries</span>
+              </div>
+            </div>
+            <div class="pub-card-right">
+              <div class="pub-cert-thumb-box" title="Click to view Federated Aggregation Results">
+                <img alt="Federated Aggregation Accuracy vs Attacks" class="lightbox-trigger"
+                  data-caption="Under Review (JCS-26-0497 / JISR-C #460): Balanced Accuracy Comparison between Trust Gating vs FedAvg, Median, Trimmed Mean, Krum, and FLTrust."
+                  loading="lazy" src="assets/publications/trust-gate-results.png" />
+              </div>
+              <button class="pub-cert-btn" type="button"
+                onclick="document.querySelector('#publications [src*=\'trust-gate-results.png\']').click()">
+                <i class="fas fa-search-plus"></i> View Results
+              </button>
+              <a class="btn btn-secondary btn-sm" href="case-studies/secure-federated-aggregation/index.html"
+                style="margin-top: 0.25rem;">
+                <i class="fas fa-book-open"></i> Case Study
+              </a>
+            </div>
+          </div>
+
+          <!-- Under Review Paper 3: Ranbval Secret Manager -->
+          <div class="pub-card reveal">
+            <div class="pub-card-left">
+              <span class="pub-card-title">Ranbval Secret Manager: Replacing Plaintext .env Files with Encrypted,
+                Repository-Bound, and Zero-Knowledge Security</span>
+              <div class="pub-card-authors">
+                Ahsan Tariq, <strong>Muhammad Usman Akram</strong>, Sundas Tariq, Aqsa Akram
+              </div>
+              <p class="pub-card-desc">
+                Cloud-native cryptographic infrastructure designed to permanently prevent plaintext <code>.env</code>
+                secret leaks in distributed systems. Formulates repository-bound asymmetric encryption with secure
+                in-memory injection and zero-knowledge developer access control across production SDKs.
+              </p>
+              <div class="pub-card-pills">
+                <span class="pub-pill pill-submitted"><i class="fas fa-clock"></i> Submitted &amp; Under Active
+                  Review</span>
+                <span class="pub-pill pill-jisrc"><i class="fas fa-book"></i> Journal of Independent Studies and Research
+                  Computing (JISR-C - SZABIST)</span>
+                <span class="pub-pill pill-accent"><i class="fas fa-id-card-alt"></i> Submission ID: #449</span>
+                <span class="pub-pill pill-wos"><i class="fab fa-python"></i> PyPI: ranbval-sdk (v4.4.0)</span>
+                <span class="pub-pill pill-wos"><i class="fab fa-npm"></i> npm: ranbval-sdk (v0.15.0)</span>
+                <span class="pub-pill pill-production"><i class="fas fa-download"></i> <strong>31,000+ PyPI
+                    Downloads</strong></span>
+              </div>
+            </div>
+            <div class="pub-card-right">
+              <a class="btn btn-secondary btn-sm" href="https://pypi.org/project/ranbval-sdk/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fab fa-python"></i> PyPI: ranbval-sdk
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://www.npmjs.com/package/ranbval-sdk"
+                style="margin-top: 0.25rem;" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-npm"></i> npm: ranbval-sdk
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://pepy.tech/projects/ranbval-sdk"
+                style="margin-top: 0.25rem;" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-chart-bar"></i> Verify 31k+ Stats
+              </a>
+            </div>
+          </div>
+
+          <!-- Paper 4: Three Paradigms, One Benchmark (MVTec AD) -->
+          <div class="pub-card reveal">
+            <div class="pub-card-left">
+              <span class="pub-card-title">Three Paradigms, One Benchmark: A Negative-Result Study of Zero-Shot CLIP,
+                Supervised FPN-Attention and Autoencoder-Based Defect Localisation on MVTec AD</span>
+              <div class="pub-card-authors">
+                Ahsan Tariq, <strong>Muhammad Usman Akram</strong>, Sundas Tariq, Aqsa Akram
+              </div>
+              <p class="pub-card-desc">
+                Systematic empirical benchmark evaluating zero-shot foundation vision-language models (CLIP), supervised
+                Feature Pyramid Attention architectures, and unsupervised reconstruction autoencoders across all 15
+                industrial surface and structural defect categories of MVTec AD.
+              </p>
+              <div class="pub-card-pills">
+                <span class="pub-pill pill-submitted"><i class="fas fa-microscope"></i> Benchmark Empirical
+                  Study</span>
+                <span class="pub-pill pill-wos"><i class="fas fa-eye"></i> Computer Vision</span>
+                <span class="pub-pill"><i class="fas fa-chart-line"></i> 15 MVTec AD Defect Categories</span>
+              </div>
+            </div>
+            <div class="pub-card-right">
+              <div class="pub-cert-thumb-box" title="Click to view MVTec AD Defect Categories">
+                <img alt="MVTec AD Defect Categories" class="lightbox-trigger"
+                  data-caption="Three Paradigms Benchmark: MVTec AD defect localization across 15 industrial categories with ground truth contour boundaries."
+                  loading="lazy" src="assets/publications/mvtec-three-paradigms.jpg" />
+              </div>
+              <button class="pub-cert-btn" type="button"
+                onclick="document.querySelector('#publications [src*=\'mvtec-three-paradigms.jpg\']').click()">
+                <i class="fas fa-search-plus"></i> View Benchmark
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pub-group-header preprints reveal"><i class="fas fa-code-branch"></i> Preprints &amp; Published
+          Scientific Packages</div>
+        <div class="publications-list">
+
+          <!-- Preprint 5: ISGC Python Package & Preprint -->
+          <div class="pub-card reveal">
+            <div class="pub-card-left">
+              <span class="pub-card-title">
+                <a href="https://www.researchgate.net/publication/382074586_A_Python_Package_For_Summarizing_University_Student_Examination_Performance"
+                  target="_blank" rel="noopener noreferrer">
+                  A Python Package For Summarizing University Student Examination Performance (<code>isgc</code>)
+                </a>
+              </span>
+              <div class="pub-card-authors">
+                Ahsan Tariq, <strong>Muhammad Usman Akram</strong>, Sundas Tariq, Laiba Saleem, Muhammad Asim
+              </div>
+              <p class="pub-card-desc">
+                ResearchGate preprint and open-source academic computing Python package published on PyPI as
+                <strong><code>isgc</code> (Version v1.0.2)</strong> with <strong>13,000+ total PyPI downloads</strong>
+                (verified via Pepy and PyPI). Implements precision floating-point SGPA/CGPA computation, formatted
+                tabular transcript synthesis via <code>tabulate</code>, semester progression trend plots, and remark
+                distribution analytics.
+              </p>
+              <div class="pub-card-pills">
+                <span class="pub-pill pill-wos"><i class="fas fa-file-alt"></i> Preprint (ResearchGate)</span>
+                <span class="pub-pill pill-accent"><i class="fab fa-python"></i> PyPI: isgc (v1.0.2)</span>
+                <span class="pub-pill pill-production"><i class="fas fa-download"></i> <strong>13,000+
+                    Downloads</strong></span>
+                <span class="pub-pill"><i class="fab fa-github"></i> GitHub: ahsantariq7/isgc</span>
+                <span class="pub-pill pill-jisrc"><i class="fas fa-fingerprint"></i> DOI:
+                  10.5281/zenodo.12688032</span>
+                <span class="pub-pill"><i class="far fa-calendar-alt"></i> Released: 08-07-2024</span>
+              </div>
+            </div>
+            <div class="pub-card-right">
+              <div class="pub-cert-thumb-box" title="Click to view ISGC Academic Progression Analytics">
+                <img alt="ISGC Academic Progression Plot" class="lightbox-trigger"
+                  data-caption="ISGC Preprint &amp; Package (v1.0.2): Semester-wise SGPA progression and final CGPA trendline tracking academic trajectory."
+                  loading="lazy" src="assets/publications/isgc-progression.png" />
+              </div>
+              <button class="pub-cert-btn" type="button"
+                onclick="document.querySelector('#publications [src*=\'isgc-progression.png\']').click()">
+                <i class="fas fa-chart-line"></i> View Analytics
+              </button>
+              <a class="btn btn-secondary btn-sm" href="https://pypi.org/project/isgc/" style="margin-top: 0.25rem;"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-python"></i> Verify PyPI v1.0.2
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://pepy.tech/projects/isgc" style="margin-top: 0.2rem;"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-chart-bar"></i> Verify 13k+ Stats
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, PEC Registration, Funding & Certifications -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="grid-2-col">
+          <!-- Left Column: Degree & Core Subjects -->
+          <div class="col">
+            <div class="section-header reveal">
+              <h2 class="section-title tech-only">Education &amp; Core Coursework</h2>
+              <h2 class="section-title nt-only" style="display:none;">Academic Background</h2>
+              <div class="line"></div>
+            </div>
+            <div class="edu-item reveal">
+              <div class="edu-item-header">
+                <div>
+                  <h3>B.Sc. in Computer Systems Engineering</h3>
+                  <span class="institution"><i class="fas fa-university"></i> The Islamia University of Bahawalpur,
+                    Pakistan</span>
+                </div>
+                <span class="year">2020 – 2024</span>
+              </div>
+              <div class="edu-meta-badges">
+                <span class="edu-badge-item highlight"><i class="fas fa-certificate"></i> PEC Level-II Accredited
+                  (OBE)</span>
+                <span class="edu-badge-item highlight"><i class="fas fa-award"></i> CGPA: 3.40 / 4.00 (79.62%)</span>
+                <span class="edu-badge-item"><i class="fas fa-clock"></i> 141 Credit Hours</span>
+                <span class="edu-badge-item"><i class="fas fa-brain"></i> Field: Artificial Intelligence</span>
+                <span class="edu-badge-item"><i class="fas fa-file-signature"></i> Notarized Degree · Serial #007941</span>
+              </div>
+              <p class="edu-desc">
+                Completed a 4-year Pakistan Engineering Council (PEC) Level-II accredited degree (Session 2020–24, Roll
+                No. F20BCSEN1M01014, Conferred Jun 28, 2024). Senior Design Project on ML-based Network Intrusion
+                Detection (Grade A · 4.00) was shortlisted and funded under the Ignite NGIRI initiative and accepted for
+                publication in JISR-C.
+              </p>
+              <div class="edu-coursework-label"><i class="fas fa-book-open"></i> Core Subjects &amp; Official Transcript
+                Grades</div>
+              <div class="edu-tags">
+                <span>Artificial Intelligence (A · 4.00)</span>
+                <span>Senior Design Project (A · 4.00)</span>
+                <span>Data Structures &amp; Algorithms (A · 4.00)</span>
+                <span>Object Oriented Programming (A · 4.00)</span>
+                <span>Database Management Systems (A · 4.00)</span>
+                <span>Digital Signal Processing (B+ · 3.93)</span>
+                <span>Computer Programming (B+ · 3.93)</span>
+                <span>Linear Algebra (B+ · 3.90)</span>
+                <span>Digital Image Processing (B+ · 3.85)</span>
+                <span>Web Engineering (B+ · 3.63)</span>
+                <span>Probability Methods in Engg (B · 3.40)</span>
+                <span>Computer Communication Networks (B · 3.25)</span>
+                <span>Data Mining (B · 3.25)</span>
+                <span>Network Security (B · 3.05)</span>
+                <span>Software Engineering (B · 3.00)</span>
+                <span>Discrete Structures (B · 3.00)</span>
+              </div>
+              <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="cert-btn-view" type="button"
+                  onclick="document.getElementById('iub-degree-img').click()">
+                  <i class="fas fa-graduation-cap"></i> View Official Degree
+                </button>
+                <button class="cert-btn-view" type="button"
+                  onclick="document.getElementById('transcript-proof-img').click()">
+                  <i class="fas fa-file-alt"></i> View Official Transcript
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: PEC Registration, Funding & Distinctions -->
+          <div class="col">
+            <div class="section-header reveal">
+              <h2 class="section-title tech-only">PEC, Funding &amp; Distinctions</h2>
+              <h2 class="section-title nt-only" style="display:none;">Accreditation, Grants &amp; Honors</h2>
+              <div class="line"></div>
+            </div>
+
+            <!-- PEC Registered Engineer -->
+            <div class="award-card reveal">
+              <div class="award-card-header">
+                <span class="award-badge"><i class="fas fa-id-card"></i> PEC Registered Engineer</span>
+                <span class="year">Valid Thru 2027</span>
+              </div>
+              <h3 class="award-title">Pakistan Engineering Council (PEC Level-II)</h3>
+              <p class="award-subtitle"><i class="fas fa-stamp"></i> Reg No: COMP/027364 · Form PEC-7 Serial #337274</p>
+              <p class="award-desc">Registered Engineer under the Pakistan Engineering Council Act 1976 (Registered Nov
+                28, 2025; Valid through Dec 31, 2027) for B.Sc. Computer Systems Engineering (PEC Level-II Outcome-Based
+                Education).</p>
+              <div style="margin-top: 0.75rem;">
+                <button class="cert-btn-view" type="button" onclick="document.getElementById('pec-proof-img').click()">
+                  <i class="fas fa-certificate"></i> View PEC Certificate
+                </button>
+              </div>
+            </div>
+
+            <!-- Ignite NGIRI Funding -->
+            <div class="award-card reveal">
+              <div class="award-card-header">
+                <span class="award-badge"><i class="fas fa-trophy"></i> National Research Funding</span>
+                <span class="year">2023 – 2024</span>
+              </div>
+              <h3 class="award-title">Ignite NGIRI Funded Final Year Project</h3>
+              <p class="award-subtitle"><i class="fas fa-landmark"></i> National Grassroot ICT Research Initiative ·
+                Code: NGIRI-2024-24800</p>
+              <p class="award-desc">Shortlisted and funded (S.No 1120) for <em>"Optimizing Intrusion Detection Systems
+                  (IDS) Through Significant Feature Selection By ML Techniques."</em></p>
+              <div style="margin-top: 0.75rem;">
+                <button class="cert-btn-view" type="button"
+                  onclick="document.getElementById('ngiri-proof-img').click()">
+                  <i class="fas fa-image"></i> View Funding Proof
+                </button>
+              </div>
+            </div>
+
+            <!-- Kaggle & PyPI Distinctions -->
+            <div class="award-card reveal">
+              <div class="award-card-header">
+                <span class="award-badge badge-merit"><i class="fab fa-kaggle"></i> Kaggle &amp; Open Source</span>
+                <span class="year"><strong>13,000+ PyPI Downloads</strong></span>
+              </div>
+              <h3 class="award-title">Kaggle Notebooks Master &amp; PyPI Contributor</h3>
+              <p class="award-subtitle"><i class="fas fa-medal"></i> Notebooks Master (#1,642) · Datasets Expert (#477)
+                · PyPI: isgc (<strong>13,000+ Downloads</strong>)</p>
+              <p class="award-desc">Earned Kaggle Notebooks Master (10 Silver, 2 Bronze), Datasets Expert (2 Silver, 8
+                Bronze), and Discussions Expert tiers, and co-authored the <strong><code>isgc</code></strong> academic
+                GPA analytics package on PyPI with <strong>13,000+ verified downloads</strong>.</p>
+              <div style="margin-top: 0.75rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button class="cert-btn-view" type="button"
+                  onclick="document.getElementById('kaggle-proof-img').click()">
+                  <i class="fab fa-kaggle"></i> Kaggle Proof
+                </button>
+                <button class="cert-btn-view" type="button" onclick="document.getElementById('pypi-proof-img').click()">
+                  <i class="fab fa-python"></i> PyPI (isgc) Proof
+                </button>
+                <a class="cert-btn-view" href="https://pypi.org/project/isgc/" target="_blank" rel="noopener noreferrer"
+                  style="text-decoration:none;">
+                  <i class="fas fa-external-link-alt"></i> Verify on PyPI
+                </a>
+                <a class="cert-btn-view" href="https://pepy.tech/projects/isgc" target="_blank"
+                  rel="noopener noreferrer" style="text-decoration:none;">
+                  <i class="fas fa-download"></i> Pepy 13k+ Stats
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Visual Credentials organized into 3 clear sections -->
+        <div class="certs-block" id="certificates" style="scroll-margin-top: 90px;">
+          <div class="section-header reveal" style="text-align: left; align-items: flex-start; margin-bottom: 1.5rem;">
+            <h2 class="section-title tech-only">Credentials, Courses &amp; Volunteer Gallery</h2>
+            <h2 class="section-title nt-only" style="display:none;">Verified Credentials &amp; Certificates</h2>
+            <div class="line" style="margin: 0.5rem 0 1rem;"></div>
+            <p class="section-subtitle tech-only" style="margin: 0;">Organized into Educational Documents &amp;
+              Funding, Online Courses &amp; Specializations, and Volunteer Leadership. Click any image to zoom.</p>
+            <p class="section-subtitle nt-only" style="display:none; margin: 0;">Click any certificate or document to
+              zoom in or verify it directly online.</p>
+          </div>
+
+          <!-- 1. Educational Certificates, Accreditation & Funding -->
+          <div class="cert-sub-header reveal"><i class="fas fa-graduation-cap"></i> Educational Certificates,
+            Accreditation &amp; Research Funding</div>
+          <div class="cert-visual-grid">
+            <!-- 1.1 Official B.Sc. Degree -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Official IUB B.Sc. Computer Systems Engineering Degree"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="The Islamia University of Bahawalpur: Official B.Sc. Computer Systems Engineering Degree (Serial No: 007941 · Session 2020-2024 · CGPA 3.40 / 4.00 · Conferred Jun 28, 2024 · Notarized)"
+                  id="iub-degree-img" loading="lazy" src="assets/credentials/iub-degree.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">B.Sc. Degree</span>
+                  <span class="cert-year">Serial #007941</span>
+                </div>
+                <h4>B.Sc. Engineering Degree (IUB)</h4>
+                <p class="cert-desc">Official notarized Bachelor of Science in Computer Systems Engineering degree
+                  conferred June 28, 2024 (CGPA 3.40 / 4.00).</p>
+              </div>
+            </div>
+
+            <!-- 1.2 Official IUB Transcript -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Official IUB B.Sc. Computer Systems Engineering Transcript"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="The Islamia University of Bahawalpur: Official B.Sc. Computer Systems Engineering Transcript (Session 2020-24 · CGPA 3.40 / 4.00 · 141 Credit Hours)"
+                  id="transcript-proof-img" loading="lazy" src="assets/credentials/iub-transcript.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">IUB Transcript</span>
+                  <span class="cert-year">CGPA 3.40</span>
+                </div>
+                <h4>Official B.Sc. Transcript</h4>
+                <p class="cert-desc">Verified 8-semester academic transcript (141 credit hours, 79.62%) from The Islamia
+                  University of Bahawalpur.</p>
+              </div>
+            </div>
+
+            <!-- 1.3 PEC Certificate -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Pakistan Engineering Council Certificate of Registration"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="Pakistan Engineering Council (PEC): Registered Engineer Certificate (Reg No: COMP/027364 · Serial #337274 · Level-II Accredited B.Sc. Computer Systems Engineering)"
+                  id="pec-proof-img" loading="lazy" src="assets/credentials/pec-registration-cert.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">PEC Level-II</span>
+                  <span class="cert-year">COMP/027364</span>
+                </div>
+                <h4>Pakistan Engineering Council</h4>
+                <p class="cert-desc">Official Certificate of Registration (Form PEC-7) as Registered Engineer for B.Sc.
+                  Computer Systems Engineering.</p>
+              </div>
+            </div>
+
+            <!-- 1.4 Ignite NGIRI Funding -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Ignite NGIRI 2023-24 Shortlisted FYP Funding" class="reviewer-card-img lightbox-trigger"
+                  data-caption="Ignite NGIRI 2023-24 Shortlisted FYPs: S.No 1120 (NGIRI-2024-24800): Optimizing Intrusion Detection Systems (IDS) Through Significant Feature Selection By ML Techniques"
+                  id="ngiri-proof-img" loading="lazy" src="assets/credentials/ignite-ngiri-funding.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge">Research Funding</span>
+                  <span class="cert-year">NGIRI-2024-24800</span>
+                </div>
+                <h4>Ignite NGIRI Funded FYP</h4>
+                <p class="cert-desc">National Grassroot ICT Research Initiative grant selection (S.No 1120) for ML-based
+                  Network Intrusion Detection.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Online Courses & Specializations (Specializations First: ML, Cybersecurity, Data) -->
+          <div class="cert-sub-header courses reveal"><i class="fas fa-laptop-code"></i> Online Courses &amp;
+            Specializations (Specializations Listed First)</div>
+          <div class="cert-visual-grid">
+            <!-- 2.1 Stanford & DeepLearning.AI Machine Learning Specialization (First Specialization) -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Stanford University &amp; DeepLearning.AI Machine Learning Specialization"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="Stanford Online &amp; DeepLearning.AI: Machine Learning Specialization by Andrew Ng (3 Courses, Mar 10, 2024)"
+                  loading="lazy" src="assets/credentials/stanford-ml.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge">Specialization · ML</span>
+                  <span class="cert-year">Mar 2024</span>
+                </div>
+                <h4>Machine Learning Specialization</h4>
+                <p class="cert-desc">3-course Stanford &amp; DeepLearning.AI specialization by Andrew Ng covering
+                  supervised learning, neural nets, and RL.</p>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/specialization/HGSNGVSGRF3X"
+                    rel="noopener noreferrer" target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.2 Johns Hopkins Intrusion Detection Specialization -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Johns Hopkins University Intrusion Detection Specialization"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="Johns Hopkins University: Intrusion Detection Specialization (3 Courses, Dec 19, 2025)"
+                  loading="lazy" src="assets/credentials/jhu-intrusion-detection.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Specialization · Security</span>
+                  <span class="cert-year">Dec 2025</span>
+                </div>
+                <h4>Intrusion Detection Specialization</h4>
+                <p class="cert-desc">3-course Johns Hopkins specialization covering IDS, advanced network analysis,
+                  Tor traffic, and ML in cybersecurity.</p>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/specialization/QBWDXW6PF77G"
+                    rel="noopener noreferrer" target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.3 IBM Cybersecurity Fundamentals Specialization -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IBM Cybersecurity Fundamentals Specialization" class="reviewer-card-img lightbox-trigger"
+                  data-caption="IBM: Cybersecurity Fundamentals Specialization (4 Courses, Dec 16, 2025)"
+                  loading="lazy" src="assets/credentials/ibm-cybersecurity.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Specialization · Security</span>
+                  <span class="cert-year">Dec 2025</span>
+                </div>
+                <h4>Cybersecurity Fundamentals</h4>
+                <p class="cert-desc">4-course IBM specialization in security architecture, encryption &amp; cryptography
+                  essentials, and threat identification.</p>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/specialization/LM023TV320W8"
+                    rel="noopener noreferrer" target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.4 IBM GenAI for Cybersecurity Specialization -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IBM Generative AI for Cybersecurity Professionals" class="reviewer-card-img lightbox-trigger"
+                  data-caption="IBM: Generative AI for Cybersecurity Professionals Specialization (3 Courses, Nov 1, 2025)"
+                  loading="lazy" src="assets/credentials/ibm-genai-cybersecurity.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Specialization · Security</span>
+                  <span class="cert-year">Nov 2025</span>
+                </div>
+                <h4>GenAI for Cybersecurity</h4>
+                <p class="cert-desc">3-course IBM specialization applying generative AI and prompt engineering to
+                  security workflows and ML datasets.</p>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/specialization/9WNCC3M08R35"
+                    rel="noopener noreferrer" target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.5 Google Data Analytics Professional Certificate -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Google Data Analytics Professional Certificate" class="reviewer-card-img lightbox-trigger"
+                  data-caption="Google: Data Analytics Professional Certificate (8 Courses, Aug 9, 2023)"
+                  loading="lazy" src="assets/credentials/google-data-analytics.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">Specialization · Data</span>
+                  <span class="cert-year">Aug 2023</span>
+                </div>
+                <h4>Google Data Analytics</h4>
+                <p class="cert-desc">8-course Google professional certificate covering data cleaning, SQL, R/Tableau
+                  analytics, and capstone case study.</p>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/professional-cert/94UPCBJAURB9"
+                    rel="noopener noreferrer" target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Single Courses & Technical Credentials (Hidden initially, toggled cleanly) -->
+            <!-- 2.6 IBM Computer Vision & Image Processing -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IBM Introduction to Computer Vision and Image Processing"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="IBM Course: Introduction to Computer Vision and Image Processing (Oct 29, 2025)"
+                  loading="lazy" src="assets/credentials/ibm-computer-vision.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Course · IBM CV</span>
+                  <span class="cert-year">Oct 2025</span>
+                </div>
+                <h4>Computer Vision &amp; Image Processing</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/8YMRULLTMD15" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.7 SkillUp Network Traffic Analysis with Wireshark -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Network Traffic Analysis with Wireshark" class="reviewer-card-img lightbox-trigger"
+                  data-caption="SkillUp Course: Network Traffic Analysis with Wireshark (Dec 19, 2025)" loading="lazy"
+                  src="assets/credentials/wireshark-traffic.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Course · Wireshark</span>
+                  <span class="cert-year">Dec 2025</span>
+                </div>
+                <h4>Network Traffic Analysis (Wireshark)</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/EZ100R1NNQM7" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.8 Knowledge Accelerators Power BI -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Data-Driven Decisions with Power BI" class="reviewer-card-img lightbox-trigger"
+                  data-caption="Knowledge Accelerators Course: Data-Driven Decisions with Power BI (Dec 9, 2023)"
+                  loading="lazy" src="assets/credentials/power-bi-decisions.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge">Course · Power BI</span>
+                  <span class="cert-year">Dec 2023</span>
+                </div>
+                <h4>Data-Driven Decisions with Power BI</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/D2F3QNB76L9E" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.9 CU Boulder Data Wrangling with Python -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="University of Colorado Boulder Data Wrangling with Python"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="University of Colorado Boulder Course: Data Wrangling with Python Project (Jan 3, 2024)"
+                  loading="lazy" src="assets/credentials/cu-data-wrangling.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Course · CU Boulder</span>
+                  <span class="cert-year">Jan 2024</span>
+                </div>
+                <h4>Data Wrangling with Python</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/R8YYTQUVQY6U" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.10 Coursera Data Visualization using Plotly -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Data Visualization using Plotly" class="reviewer-card-img lightbox-trigger"
+                  data-caption="Coursera Project Network: Data Visualization using Plotly (Nov 2, 2023)" loading="lazy"
+                  src="assets/credentials/plotly-viz.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">Course · Plotly</span>
+                  <span class="cert-year">Nov 2023</span>
+                </div>
+                <h4>Data Visualization using Plotly</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/9KWA5Z7DJMDK" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.11 IBM Excel Basics for Data Analysis -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IBM Excel Basics for Data Analysis" class="reviewer-card-img lightbox-trigger"
+                  data-caption="IBM Course: Excel Basics for Data Analysis (Jul 26, 2023)" loading="lazy"
+                  src="assets/credentials/ibm-excel-analytics.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Course · IBM Excel</span>
+                  <span class="cert-year">Jul 2023</span>
+                </div>
+                <h4>Excel Basics for Data Analysis</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://coursera.org/verify/J2QGSCEQDNWP" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-external-link-alt"></i> Verify</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.12 Great Learning Data Science Foundations -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Great Learning Data Science Foundations Certificate"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="Great Learning Academy Course: Data Science Foundations (Feb 2023)" loading="lazy"
+                  src="assets/credentials/great-learning-ds.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Course · Great Learning</span>
+                  <span class="cert-year">Feb 2023</span>
+                </div>
+                <h4>Data Science Foundations</h4>
+              </div>
+            </div>
+
+            <!-- 2.13 CodSoft ML Internship -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="CodSoft Machine Learning Internship Certificate" class="reviewer-card-img lightbox-trigger"
+                  data-caption="CodSoft: Machine Learning Virtual Internship Certificate (Jan-Feb 2024 · C.ID: 22c2f81)"
+                  loading="lazy" src="assets/credentials/codsoft-ml.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge">Internship</span>
+                  <span class="cert-year">C.ID: 22c2f81</span>
+                </div>
+                <h4>CodSoft ML Virtual Internship</h4>
+              </div>
+            </div>
+
+            <!-- 2.14 Kaggle Verified Tiers -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="Kaggle Verified Achievements (Notebooks Master &amp; Datasets Expert)"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="Kaggle Verified Tiers (engrusman00109): Notebooks Master (#1,642), Datasets Expert (#477) &amp; Discussions Expert"
+                  id="kaggle-proof-img" loading="lazy" src="assets/credentials/kaggle-achievements.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Kaggle</span>
+                  <span class="cert-year">Master · Expert</span>
+                </div>
+                <h4>Kaggle Master &amp; Expert Ranks</h4>
+                <div class="reviewer-actions">
+                  <a class="cert-btn-view" href="https://www.kaggle.com/engrusman00109" rel="noopener noreferrer"
+                    target="_blank"><i class="fab fa-kaggle"></i> Profile</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.15 PyPI isgc Maintainer -->
+            <div class="reviewer-card extra-cert-card cert-hidden">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="PyPI isgc Package Maintainer" class="reviewer-card-img lightbox-trigger"
+                  data-caption="PyPI Verified Package: isgc: IUB SGPA &amp; CGPA Calculation and Analysis (Maintainer: musman · 13,000+ Downloads)"
+                  id="pypi-proof-img" loading="lazy" src="assets/credentials/isgc-pypi.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">PyPI · 13k+ Downloads</span>
+                  <span class="cert-year">isgc v1.0.2</span>
+                </div>
+                <h4>PyPI Package: <strong>isgc (13,000+ Downloads)</strong></h4>
+                <div class="reviewer-actions" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                  <a class="cert-btn-view" href="https://pypi.org/project/isgc/" rel="noopener noreferrer"
+                    target="_blank"><i class="fab fa-python"></i> PyPI</a>
+                  <a class="cert-btn-view" href="https://pepy.tech/projects/isgc" rel="noopener noreferrer"
+                    target="_blank"><i class="fas fa-chart-bar"></i> Verify 13k+</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin: 1.75rem 0 2.5rem;">
+            <button class="btn btn-secondary" id="toggleExtraCertsBtn" type="button">
+              <i class="fas fa-images"></i> <span id="toggleExtraCertsText">Show More Online Courses &amp;
+                Certifications (10)</span>
+            </button>
+          </div>
+
+          <!-- 3. Volunteer Work & Community Leadership -->
+          <div class="cert-sub-header volunteer reveal"><i class="fas fa-hands-helping"></i> Volunteer Work &amp;
+            Community Leadership</div>
+          <div class="cert-visual-grid">
+            <!-- 3.1 IEEE SMCS Robotics & Cybernetics -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IEEE SMCS Robotics &amp; Cybernetics Appreciation Certificate"
+                  class="reviewer-card-img lightbox-trigger"
+                  data-caption="IEEE SMCS UCET IUB: Volunteer in Robotics &amp; Cybernetics (14 Dec 2023)"
+                  loading="lazy" src="assets/credentials/ieee-smcs-2023.jpg" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-green">Volunteer · IEEE SMCS</span>
+                  <span class="cert-year">Dec 2023</span>
+                </div>
+                <h4>IEEE Robotics &amp; Cybernetics Volunteer</h4>
+                <p class="cert-desc">Certificate of Appreciation for active volunteering in Robotics &amp; Cybernetics at
+                  IEEE SMCS UCET IUB Student Chapter.</p>
+              </div>
+            </div>
+
+            <!-- 3.2 IEEE UCET IUB Decade Celebrations -->
+            <div class="reviewer-card reveal">
+              <div class="reviewer-card-img-wrapper">
+                <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom</span>
+                <img alt="IEEE UCET IUB Head Stage Team Certificate" class="reviewer-card-img lightbox-trigger"
+                  data-caption="IEEE UCET IUB Student Branch: Head Stage Team, Decade Celebrations (06 Apr 2021)"
+                  loading="lazy" src="assets/credentials/ieee-stage-2021.png" />
+              </div>
+              <div class="reviewer-card-body">
+                <div class="reviewer-card-header">
+                  <span class="reviewer-badge badge-blue">Volunteer · IEEE IUB</span>
+                  <span class="cert-year">Apr 2021</span>
+                </div>
+                <h4>IEEE Head Stage Team</h4>
+                <p class="cert-desc">Recognized for leadership and coordination as Head of Stage Team for IEEE UCET IUB
+                  Student Branch Decade Celebrations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Letters of Recommendation -->
+    <section class="section" id="recommendations">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title tech-only">Letters of Recommendation</h2>
+          <h2 class="section-title nt-only" style="display:none;">Faculty Endorsements &amp; References</h2>
+          <div class="line"></div>
+          <p class="section-subtitle tech-only">
+            Academic evaluations and recommendations from my undergraduate course instructors, project mentors, and
+            final-year thesis supervisor.
+          </p>
+          <p class="section-subtitle nt-only" style="display:none;">
+            What professors and my thesis advisor wrote about my academic work, research projects, and teamwork.
+          </p>
+        </div>
+
+        <div class="lor-grid">
+          <!-- Recommendation 1: Engr. Prof. Dr. Reehan Ali Shah (First) -->
+          <div class="lor-card reveal" style="border-top-color: #38bdf8;">
+            <div class="lor-header">
+              <div>
+                <h3 class="lor-prof-name">Engr. Prof. Dr. Reehan Ali Shah</h3>
+                <div class="lor-prof-title">Full Professor &amp; Dean, Faculty of Computing (Academic Advisor &amp; FYP
+                  Thesis Supervisor)</div>
+                <div class="lor-prof-org"><i class="fas fa-university"></i> Shaheed Benazir Bhutto University, Shaheed
+                  Benazirabad · PhD Computer Science &amp; Technology (Zhejiang University)</div>
+              </div>
+              <span class="lor-date-badge"><i class="far fa-calendar-alt"></i> Jan 12, 2026</span>
+            </div>
+
+            <div class="lor-meta-pills">
+              <span><i class="fas fa-award"></i> Academic Advisor &amp; Final-Year Thesis Supervisor</span>
+              <span><i class="fas fa-file-alt"></i> Supervised Publication: JISR-C (2026) · Ignite FYP</span>
+              <span><i class="fas fa-book-open"></i> Taught 4 Courses: Discrete Structures · Networks · SE · Network
+                Security</span>
+              <a href="mailto:dean.foc@sbbusba.edu.pk"><i class="fas fa-envelope"></i> dean.foc@sbbusba.edu.pk</a>
+              <a href="https://www.sbbusba.edu.pk/sbbu-main/reehan_shah_profile.html" target="_blank"
+                rel="noopener noreferrer"><i class="fas fa-globe"></i> Personal Faculty Website</a>
+              <a href="https://scholar.google.com/citations?user=w69bsw4AAAAJ&hl=en" target="_blank"
+                rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+            </div>
+
+            <div class="lor-quote-box" style="border-left-color: rgba(255, 186, 73, 0.55);">
+              <p>
+                &ldquo;I had the privilege of serving as <strong>Mr. Usman's academic advisor and supervisor for his
+                  Final-Year Thesis</strong>, and taught him four core courses (<strong>Discrete Structures, Software
+                  Engineering, Computer Communication Networks, and Network Security</strong> across his 3rd, 5th, 6th,
+                and 8th semesters) at The Islamia University of Bahawalpur.&rdquo;
+              </p>
+              <p>
+                &ldquo;Usman served as the <strong>team leader</strong> for his Ignite-funded final-year project,
+                showcasing strong leadership qualities, coordinating his team effectively so every milestone was met on
+                time, and communicating clearly to work collaboratively with peers. Under my supervision, he also
+                completed and published his first-author research paper, <strong>&ldquo;ANOVA F-Test Feature Selection
+                  for Machine Learning-Based Network Intrusion Detection on the UNSW-NB15 Dataset&rdquo;</strong>
+                (accepted in <strong>JISR-C, Vol. 24, No. 2, 2026</strong>).&rdquo;
+              </p>
+              <p>
+                &ldquo;He is a proactive learner who seeks opportunities beyond the classroom and possesses <strong>strong
+                  research skills</strong>, diligence, and a creative mindset. I am confident he possesses the ideal blend
+                of independent problem-solving and team-oriented collaboration to make valuable contributions wherever he
+                goes, whether in <strong>advanced higher studies, academic research, or industry</strong>, and I
+                wholeheartedly endorse him for future academic and professional opportunities.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <!-- Recommendation 2: Dr. Engr. Nadia Rasheed (Second) -->
+          <div class="lor-card reveal">
+            <div class="lor-header">
+              <div>
+                <h3 class="lor-prof-name">Dr. Engr. Nadia Rasheed</h3>
+                <div class="lor-prof-title">Associate Professor · Dept. of Computer Systems Engineering</div>
+                <div class="lor-prof-org"><i class="fas fa-university"></i> The Islamia University of Bahawalpur · PhD
+                  Electrical Engineering, Universiti Teknologi Malaysia (UTM)</div>
+              </div>
+              <span class="lor-date-badge"><i class="far fa-calendar-alt"></i> Jan 14, 2026</span>
+            </div>
+
+            <div class="lor-meta-pills">
+              <span><i class="fas fa-chalkboard-teacher"></i> Taught: Artificial Intelligence (B.Sc.)</span>
+              <span><i class="fas fa-project-diagram"></i> Highlight: ML-Based CI/CD Fault Prediction</span>
+              <a href="mailto:Nadia.rashid@iub.edu.pk"><i class="fas fa-envelope"></i> Nadia.rashid@iub.edu.pk</a>
+              <a href="https://www.iub.edu.pk/author/Nadia.Rasheed" target="_blank" rel="noopener noreferrer"><i
+                  class="fas fa-globe"></i> Personal Faculty Website</a>
+              <a href="https://scholar.google.com/citations?user=tNCr1V4AAAAJ&hl=en" target="_blank"
+                rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+            </div>
+
+            <div class="lor-quote-box">
+              <p>
+                &ldquo;I had the opportunity to teach <strong>Muhammad Usman Akram</strong> in <strong>Artificial
+                  Intelligence</strong> during his Bachelor's in Computer Systems Engineering. He excelled academically,
+                consistently demonstrating a strong grasp of complex concepts and achieving the <strong>highest marks in
+                  the class</strong>.&rdquo;
+              </p>
+              <p>
+                &ldquo;One of his standout semester projects was <strong>Developing an Intelligent CI/CD Pipeline with
+                  ML-Based Fault Prediction</strong>, where he applied AI algorithms, machine learning techniques, and
+                probabilistic models to analyze real-time data for accurate predictive decision-making, translating
+                theoretical concepts into a functional, real-world application.&rdquo;
+              </p>
+              <p>
+                &ldquo;He is a proactive, diligent, and imaginative student with strong research skills. He actively
+                engages in class discussions, assists classmates with problem-solving, and participates enthusiastically in
+                departmental activities. He has the capability, discipline, and mindset to excel in his <strong>future
+                  higher studies, academic research, and professional roles in industry</strong>. <strong>I recommend him
+                  without reservation.</strong>&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <h2 class="tech-only">Let's Connect</h2>
+        <h2 class="nt-only" style="display:none;">Get in Touch</h2>
+        <div class="contact-card">
+          <p class="tech-only">Interested in discussing graduate research, academic collaborations, or any of the
+            projects above? Feel free to reach out.</p>
+          <p class="nt-only" style="display:none;">If you'd like to discuss my research interests, projects, or graduate
+            collaboration, feel free to send an email.</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a class="btn btn-primary" href="mailto:musman00109@gmail.com"><i class="fas fa-envelope"></i>
+              musman00109@gmail.com</a>
+            <a class="btn btn-secondary" href="https://github.com/engrusman00109" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+            <a class="btn btn-secondary" href="https://www.kaggle.com/engrusman00109" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-kaggle"></i> Kaggle</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/muhammad-usman-akram-b29685251/"
+              target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            <a class="btn btn-secondary" href="assets/Muhammad_Usman_Akram_CV.pdf"
+              download="Muhammad_Usman_Akram_CV.pdf"><i class="fas fa-file-download"></i> Download CV</a>
+          </div>
+        </div>
+        <!-- Live Visitor Analytics (Daily, Weekly & All-Time Total) -->
+        <div class="visitor-stats-card reveal" id="visitorAnalyticsCard">
+          <div class="visitor-stats-header">
+            <span><i class="fas fa-chart-line" style="color: var(--accent); margin-right: 0.45rem;"></i> Portfolio
+              Visitor Analytics</span>
+            <span class="visitor-stats-status" id="visitorStatusBadge">Connecting live counter...</span>
+          </div>
+          <div class="visitor-stats-grid">
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-val" id="visitorsToday">--</span>
+              <span class="visitor-stat-lbl">Today's Visitors</span>
+              <span class="visitor-stat-sub" id="visitorsTodayLabel">Current Day</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-val" id="visitorsWeek" style="color: #38bdf8;">--</span>
+              <span class="visitor-stat-lbl">This Week's Visitors</span>
+              <span class="visitor-stat-sub" id="visitorsWeekLabel">Current Week</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-val" id="visitorsTotal" style="color: #34d399;">--</span>
+              <span class="visitor-stat-lbl">All-Time Total</span>
+              <span class="visitor-stat-sub">Day 1 to Present</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="year"></span> Muhammad Usman Akram. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Back to Top -->
+  <button aria-label="Back to top" id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Image Lightbox Overlay -->
+  <div class="lightbox-overlay" id="lightbox-overlay">
+    <button aria-label="Close lightbox" class="lightbox-close">×</button>
+    <div class="lightbox-container">
+      <img alt="Full size image" id="lightbox-img" src="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
